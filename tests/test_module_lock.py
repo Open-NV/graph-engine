@@ -158,6 +158,37 @@ def test_relocation_is_portable(project, locked, tmp_path):
     assert str(tmp_path) not in raw
 
 
+def test_identical_relative_paths_keep_local_and_distribution_namespaces(
+    project, installed_pack, tmp_path
+):
+    target = project / "graph_engine_test_pack/core"
+    shutil.copytree(project / "modules/acme_mac", target)
+    edit(
+        project,
+        "project.yaml",
+        lambda d: d["modules"][1].update(path="graph_engine_test_pack/core/module.yaml"),
+    )
+    cache = tmp_path / "cache"
+    resolve_modules(project / "project.yaml", cache)
+    (project / "model-lock.yaml.proposed").rename(project / "model-lock.yaml")
+    assert check_locked(project / "project.yaml", cache).locked
+
+
+def test_long_module_root_and_asset_paths_round_trip(project, tmp_path):
+    prefix = "/".join(["a" * 100] * 3)
+    module = project / prefix
+    shutil.copytree(project / "modules/acme_mac", module)
+    asset = "/".join(["b" * 100] * 3) + "/overview.md"
+    (module / asset).parent.mkdir(parents=True)
+    (module / asset).write_text("synthetic documentation")
+    edit(project, prefix + "/module.yaml", lambda d: d["documentation"].update(include=[asset]))
+    edit(project, "project.yaml", lambda d: d["modules"][1].update(path=prefix + "/module.yaml"))
+    cache = tmp_path / "cache"
+    resolve_modules(project / "project.yaml", cache)
+    (project / "model-lock.yaml.proposed").rename(project / "model-lock.yaml")
+    assert check_locked(project / "project.yaml", cache).locked
+
+
 def test_resolution_refuses_corrupt_existing_blob(project, locked, tmp_path):
     blob = next((locked / "blobs").iterdir())
     blob.chmod(0o600)

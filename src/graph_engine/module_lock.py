@@ -9,7 +9,7 @@ from pathlib import Path
 
 from . import __version__
 from .project import Loader, _digest, structural
-from .project_files import Document, ProjectError, Reader, Root
+from .project_files import Document, ProjectError, Reader, Root, relative_path
 from .schemas import validator
 
 
@@ -85,7 +85,7 @@ def resolve_modules(project, cache, output=None):
         "kind": "GraphModelLock",
         "resolver_version": __version__,
         "project_sha256": hashlib.sha256(
-            loader.reader.snapshots[(loader.root.base, Path(loader.document.file))][1]
+            loader.reader.read(loader.root, loader.document.file, loader.document, ())
         ).hexdigest(),
         "modules": result.modules,
         "files": manifest,
@@ -171,7 +171,12 @@ def check_locked(project, cache, lockfile=None):
     for entry in lock["files"]:
         # All project/local-module files remain authored inputs. Installed packs replay cached bytes.
         if not entry["path"].startswith("distribution:"):
-            current = live.read(loader.root, entry["path"], document, ())
+            try:
+                # A module-root path plus an asset path can each contain 512 characters.
+                path = relative_path(entry["path"], max_length=1024)
+            except ValueError as exc:
+                document.fail("PATH_INVALID", (), str(exc))
+            current = live.read(loader.root.child(path.parent), path.name, document, ())
             if hashlib.sha256(current).hexdigest() != entry["sha256"]:
                 document.fail(
                     "LOCK_LOCAL_STALE", (), "Local file differs from lock: " + entry["path"]

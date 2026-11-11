@@ -47,11 +47,11 @@ class Document:
         raise ProjectError(code, message, self.file, parts, line, column)
 
 
-def relative_path(value):
+def relative_path(value, max_length=512):
     if (
         not isinstance(value, str)
         or not value
-        or len(value) > 512
+        or len(value) > max_length
         or any(character in value for character in '\\:*?[]<>|"\x00\r\n')
         or any(part in {"", ".", ".."} for part in value.split("/"))
         or PurePosixPath(value).is_absolute()
@@ -142,7 +142,7 @@ class Reader:
             origin.fail(
                 "RESOURCE_NOT_LISTED", parts, "File is not owned by the selected distribution"
             )
-        key = (root.base, full)
+        key = (root.base, root.label, full)
         if key in self.snapshots:
             return self.snapshots[key][1]
         if len(self.snapshots) >= MAX_FILES:
@@ -163,7 +163,7 @@ class Reader:
 
     def document(self, root, value, origin, parts):
         raw = self.read(root, value, origin, parts)
-        key = (root.base, root.prefix / value)
+        key = (root.base, root.label, root.prefix / value)
         if key in self.documents:
             return self.documents[key]
         file = root.name(value)

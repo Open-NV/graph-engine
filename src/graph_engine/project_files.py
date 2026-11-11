@@ -128,6 +128,10 @@ class Reader:
     total_bytes: int = 0
     document_nodes: int = 0
 
+    def read_bytes(self, root, full):
+        with _open_regular(root.base, full.parts) as stream:
+            return stream.read(MAX_BYTES + 1)
+
     def read(self, root, value, origin, parts):
         try:
             relative = relative_path(value)
@@ -144,8 +148,7 @@ class Reader:
         if len(self.snapshots) >= MAX_FILES:
             origin.fail("PROJECT_LIMIT", parts, "Project exceeds the 256-file limit")
         try:
-            with _open_regular(root.base, full.parts) as stream:
-                raw = stream.read(MAX_BYTES + 1)
+            raw = self.read_bytes(root, full)
         except OSError:
             origin.fail(
                 "FILE_UNAVAILABLE",

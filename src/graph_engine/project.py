@@ -88,6 +88,7 @@ class Project:
     content_digest: str
     model_digest: str
     metadata: dict
+    locked: bool = False
 
     def report(self):
         return {
@@ -95,7 +96,7 @@ class Project:
             "phase": "composition",
             "engine_version": __version__,
             "project": self.metadata,
-            "locked": False,
+            "locked": self.locked,
             "release_ready": False,
             "modules": self.modules,
             "definitions": {key: len(self.model[key]) for key in SECTIONS},
@@ -103,8 +104,8 @@ class Project:
             "content_digest": self.content_digest,
             "model_digest": self.model_digest,
             "diagnostics": [],
-            "not_checked": [
-                "lock_cache",
+            "not_checked": ([] if self.locked else ["lock_cache"])
+            + [
                 "graphql_compatibility",
                 "expression_types",
                 "fixture_outcomes",
@@ -136,6 +137,7 @@ class Loader:
         self.definitions = {section: {} for section in SECTIONS}
         self.property_owners = {}
         self.writers = {}
+        self.module_origins = {}
 
     def load(self):
         project = self.document.data
@@ -208,7 +210,34 @@ class Loader:
             self.document.fail(
                 "MODULE_DUPLICATE", (*path, "id"), "Each module ID must be selected exactly once"
             )
-        if "path" in entry:
+        if entry["id"] in self.module_origins:
+            origin = self.module_origins[entry["id"]]
+            if "path" in entry:
+                matches = origin == {"kind": "local", "path": entry["path"]}
+            else:
+                matches = (
+                    origin["kind"] == "distribution"
+                    and origin.get("distribution") == canonicalize_name(entry["distribution"])
+                    and origin.get("resource") == entry["resource"]
+                )
+                if matches:
+                    compatible(
+                        entry["version"],
+                        version(origin["version"], self.document, path),
+                        self.document,
+                        path,
+                        "DISTRIBUTION_VERSION_CONFLICT",
+                    )
+            if not matches:
+                self.document.fail(
+                    "LOCK_MODULE_MISMATCH", path, "Locked origin differs from selection"
+                )
+            if origin["kind"] == "local":
+                root, manifest = self.root, origin["path"]
+            else:
+                root = Root(self.root.base, label=f"distribution:{origin['distribution']}/")
+                manifest = origin["resource"]
+        elif "path" in entry:
             root, manifest = self.root, entry["path"]
             origin = {"kind": "local", "path": manifest}
         else:

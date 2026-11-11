@@ -26,8 +26,18 @@ def main(argv=None) -> int:
     check.add_argument(
         "--locked",
         action="store_true",
-        help="Reserved; fails until locked cache validation is implemented",
+        help="Verify the lock and exact cached closure without discovery or fallback",
     )
+    check.add_argument("--cache", type=Path)
+    check.add_argument("--lockfile", help="Project-relative lock path")
+    modules = commands.add_parser("modules", help="Resolve modules into an offline cache")
+    module_commands = modules.add_subparsers(dest="module_command", required=True)
+    resolve = module_commands.add_parser(
+        "resolve", help="Cache verified content and propose a new lock"
+    )
+    resolve.add_argument("--project", type=Path, default=Path("project.yaml"))
+    resolve.add_argument("--cache", type=Path)
+    resolve.add_argument("--output", type=Path, help="New proposed lock path; never overwritten")
     ui = commands.add_parser("ui", help="Explicitly open the offline native prototype")
     ui.add_argument("--target", choices=("dev", "uat", "prod"), default="dev")
     args = parser.parse_args(argv)
@@ -50,11 +60,11 @@ def main(argv=None) -> int:
                     "implemented": [
                         "structural_validation",
                         "modular_draft_validation",
+                        "locked_module_cache",
                         "synthetic_demo_checks",
                         "optional_ui_prototype",
                     ],
                     "planned": [
-                        "locked_module_cache",
                         "semantic_compiler",
                         "nautobot_reader",
                         "neo4j_writer",
@@ -98,30 +108,22 @@ def main(argv=None) -> int:
             )
         )
         return int(any(r["status"] != "Passed" for r in results))
-    if args.command == "project":
+    if args.command in {"project", "modules"}:
         from .project import load_project
         from .project_files import ProjectError
 
-        if args.locked:
-            print(
-                json.dumps(
-                    {
-                        "valid": False,
-                        "phase": "composition",
-                        "locked": False,
-                        "release_ready": False,
-                        "diagnostics": [
-                            {
-                                "code": "LOCK_VALIDATION_UNSUPPORTED",
-                                "message": "Locked cache validation is not implemented; no draft fallback was attempted.",
-                            }
-                        ],
-                    }
-                )
-            )
-            return 2
         try:
-            report = load_project(args.project).report()
+            from .module_lock import check_locked, resolve_modules
+
+            cache = args.cache or args.project.absolute().parent / ".graph-engine/cache"
+            if args.command == "modules":
+                report = resolve_modules(args.project, cache, args.output)
+            elif args.locked:
+                report = check_locked(args.project, cache, args.lockfile).report()
+            else:
+                if args.lockfile:
+                    parser.error("--lockfile requires --locked")
+                report = load_project(args.project).report()
         except ProjectError as exc:
             print(
                 json.dumps(

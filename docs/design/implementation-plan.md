@@ -4,7 +4,9 @@ Current increment: project/module schemas, bounded read-only local/installed
 module loading, dependency/export checks, controlled property extensions, typed
 reference validation, and file/source provenance are implemented. See the
 [modular loading guide](../modular-loading.md). C08/C09 remain partial until
-immutable cache/lock handling, executable IR, and release bundles are delivered.
+executable IR and release bundles are delivered. Offline content-addressed caches,
+proposed locks, and locked composition validation are now implemented; see
+[cache and locks](../module-locks.md).
 
 The implementation proceeds through six milestones with working artifacts and exit criteria. Milestones are dependency gates, not calendar promises. The first public alpha includes the compiler, safe upsert runtime, optional native desktop workbench, generated diagrams, versioned documentation, PyPI distribution, and modular model projects isolated from engine upgrades. It does not include automatic deletion, live change capture, or transparent data rollback.
 

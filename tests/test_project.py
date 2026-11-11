@@ -463,11 +463,8 @@ def test_oversized_version_ranges_return_diagnostics(project, oversized_version)
 def test_cli_reports_success_failure_and_explicit_locked_refusal(project, capsys):
     assert main(["project", "check", "--project", str(project / "project.yaml")]) == 0
     assert json.loads(capsys.readouterr().out)["phase"] == "composition"
-    assert main(["project", "check", "--locked", "--project", str(project / "absent")]) == 2
-    assert (
-        json.loads(capsys.readouterr().out)["diagnostics"][0]["code"]
-        == "LOCK_VALIDATION_UNSUPPORTED"
-    )
+    assert main(["project", "check", "--locked", "--project", str(project / "absent")]) == 1
+    assert json.loads(capsys.readouterr().out)["diagnostics"][0]["code"] == "FILE_UNAVAILABLE"
     edit(
         project, "modules/acme_mac/relationships.yaml", lambda d: d["has_mac"].update(to="missing")
     )

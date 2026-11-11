@@ -7,8 +7,8 @@ and eventually deploying Nautobot data models into Neo4j property graphs.
 validates their composition, and reports file provenance without modifying
 authored sources. It also provides structural document checks, synthetic fixture
 checks, design documentation, and an optional native Python UI prototype.
-Locked dependency caches, row transformation, live Nautobot access, and Neo4j
-writes remain planned.
+Explicit module resolution now creates a content-addressed cache and proposed lock.
+Row transformation, live Nautobot access, and Neo4j writes remain planned.
 
 ## Local installation
 
@@ -55,8 +55,9 @@ load the declared file closure and validate module composition:
 It checks dependencies, version ranges, exports, qualified references, property
 ownership, mapping identity shapes, endpoints, and file integrity. The JSON
 report explicitly says `locked: false` and `release_ready: false`.
-`--locked` fails until cache/lock validation exists; it never falls back to an
-unlocked check. See the [modular loading guide](docs/modular-loading.md).
+`modules resolve` creates a proposed lock and cache. `project check --locked`
+verifies and replays that closure without package discovery or fallback. See the
+[cache and lock guide](docs/module-locks.md) and [modular loading guide](docs/modular-loading.md).
 
 These checks do not execute GraphQL, transformations, fixture expectations, or
 database queries. `demo-check` remains the three-case Device/Interface fixture

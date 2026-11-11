@@ -27,9 +27,9 @@ compatibility with an actual Nautobot instance has not been established.
 
 The JSON result includes the engine version, project metadata, selected module
 versions/origins, definition counts, file hashes, a content digest, and a model
-digest. It always reports `locked: false`, `release_ready: false`, and the checks
-not performed. Success exits 0; invalid composition exits 1. Unsupported locked
-validation exits 2. Errors identify a file, JSON pointer, and the nearest known
+digest. Draft checks report `locked: false`; locked checks report `locked: true`
+only after full lock/cache verification. Both report `release_ready: false` and
+checks not performed. Success exits 0; invalid composition or lock checks exit 1. Errors identify a file, JSON pointer, and the nearest known
 line/column; malformed-input errors may point to the document root. The loader
 stops on the first error so it never reports a partially loaded project as valid.
 
@@ -153,9 +153,9 @@ Editing authored text can alter the content digest without altering the model.
 ## Locks and public API
 
 A declared `lockfile` path is syntax-checked but neither read nor modified by an
-unlocked check. `project check --locked` fails explicitly, before loading files.
-Immutable cache creation, lock generation/verification, artifact import, upgrade
-replay, and release bundles are future increments. Installing/upgrading the engine
+unlocked check. Explicit resolution, proposed lock generation, and cached locked
+validation are described in the [cache and lock guide](module-locks.md). Artifact
+import, cross-engine upgrade replay, and release bundles remain future increments. Installing/upgrading the engine
 does not resolve modules or rewrite projects, fixtures, expected results, or locks.
 
 ```python

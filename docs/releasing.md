@@ -5,7 +5,7 @@ does not create a GitHub Release, publish to PyPI, enable a public documentation
 site, or expose source outside authorized repository access.
 
 The distribution is `opennv-graph-engine`; the Python import is `graph_engine`
-and the CLI is `graph-engine`. The development version is `0.1.0a2`. No PyPI name
+and the CLI is `graph-engine`. The development version is `0.1.0a3`. No PyPI name
 reservation or release is implied by that metadata.
 
 ## Before the first published release

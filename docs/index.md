@@ -4,7 +4,8 @@ Graph Engine is a native Python application with a headless production path.
 This repository implements read-only modular loading/composition validation,
 structural document checks, packaging, a synthetic fixture demonstration, and an
 optional desktop prototype. Offline module caches and proposed locks are supported;
-the row compiler and live integrations remain planned. See [cache and locks](module-locks.md). Start with the [modular loading guide](modular-loading.md).
+[offline compilation and graph preview](compiler-preview.md) are implemented.
+Live integrations and the generic suite runner remain planned. See [cache and locks](module-locks.md). Start with the [modular loading guide](modular-loading.md).
 
 ## Design
 

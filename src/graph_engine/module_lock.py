@@ -145,7 +145,7 @@ class CachedReader(Reader):
         return read_blob(self.blobs, self.cache, self.entries[name], self.origin)
 
 
-def check_locked(project, cache, lockfile=None):
+def locked_loader(project, cache, lockfile=None):
     loader = Loader(project)
     lock_reader = Reader()
     selected = lockfile or loader.document.data.get("lockfile", "model-lock.yaml")
@@ -211,4 +211,8 @@ def check_locked(project, cache, lockfile=None):
             "LOCK_MODULE_MISMATCH", ("module_digests",), "Unexpected module digest entries"
         )
     result.locked = True
-    return result
+    return loader, result
+
+
+def check_locked(project, cache, lockfile=None):
+    return locked_loader(project, cache, lockfile)[1]

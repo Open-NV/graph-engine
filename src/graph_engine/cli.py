@@ -38,6 +38,18 @@ def main(argv=None) -> int:
     resolve.add_argument("--project", type=Path, default=Path("project.yaml"))
     resolve.add_argument("--cache", type=Path)
     resolve.add_argument("--output", type=Path, help="New proposed lock path; never overwritten")
+    for command in ("compile", "preview"):
+        sub = commands.add_parser(
+            command,
+            help="Compile a model" if command == "compile" else "Preview verified local inputs",
+        )
+        sub.add_argument("--model", type=Path, required=True)
+        sub.add_argument("--locked", action="store_true")
+        sub.add_argument("--cache", type=Path)
+        sub.add_argument("--lockfile")
+        if command == "preview":
+            sub.add_argument("--dataset", required=True, help="Root-relative GraphDataset manifest")
+            sub.add_argument("--module", help="Use a selected module's fixture root")
     ui = commands.add_parser("ui", help="Explicitly open the offline native prototype")
     ui.add_argument("--target", choices=("dev", "uat", "prod"), default="dev")
     args = parser.parse_args(argv)
@@ -61,11 +73,11 @@ def main(argv=None) -> int:
                         "structural_validation",
                         "modular_draft_validation",
                         "locked_module_cache",
+                        "offline_compiler_preview",
                         "synthetic_demo_checks",
                         "optional_ui_prototype",
                     ],
                     "planned": [
-                        "semantic_compiler",
                         "nautobot_reader",
                         "neo4j_writer",
                     ],
@@ -108,6 +120,43 @@ def main(argv=None) -> int:
             )
         )
         return int(any(r["status"] != "Passed" for r in results))
+    if args.command in {"compile", "preview"}:
+        from .compiler import compile_model
+        from .fixture_input import load_dataset
+        from .preview import PreviewError, preview
+        from .project_files import ProjectError
+
+        try:
+            compiled = compile_model(
+                args.model, locked=args.locked, cache=args.cache, lockfile=args.lockfile
+            )
+            report = compiled.report()
+            if args.command == "preview":
+                fixture = load_dataset(compiled, args.model, args.dataset, args.module)
+                report = {
+                    **preview(
+                        compiled, json.loads(fixture.rows_json), json.loads(fixture.context_json)
+                    ).report(),
+                    "semantic_digest": compiled.semantic_digest,
+                    "locked": compiled.locked,
+                    "input_files": json.loads(fixture.files_json),
+                }
+        except (ProjectError, PreviewError) as exc:
+            print(
+                json.dumps(
+                    {
+                        "valid": False,
+                        "phase": "compile"
+                        if isinstance(exc, ProjectError)
+                        else exc.diagnostic["phase"],
+                        "release_ready": False,
+                        "diagnostics": [exc.diagnostic],
+                    }
+                )
+            )
+            return 1
+        print(json.dumps(report, indent=2))
+        return 0
     if args.command in {"project", "modules"}:
         from .project import load_project
         from .project_files import ProjectError

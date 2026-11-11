@@ -115,7 +115,14 @@ def main(argv=None) -> int:
         try:
             from .module_lock import check_locked, resolve_modules
 
-            cache = args.cache or args.project.absolute().parent / ".graph-engine/cache"
+            try:
+                cache = (
+                    args.cache or args.project.absolute().parent.resolve() / ".graph-engine/cache"
+                )
+            except (OSError, RuntimeError) as exc:
+                raise ProjectError(
+                    "FILE_UNAVAILABLE", "Project directory cannot be resolved", args.project.name
+                ) from exc
             if args.command == "modules":
                 report = resolve_modules(args.project, cache, args.output)
             elif args.locked:

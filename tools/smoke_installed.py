@@ -30,6 +30,7 @@ def copy_resources(source, destination):
 
 
 with tempfile.TemporaryDirectory(prefix="graph-engine-modular-") as temporary:
+    temporary = Path(temporary).resolve()
     project = Path(temporary) / "project"
     copy_resources(resources.joinpath("demo", "modular"), project)
     result = load_project(project / "project.yaml")

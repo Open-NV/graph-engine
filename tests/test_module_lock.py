@@ -218,3 +218,14 @@ def test_cli_resolve_and_locked_check(project, tmp_path, capsys):
     (project / "model-lock.yaml").unlink()
     assert main(["project", "check", "--locked", *args]) == 1
     assert not json.loads(capsys.readouterr().out)["valid"]
+
+
+def test_default_cli_cache_uses_resolved_project_anchor(project, tmp_path, capsys):
+    alias = tmp_path / "project-alias"
+    alias.symlink_to(project, target_is_directory=True)
+    args = ["--project", str(alias / "project.yaml")]
+    assert main(["modules", "resolve", *args]) == 0
+    capsys.readouterr()
+    (project / "model-lock.yaml.proposed").rename(project / "model-lock.yaml")
+    assert main(["project", "check", "--locked", *args]) == 0
+    assert json.loads(capsys.readouterr().out)["locked"]

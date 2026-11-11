@@ -47,11 +47,11 @@ class Document:
         raise ProjectError(code, message, self.file, parts, line, column)
 
 
-def relative_path(value):
+def relative_path(value, max_length=512):
     if (
         not isinstance(value, str)
         or not value
-        or len(value) > 512
+        or len(value) > max_length
         or any(character in value for character in '\\:*?[]<>|"\x00\r\n')
         or any(part in {"", ".", ".."} for part in value.split("/"))
         or PurePosixPath(value).is_absolute()
@@ -128,6 +128,10 @@ class Reader:
     total_bytes: int = 0
     document_nodes: int = 0
 
+    def read_bytes(self, root, full):
+        with _open_regular(root.base, full.parts) as stream:
+            return stream.read(MAX_BYTES + 1)
+
     def read(self, root, value, origin, parts):
         try:
             relative = relative_path(value)
@@ -138,14 +142,13 @@ class Reader:
             origin.fail(
                 "RESOURCE_NOT_LISTED", parts, "File is not owned by the selected distribution"
             )
-        key = (root.base, full)
+        key = (root.base, root.label, full)
         if key in self.snapshots:
             return self.snapshots[key][1]
         if len(self.snapshots) >= MAX_FILES:
             origin.fail("PROJECT_LIMIT", parts, "Project exceeds the 256-file limit")
         try:
-            with _open_regular(root.base, full.parts) as stream:
-                raw = stream.read(MAX_BYTES + 1)
+            raw = self.read_bytes(root, full)
         except OSError:
             origin.fail(
                 "FILE_UNAVAILABLE",
@@ -160,7 +163,7 @@ class Reader:
 
     def document(self, root, value, origin, parts):
         raw = self.read(root, value, origin, parts)
-        key = (root.base, root.prefix / value)
+        key = (root.base, root.label, root.prefix / value)
         if key in self.documents:
             return self.documents[key]
         file = root.name(value)

@@ -9,6 +9,7 @@ from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
 KINDS = {
+    "GraphModelLock": "graphmodel-lock-v1alpha1.schema.json",
     "GraphModel": "graphmodel-v1alpha1.schema.json",
     "GraphDataset": "graphdataset-v1alpha1.schema.json",
     "GraphTestSuite": "graphtest-suite-v1alpha1.schema.json",

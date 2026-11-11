@@ -53,7 +53,7 @@ def test_rejects_ambiguous_unsafe_or_unbounded_input(raw):
         parse_document(raw)
 
 
-@pytest.mark.parametrize("kind", [None, [], {}, "GraphModelLock", "unknown"])
+@pytest.mark.parametrize("kind", [None, [], {}, "GraphRelease", "unknown"])
 def test_invalid_kind_is_a_document_error(tmp_path, kind):
     path = tmp_path / "model.json"
     path.write_text(json.dumps({"kind": kind}))

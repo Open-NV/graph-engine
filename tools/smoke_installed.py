@@ -7,6 +7,7 @@ from importlib.resources import as_file, files
 from pathlib import Path
 
 from graph_engine.cli import main
+from graph_engine.module_lock import check_locked, resolve_modules
 from graph_engine.project import load_project
 from graph_engine.ui.sample_data import run_fixture_checks
 from graph_engine.validation import validate_document
@@ -29,10 +30,15 @@ def copy_resources(source, destination):
 
 
 with tempfile.TemporaryDirectory(prefix="graph-engine-modular-") as temporary:
+    temporary = Path(temporary).resolve()
     project = Path(temporary) / "project"
     copy_resources(resources.joinpath("demo", "modular"), project)
     result = load_project(project / "project.yaml")
     assert result.report()["definitions"]["nodes"] == 3
     assert result.model["relationships"]["acme_mac::has_mac"]["from"] == "core_inventory::interface"
+    cache = Path(temporary) / "cache"
+    resolve_modules(project / "project.yaml", cache)
+    (project / "model-lock.yaml.proposed").rename(project / "model-lock.yaml")
+    assert check_locked(project / "project.yaml", cache).locked
 assert not any(name.startswith("PySide6") for name in sys.modules)
 print(json.dumps({"installed_package": "passed", "resources": "passed", "qt_imported": False}))

@@ -12,6 +12,7 @@ markdown_extensions:
 nav:
   - Overview: index.md
   - Modular loading: modular-loading.md
+  - Module cache and locks: module-locks.md
   - Architecture: design/architecture.md
   - YAML contracts: design/model-specification.md
   - Implementation plan: design/implementation-plan.md
@@ -20,3 +21,4 @@ nav:
   - Releases: releasing.md
   - Foundation decision: decisions/0001-foundation.md
   - Modular loading decision: decisions/0002-modular-draft-loading.md
+  - Cache and lock decision: decisions/0003-cache-and-lock-replay.md

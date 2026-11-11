@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0a2 (unreleased)
+
+- Cache verified module file closures in read-only content-addressed blobs.
+- Generate deterministic proposed locks without replacing accepted locks.
+- Validate locked local sources and replay installed packs offline from cache.
+- Reject stale locks, corrupt/missing cache content, and mismatched provenance.
+
+
 ## Unreleased
 
 - Add offline modular project loading for explicit local and installed data packs.

@@ -130,9 +130,9 @@ during a check. A draft read is not an atomic filesystem snapshot.
 
 Queries, authored docs, suites, dataset manifests, expected graphs, captured source
 schemas, and nested fixture/query-result files enter the recorded closure when
-explicitly referenced. Suite/dataset/expected-graph structures are checked;
-fixture file hashes and any declared captured-schema hashes are verified.
-Suite references currently use the existing flat test contracts:
+explicitly referenced. Suite/dataset/expected-graph structures are checked.
+Fixture file hashes and declared hashes for referenced captured-schema files are
+verified. Suite references currently use the existing flat test contracts:
 cross-module expected-graph/assertion references and full suite semantics are
 not implemented. A suite's `model` pointer is read for containment/existence;
 it does not select another model. Tests and Cypher are never executed here.

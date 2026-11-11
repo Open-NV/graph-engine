@@ -1,0 +1,19 @@
+name: Bug report
+description: Report a reproducible defect using synthetic data
+body:
+  - type: markdown
+    attributes:
+      value: "For security concerns, follow SECURITY.md. Do not attach credentials or production inventory."
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Include the version, command, and a synthetic fixture.
+    validations:
+      required: true

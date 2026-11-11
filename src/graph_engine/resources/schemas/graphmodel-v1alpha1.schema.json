@@ -1,0 +1,960 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ngm:graphmodel:v1alpha1",
+  "title": "Draft GraphModel v1alpha1 structural schema",
+  "description": "Design artifact. Structural validation only; compiler semantic checks are specified separately.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "const": "graphmodel/v1alpha1"
+    },
+    "kind": {
+      "const": "GraphModel"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "adapter": {
+            "const": "nautobot_graphql"
+          }
+        },
+        "required": [
+          "adapter"
+        ],
+        "additionalProperties": false
+      },
+      "minProperties": 1
+    },
+    "datasets": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/dataset"
+      },
+      "minProperties": 1
+    },
+    "schema": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/node"
+          },
+          "minProperties": 1
+        },
+        "relationships": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/relationship"
+          },
+          "minProperties": 0
+        }
+      },
+      "required": [
+        "nodes",
+        "relationships"
+      ],
+      "additionalProperties": false
+    },
+    "mappings": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/mapping"
+      },
+      "minProperties": 1
+    },
+    "sync": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "upsert"
+        },
+        "missing_records": {
+          "const": "retain"
+        },
+        "on_unresolved": {
+          "const": "error"
+        },
+        "on_conflict": {
+          "const": "error"
+        },
+        "batch_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "mode",
+        "missing_records",
+        "on_unresolved",
+        "on_conflict",
+        "batch_size"
+      ],
+      "additionalProperties": false
+    },
+    "views": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/view"
+      },
+      "minProperties": 1
+    },
+    "documentation": {
+      "type": "object",
+      "properties": {
+        "audience": {
+          "enum": [
+            "public",
+            "internal"
+          ]
+        },
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/example"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "audience",
+        "include",
+        "examples"
+      ],
+      "additionalProperties": false
+    },
+    "testing": {
+      "type": "object",
+      "properties": {
+        "suites": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required_profiles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "offline",
+              "neo4j"
+            ]
+          }
+        }
+      },
+      "required": [
+        "suites",
+        "required_profiles"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "sources",
+    "datasets",
+    "schema",
+    "mappings",
+    "sync",
+    "views",
+    "documentation"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "transform": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "enum": [
+            "trim",
+            "lower",
+            "upper",
+            "uuid",
+            "mac",
+            "ip_host",
+            "integer",
+            "boolean",
+            "datetime_utc"
+          ]
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "additionalProperties": false
+    },
+    "expression": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$"
+            },
+            "transforms": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/transform"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "literal": {
+              "anyOf": [
+                {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                }
+              ]
+            },
+            "transforms": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/transform"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "literal"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "expressions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/expression"
+      },
+      "minProperties": 0
+    },
+    "property": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "string",
+            "integer",
+            "float",
+            "boolean",
+            "date",
+            "datetime",
+            "list"
+          ]
+        },
+        "items": {
+          "enum": [
+            "string",
+            "integer",
+            "float",
+            "boolean",
+            "date",
+            "datetime"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "on_missing": {
+          "enum": [
+            "error",
+            "preserve"
+          ]
+        },
+        "on_null": {
+          "enum": [
+            "error",
+            "preserve",
+            "remove"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "description"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "list"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "items"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "items"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "properties": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/property"
+      },
+      "minProperties": 0
+    },
+    "node_identity": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "strategy": {
+              "const": "source_record"
+            },
+            "namespace": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "strategy",
+            "namespace"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "strategy": {
+              "const": "composite"
+            },
+            "namespace": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "strategy",
+            "namespace",
+            "fields"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "node": {
+      "type": "object",
+      "properties": {
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "domain": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identity": {
+          "$ref": "#/$defs/node_identity"
+        },
+        "properties": {
+          "$ref": "#/$defs/properties"
+        }
+      },
+      "required": [
+        "labels",
+        "domain",
+        "description",
+        "identity",
+        "properties"
+      ],
+      "additionalProperties": false
+    },
+    "bounds": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "additionalProperties": false
+    },
+    "rel_identity": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "strategy": {
+              "const": "endpoints"
+            }
+          },
+          "required": [
+            "strategy"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "strategy": {
+              "const": "discriminated"
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "strategy",
+            "fields"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "relationship": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fact": {
+          "enum": [
+            "configured",
+            "observed",
+            "derived"
+          ]
+        },
+        "identity": {
+          "$ref": "#/$defs/rel_identity"
+        },
+        "cardinality": {
+          "type": "object",
+          "properties": {
+            "outgoing": {
+              "$ref": "#/$defs/bounds"
+            },
+            "incoming": {
+              "$ref": "#/$defs/bounds"
+            }
+          },
+          "required": [
+            "outgoing",
+            "incoming"
+          ],
+          "additionalProperties": false
+        },
+        "properties": {
+          "$ref": "#/$defs/properties"
+        }
+      },
+      "required": [
+        "type",
+        "from",
+        "to",
+        "description",
+        "fact",
+        "identity",
+        "cardinality",
+        "properties"
+      ],
+      "additionalProperties": false
+    },
+    "pagination": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "offset"
+        },
+        "limit_variable": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "offset_variable": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "page_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "max_pages": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_records": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "mode",
+        "limit_variable",
+        "offset_variable",
+        "page_size",
+        "max_pages",
+        "max_records"
+      ],
+      "additionalProperties": false
+    },
+    "dataset": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operation": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "variables": {
+          "type": "object"
+        },
+        "records": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$"
+        },
+        "pagination": {
+          "$ref": "#/$defs/pagination"
+        },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "partial"
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "mode",
+            "description"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "source",
+        "query",
+        "operation",
+        "variables",
+        "records",
+        "pagination",
+        "coverage"
+      ],
+      "additionalProperties": false
+    },
+    "node_emit": {
+      "type": "object",
+      "properties": {
+        "node": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "when_present": {
+          "$ref": "#/$defs/expression"
+        },
+        "identity": {
+          "$ref": "#/$defs/expressions"
+        },
+        "properties": {
+          "$ref": "#/$defs/expressions"
+        }
+      },
+      "required": [
+        "node",
+        "identity",
+        "properties"
+      ],
+      "additionalProperties": false
+    },
+    "endpoint": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "local": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            }
+          },
+          "required": [
+            "local"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "node": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "identity": {
+              "$ref": "#/$defs/expressions"
+            }
+          },
+          "required": [
+            "node",
+            "identity"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "rel_emit": {
+      "type": "object",
+      "properties": {
+        "relationship": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "when_present": {
+          "$ref": "#/$defs/expression"
+        },
+        "from": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "to": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "identity": {
+          "$ref": "#/$defs/expressions"
+        },
+        "properties": {
+          "$ref": "#/$defs/expressions"
+        }
+      },
+      "required": [
+        "relationship",
+        "from",
+        "to",
+        "properties"
+      ],
+      "additionalProperties": false
+    },
+    "mapping": {
+      "type": "object",
+      "properties": {
+        "dataset": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "for_each": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$"
+              },
+              "as": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              }
+            },
+            "required": [
+              "path",
+              "as"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "nodes": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/node_emit"
+          },
+          "minProperties": 0
+        },
+        "relationships": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/rel_emit"
+          },
+          "minProperties": 0
+        }
+      },
+      "required": [
+        "dataset",
+        "nodes",
+        "relationships"
+      ],
+      "additionalProperties": false
+    },
+    "view": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "direction": {
+          "enum": [
+            "LR",
+            "TB"
+          ]
+        },
+        "max_nodes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "nodes",
+        "relationships",
+        "direction",
+        "max_nodes"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "synthetic": {
+          "const": true
+        },
+        "fixtures": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minProperties": 1
+        },
+        "expected": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "synthetic",
+        "fixtures",
+        "expected"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,24 @@
+format_version = 1
+execution = "manual"
+automatic_pr_reviews = false
+
+[[roles]]
+id = "primary-writer"
+instructions = ".agents/primary-writer.md"
+purpose = "Implement authorized code and resolve review findings"
+can_edit = true
+provider = "codex"
+
+[[roles]]
+id = "project-steward"
+instructions = ".agents/project-steward.md"
+purpose = "Open-source scope, organization, contributor experience, and maintenance review"
+can_edit = false
+provider = "unconfigured"
+
+[[roles]]
+id = "technical-reviewer"
+instructions = ".agents/technical-reviewer.md"
+purpose = "Correctness, security, tests, dependency hygiene, and dead-code review"
+can_edit = false
+provider = "unconfigured"

@@ -1,0 +1,7 @@
+include README.md CONTRIBUTING.md SECURITY.md GOVERNANCE.md CODE_OF_CONDUCT.md CHANGELOG.md AGENTS.md mkdocs.yml
+recursive-include docs *.md *.html
+recursive-include .agents *.md *.toml
+recursive-include src/graph_engine/resources *.json *.yaml *.graphql *.md
+recursive-include tests *.py
+recursive-include tools *.py
+global-exclude *.py[cod] .DS_Store

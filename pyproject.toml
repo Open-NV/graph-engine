@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opennv-graph-engine"
+version = "0.1.0a0"
+description = "Declarative graph model tooling for Nautobot and Neo4j"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "OpenNV contributors"}]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: System :: Networking",
+]
+dependencies = ["PyYAML>=6.0.2,<7", "jsonschema>=4.23,<5"]
+
+[project.optional-dependencies]
+ui = ["PySide6-Essentials==6.10.3"]
+docs = ["mkdocs>=1.6,<2"]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1", "build>=1.2,<2", "twine>=6,<7"]
+
+[project.scripts]
+graph-engine = "graph_engine.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Open-NV/graph-engine"
+Issues = "https://github.com/Open-NV/graph-engine/issues"
+Documentation = "https://github.com/Open-NV/graph-engine/tree/main/docs"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+graph_engine = ["resources/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

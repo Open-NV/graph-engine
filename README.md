@@ -1,0 +1,80 @@
+# Graph Engine
+
+Graph Engine is OpenNV's Python application for defining, validating, documenting,
+and eventually deploying Nautobot data models into Neo4j property graphs.
+
+**Private, pre-alpha scaffold.** This repository contains the design, packaged
+schemas and synthetic examples, structural document validation, fixture checks,
+and an optional native Python UI prototype. The module resolver, semantic
+compiler, live Nautobot reader, and Neo4j writer are planned, not implemented.
+
+## Local installation
+
+Python 3.11 or newer is required. The proposed PyPI distribution name is
+`opennv-graph-engine`; this repository has not published a PyPI release.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -e '.[dev,docs]'
+.venv/bin/graph-engine doctor
+.venv/bin/graph-engine demo-check
+```
+
+On Windows, use `.venv\Scripts\python.exe` and `.venv\Scripts\graph-engine.exe`.
+For the desktop prototype, install `.[ui]` into the same environment and run:
+
+```sh
+.venv/bin/python -m pip install -e '.[ui]'
+.venv/bin/graph-engine ui --target dev
+.venv/bin/graph-engine ui --target uat
+.venv/bin/graph-engine ui --target prod
+```
+
+All three targets use synthetic data in the prototype. The UI opens no web
+listener and makes no database connections. It uses PySide6 Qt Widgets; no
+JavaScript, Django, React, or embedded browser is involved. Installing the UI
+extra never starts a window. `GRAPH_ENGINE_RUNTIME=production` or
+`graph-engine --runtime production ...` prohibits UI startup; a production
+environment setting cannot be overridden with `--runtime local`.
+
+`graph-engine validate path/to/model.yaml` checks the flat document's structure
+only. A passing result does **not** certify source compatibility, mapping
+semantics, deployment safety, or a modular project manifest. `demo-check` compares
+three bundled Device/Interface examples against stored expectations; it is not
+the future generic test runner.
+
+The current structural checker accepts at most 1 MiB, 64 nesting levels, 512
+items per sequence, 1,024 entries per mapping, and 20,000 parser events. It reports
+up to 100 schema errors plus an explicit truncation marker. These conservative
+scaffold limits apply to YAML and JSON before schema evaluation; they are not
+production graph-size limits. JSON exponent numbers retain their numeric type.
+
+## Development
+
+```sh
+.venv/bin/python -m pytest
+.venv/bin/ruff check .
+.venv/bin/ruff format --check .
+.venv/bin/python -m mkdocs build --strict
+.venv/bin/python -m build
+.venv/bin/python -m twine check dist/*
+```
+
+CI checks the built package in a clean environment outside the source checkout.
+The documentation site is static HTML/CSS with no JavaScript. Authored docs live
+in `docs/`; generated sites, wheels, local captures, and reviewer outputs are
+ignored. Do not put organization model sources inside `site-packages`.
+
+## Project organization
+
+- [Design and implementation plan](docs/index.md)
+- [Contributing](CONTRIBUTING.md), [governance](GOVERNANCE.md), and [security](SECURITY.md)
+- [Three contributor roles](.agents/README.md) and [review workflow](docs/contributing/ai-review.md)
+- [Release readiness](docs/releasing.md)
+- [Change history](CHANGELOG.md)
+
+The core architectural requirement is that engine upgrades preserve separately
+owned custom modules, queries, tests, documentation, and dependency locks.
+Reusable packs and organization workspaces have independent versioning.
+
+Licensed under [Apache 2.0](LICENSE), following existing OpenNV projects.

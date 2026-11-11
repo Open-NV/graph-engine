@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "const": "graphmodel-tests/v1alpha1"
+    },
+    "kind": {
+      "const": "GraphDataset"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "enum": [
+            "synthetic",
+            "capture",
+            "sanitized_capture"
+          ]
+        },
+        "visibility": {
+          "enum": [
+            "public",
+            "private"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "origin",
+        "visibility"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "graph_scope_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_instances": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minProperties": 1
+        }
+      },
+      "required": [
+        "graph_scope_id",
+        "source_instances"
+      ],
+      "additionalProperties": false
+    },
+    "datasets": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "enum": [
+              "graphql_pages",
+              "records_jsonl"
+            ]
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "record_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "query_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "variables": {
+            "type": "object"
+          },
+          "transport_complete": {
+            "type": "boolean"
+          },
+          "source_schema_status": {
+            "enum": [
+              "unverified",
+              "captured"
+            ]
+          },
+          "source_schema_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "capture_started_at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capture_finished_at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_schema_file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope_description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "page_receipts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "requested_limit": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "returned_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "response_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "offset",
+                "requested_limit",
+                "returned_count",
+                "response_sha256"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "format",
+          "files",
+          "record_count",
+          "query_sha256",
+          "variables",
+          "transport_complete",
+          "source_schema_status"
+        ],
+        "additionalProperties": false
+      },
+      "minProperties": 1
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "context",
+    "datasets"
+  ],
+  "additionalProperties": false
+}

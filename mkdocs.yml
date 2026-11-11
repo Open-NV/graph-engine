@@ -1,0 +1,20 @@
+site_name: Graph Engine
+site_description: Native Python graph model tooling from OpenNV
+repo_url: https://github.com/Open-NV/graph-engine
+strict: true
+theme:
+  name: null
+  custom_dir: docs/_theme
+plugins: []
+markdown_extensions:
+  - tables
+  - fenced_code
+nav:
+  - Overview: index.md
+  - Architecture: design/architecture.md
+  - YAML contracts: design/model-specification.md
+  - Implementation plan: design/implementation-plan.md
+  - AI review: contributing/ai-review.md
+  - Review template: contributing/review-template.md
+  - Releases: releasing.md
+  - Foundation decision: decisions/0001-foundation.md

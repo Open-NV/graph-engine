@@ -1,0 +1,125 @@
+apiVersion: graphmodel/v1alpha1
+kind: GraphModel
+
+metadata:
+  name: example.infrastructure
+  version: 0.1.0
+  description: A minimal device and interface graph for a synthetic inventory.
+
+sources:
+  nautobot:
+    adapter: nautobot_graphql
+
+datasets:
+  interfaces:
+    source: nautobot
+    query: queries/interfaces.graphql
+    operation: Interfaces
+    variables: {}
+    records: data.interfaces
+    pagination:
+      mode: offset
+      limit_variable: limit
+      offset_variable: offset
+      page_size: 500
+      max_pages: 1000
+      max_records: 500000
+    coverage:
+      mode: partial
+      description: The visible interface projection is not deletion authority.
+
+schema:
+  nodes:
+    device:
+      labels: [Device]
+      domain: physical
+      description: A physical device represented by a Nautobot device record.
+      identity:
+        strategy: source_record
+        namespace: dcim.device
+      properties:
+        name:
+          type: string
+          required: true
+          description: The inventory name of the device.
+
+    interface:
+      labels: [Interface]
+      domain: physical
+      description: An interface owned by one physical device.
+      identity:
+        strategy: source_record
+        namespace: dcim.interface
+      properties:
+        name:
+          type: string
+          required: true
+          description: The inventory name of the interface.
+
+  relationships:
+    has_interface:
+      type: HAS_INTERFACE
+      from: device
+      to: interface
+      description: The source device owns the destination interface.
+      fact: configured
+      identity:
+        strategy: endpoints
+      cardinality:
+        outgoing: {min: 0, max: null}
+        incoming: {min: 1, max: 1}
+      properties: {}
+
+mappings:
+  interface_rows:
+    dataset: interfaces
+    nodes:
+      device:
+        node: device
+        identity:
+          id: {path: row.device.id}
+        properties:
+          name: {path: row.device.name}
+      interface:
+        node: interface
+        identity:
+          id: {path: row.id}
+        properties:
+          name: {path: row.name}
+    relationships:
+      device_interface:
+        relationship: has_interface
+        from: {local: device}
+        to: {local: interface}
+        properties: {}
+
+sync:
+  mode: upsert
+  missing_records: retain
+  on_unresolved: error
+  on_conflict: error
+  batch_size: 500
+
+views:
+  physical_inventory:
+    title: Devices and interfaces
+    description: Device ownership of physical interfaces.
+    nodes: [device, interface]
+    relationships: [has_interface]
+    direction: LR
+    max_nodes: 30
+
+documentation:
+  audience: public
+  include: [docs/overview.md]
+  examples:
+    - id: two_interfaces
+      description: One synthetic switch with two synthetic interfaces.
+      synthetic: true
+      fixtures:
+        interfaces: fixtures/interfaces.json
+      expected: fixtures/expected.json
+
+testing:
+  suites: [tests/suite.yaml]
+  required_profiles: [offline, neo4j]

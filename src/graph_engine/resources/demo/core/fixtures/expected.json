@@ -1,0 +1,11 @@
+{
+  "nodes": [
+    {"definition": "device", "source_id": "00000000-0000-4000-8000-000000000001", "properties": {"name": "demo-switch-01"}},
+    {"definition": "interface", "source_id": "00000000-0000-4000-8000-000000000101", "properties": {"name": "Ethernet1"}},
+    {"definition": "interface", "source_id": "00000000-0000-4000-8000-000000000102", "properties": {"name": "Ethernet2"}}
+  ],
+  "relationships": [
+    {"definition": "has_interface", "from_definition": "device", "from_source_id": "00000000-0000-4000-8000-000000000001", "to_definition": "interface", "to_source_id": "00000000-0000-4000-8000-000000000101", "properties": {}},
+    {"definition": "has_interface", "from_definition": "device", "from_source_id": "00000000-0000-4000-8000-000000000001", "to_definition": "interface", "to_source_id": "00000000-0000-4000-8000-000000000102", "properties": {}}
+  ]
+}

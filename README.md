@@ -37,6 +37,11 @@ extra never starts a window. `GRAPH_ENGINE_RUNTIME=production` or
 `graph-engine --runtime production ...` prohibits UI startup; a production
 environment setting cannot be overridden with `--runtime local`.
 
+The UI also needs the operating system's Qt graphics libraries. On the Ubuntu
+CI image, `libegl1` supplies the required `libEGL.so.1`, even when rendering
+offscreen. A desktop session additionally needs its platform's display libraries.
+These are optional desktop prerequisites; the base engine does not need them.
+
 `graph-engine validate path/to/model.yaml` checks the flat document's structure
 only. A passing result does **not** certify source compatibility, mapping
 semantics, deployment safety, or a modular project manifest. `demo-check` compares

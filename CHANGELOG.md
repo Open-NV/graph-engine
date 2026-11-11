@@ -9,5 +9,6 @@
 - Package synthetic fixtures and the optional native desktop prototype.
 - Define the primary writer, project steward, and technical reviewer roles.
 - Add contributor/security/governance policies, CI, and build-only release scaffolding.
+- Install the Linux graphics runtime required by the offscreen UI CI job.
 
 No PyPI distribution or production-compatible engine has been released.

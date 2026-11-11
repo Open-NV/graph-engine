@@ -3,10 +3,12 @@
 Graph Engine is OpenNV's Python application for defining, validating, documenting,
 and eventually deploying Nautobot data models into Neo4j property graphs.
 
-**Private, pre-alpha scaffold.** This repository contains the design, packaged
-schemas and synthetic examples, structural document validation, fixture checks,
-and an optional native Python UI prototype. The module resolver, semantic
-compiler, live Nautobot reader, and Neo4j writer are planned, not implemented.
+**Private, pre-alpha.** The core loads local and installed data-pack modules,
+validates their composition, and reports file provenance without modifying
+authored sources. It also provides structural document checks, synthetic fixture
+checks, design documentation, and an optional native Python UI prototype.
+Locked dependency caches, row transformation, live Nautobot access, and Neo4j
+writes remain planned.
 
 ## Local installation
 
@@ -42,11 +44,23 @@ CI image, `libegl1` supplies the required `libEGL.so.1`, even when rendering
 offscreen. A desktop session additionally needs its platform's display libraries.
 These are optional desktop prerequisites; the base engine does not need them.
 
-`graph-engine validate path/to/model.yaml` checks the flat document's structure
-only. A passing result does **not** certify source compatibility, mapping
-semantics, deployment safety, or a modular project manifest. `demo-check` compares
-three bundled Device/Interface examples against stored expectations; it is not
-the future generic test runner.
+`graph-engine validate path/to/document.yaml` checks one flat model, project,
+module, or supported test document's structure only. Use the project command to
+load the declared file closure and validate module composition:
+
+```sh
+.venv/bin/graph-engine project check --project src/graph_engine/resources/demo/modular/project.yaml
+```
+
+It checks dependencies, version ranges, exports, qualified references, property
+ownership, mapping identity shapes, endpoints, and file integrity. The JSON
+report explicitly says `locked: false` and `release_ready: false`.
+`--locked` fails until cache/lock validation exists; it never falls back to an
+unlocked check. See the [modular loading guide](docs/modular-loading.md).
+
+These checks do not execute GraphQL, transformations, fixture expectations, or
+database queries. `demo-check` remains the three-case Device/Interface fixture
+demonstration, separate from the future generic test runner.
 
 The current structural checker accepts at most 1 MiB, 64 nesting levels, 512
 items per sequence, 1,024 entries per mapping, and 20,000 parser events. It reports

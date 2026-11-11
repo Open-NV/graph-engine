@@ -1,0 +1,22 @@
+apiVersion: graphmodel-tests/v1alpha1
+kind: GraphDataset
+metadata:
+  id: duplicate_row
+  description: Synthetic duplicate-row interface response.
+  origin: synthetic
+  visibility: public
+context:
+  graph_scope_id: fixture-infrastructure
+  source_instances:
+    nautobot: fixture-nautobot
+datasets:
+  interfaces:
+    format: graphql_pages
+    files:
+    - path: tests/datasets/duplicate-row/interfaces.json
+      sha256: e8d3a90fa6e6828392d5ed74cc8da9fa6218ee83f03cb2a9c97aac5a07ed6b50
+    record_count: 3
+    query_sha256: c9c2a8e1ef219cebf2e6df8603bf5058fbdcc3f6358161be26e40ecd45cc772d
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified

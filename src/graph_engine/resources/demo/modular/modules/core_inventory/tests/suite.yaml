@@ -1,0 +1,87 @@
+apiVersion: graphmodel-tests/v1alpha1
+kind: GraphTestSuite
+metadata:
+  name: core_inventory
+  description: Local replay, model conformance, exact outcomes, and writer idempotence.
+model: module.yaml
+datasets:
+  core: tests/datasets/core/manifest.yaml
+  duplicate_row: tests/datasets/duplicate-row/manifest.yaml
+  missing_device: tests/datasets/missing-device/manifest.yaml
+cases:
+- id: core_graph
+  dataset: core
+  profiles:
+  - offline
+  - neo4j
+  expect:
+    outcome: success
+    graph:
+      path: tests/expected/core.graph.json
+      match: exact
+    model_conformance: required
+    assertions:
+    - kind: node_count
+      node: device
+      equals: 1
+    - kind: node_count
+      node: interface
+      equals: 2
+    - kind: relationship_count
+      relationship: has_interface
+      equals: 2
+- id: duplicate_row_is_one_entity
+  dataset: duplicate_row
+  profiles:
+  - offline
+  - neo4j
+  expect:
+    outcome: success
+    graph:
+      path: tests/expected/core.graph.json
+      match: exact
+    model_conformance: required
+    assertions:
+    - kind: node_count
+      node: device
+      equals: 1
+    - kind: node_count
+      node: interface
+      equals: 2
+    - kind: relationship_count
+      relationship: has_interface
+      equals: 2
+- id: required_device_identity
+  dataset: missing_device
+  profiles:
+  - offline
+  - neo4j
+  expect:
+    outcome: diagnostic
+    diagnostics:
+    - phase: transform
+      code: IDENTITY_MISSING
+      mapping: interface_rows
+      path: row.device.id
+- id: repeat_apply
+  dataset: core
+  profiles:
+  - neo4j
+  expect:
+    outcome: success
+    graph:
+      path: tests/expected/core.graph.json
+      match: exact
+    model_conformance: required
+    assertions:
+    - kind: node_count
+      node: device
+      equals: 1
+    - kind: node_count
+      node: interface
+      equals: 2
+    - kind: relationship_count
+      relationship: has_interface
+      equals: 2
+    - kind: idempotence
+      applications: 2

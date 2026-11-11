@@ -1,0 +1,31 @@
+assignment_rows:
+  dataset: mac_assignments
+  nodes:
+    interface_metadata:
+      node: core_inventory::interface
+      identity:
+        id:
+          path: row.interface.id
+      properties:
+        acme_mac_inventory_id:
+          path: row.inventory_id
+    mac:
+      node: mac_address
+      identity:
+        address:
+          path: row.address
+          transforms:
+          - op: mac
+      properties:
+        address:
+          path: row.address
+          transforms:
+          - op: mac
+  relationships:
+    assignment:
+      relationship: has_mac
+      from:
+        local: interface_metadata
+      to:
+        local: mac
+      properties: {}

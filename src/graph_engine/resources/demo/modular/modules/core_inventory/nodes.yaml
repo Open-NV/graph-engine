@@ -1,0 +1,26 @@
+device:
+  labels:
+  - Device
+  domain: physical
+  description: A physical device represented by a Nautobot device record.
+  identity:
+    strategy: source_record
+    namespace: dcim.device
+  properties:
+    name:
+      type: string
+      required: true
+      description: The inventory name of the device.
+interface:
+  labels:
+  - Interface
+  domain: physical
+  description: An interface owned by one physical device.
+  identity:
+    strategy: source_record
+    namespace: dcim.interface
+  properties:
+    name:
+      type: string
+      required: true
+      description: The inventory name of the interface.

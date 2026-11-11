@@ -1,0 +1,33 @@
+apiVersion: graphmodel-module/v1alpha1
+kind: GraphModule
+metadata:
+  id: acme_mac
+  version: 0.1.0
+  description: Synthetic custom MAC assignments and an owned interface property
+requires:
+  engine: '>=0.1.0a0,<0.2'
+  modules:
+    core_inventory: '>=0.1,<0.2'
+  sources:
+  - nautobot
+exports:
+  nodes:
+  - mac_address
+  relationships:
+  - has_mac
+files:
+  datasets:
+  - datasets.yaml
+  nodes:
+  - nodes.yaml
+  relationships:
+  - relationships.yaml
+  mappings:
+  - mappings.yaml
+  views:
+  - views.yaml
+  property_extensions:
+  - property_extensions.yaml
+documentation:
+  include:
+  - docs/overview.md

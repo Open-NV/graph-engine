@@ -1,5 +1,11 @@
 # YAML specification
 
+Implementation status: project/module structure, explicit draft loading, and
+static composition checks are implemented as described in the
+[modular loading guide](../modular-loading.md). Lock/cache generation and
+execution remain planned. The guide identifies current limits and unsupported
+checks; the broader contracts below are design requirements.
+
 This is the proposed `graphmodel/v1alpha1` contract. In this section, MUST identifies a conformance requirement for the planned implementation. The accompanying JSON Schema checks document structure; semantic validation, execution behavior, and compatibility checks also remain required. Passing the schema alone does not establish that a package can run against a particular Nautobot instance.
 
 The flat format supports static query files, offset-paginated datasets, typed graph definitions, explicit list expansion, built-in transformations, cross-dataset references, upsert-only writes, static diagram views, and synthetic documentation examples. Modular composition is specified separately below through explicit GraphProject, GraphModule, and GraphModelLock contracts. Remote includes, arbitrary Cypher transformations, generic package inheritance, executable code plugins, destructive migration, reconciliation deletion, and change-data capture remain outside the initial contracts. Unknown fields and formats fail rather than being silently reinterpreted.
@@ -175,7 +181,10 @@ Diagnostics include `MODULE_VERSION_CONFLICT`, `MODULE_CYCLE`, `MODULE_NOT_EXPOR
 
 Test local-only projects, installed data-pack resources, diamond dependencies, cycles, duplicate IDs, private exports, qualified references, property extension ownership, path/symlink escapes, corrupt cache entries, stale locks, and enumeration-order invariance. Replay an organization fixture under the old and candidate engine while holding module digests fixed. Verify node/edge identity, properties, multiplicity, and path outcomes, not just counts. Hash authored files and the accepted lock before and after upgrade/check/test/build operations. Require exact preservation.
 
-The separate project/module/lock schemas and fragment reference rules must be implemented and frozen during the contract milestone. These YAML blocks specify the new contract; the existing flat GraphModel JSON Schema does not validate them, and the offline UI sketch editor is not the module resolver.
+Separate project/module schemas and typed fragment references are now implemented
+for unlocked draft checking. The lock schema/cache contract remains planned.
+The flat GraphModel schema does not validate modular manifests; the offline UI
+sketch editor remains separate from the module loader.
 
 ## Source and dataset definitions
 

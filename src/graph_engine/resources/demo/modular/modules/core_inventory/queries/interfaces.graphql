@@ -1,0 +1,10 @@
+query Interfaces($limit: Int!, $offset: Int!) {
+  interfaces(limit: $limit, offset: $offset) {
+    id
+    name
+    device {
+      id
+      name
+    }
+  }
+}

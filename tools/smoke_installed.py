@@ -2,9 +2,12 @@
 
 import json
 import sys
+import tempfile
 from importlib.resources import as_file, files
+from pathlib import Path
 
 from graph_engine.cli import main
+from graph_engine.project import load_project
 from graph_engine.ui.sample_data import run_fixture_checks
 from graph_engine.validation import validate_document
 
@@ -13,5 +16,23 @@ assert all(case["status"] == "Passed" for case in run_fixture_checks())
 resources = files("graph_engine.resources")
 with as_file(resources.joinpath("demo", "core", "model.yaml")) as path:
     assert validate_document(path) == []
+
+
+def copy_resources(source, destination):
+    destination.mkdir()
+    for child in source.iterdir():
+        target = destination / child.name
+        if child.is_dir():
+            copy_resources(child, target)
+        else:
+            target.write_bytes(child.read_bytes())
+
+
+with tempfile.TemporaryDirectory(prefix="graph-engine-modular-") as temporary:
+    project = Path(temporary) / "project"
+    copy_resources(resources.joinpath("demo", "modular"), project)
+    result = load_project(project / "project.yaml")
+    assert result.report()["definitions"]["nodes"] == 3
+    assert result.model["relationships"]["acme_mac::has_mac"]["from"] == "core_inventory::interface"
 assert not any(name.startswith("PySide6") for name in sys.modules)
 print(json.dumps({"installed_package": "passed", "resources": "passed", "qt_imported": False}))

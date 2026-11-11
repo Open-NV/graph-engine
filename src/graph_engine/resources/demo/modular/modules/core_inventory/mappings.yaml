@@ -1,0 +1,27 @@
+interface_rows:
+  dataset: interfaces
+  nodes:
+    device:
+      node: device
+      identity:
+        id:
+          path: row.device.id
+      properties:
+        name:
+          path: row.device.name
+    interface:
+      node: interface
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+  relationships:
+    device_interface:
+      relationship: has_interface
+      from:
+        local: device
+      to:
+        local: interface
+      properties: {}

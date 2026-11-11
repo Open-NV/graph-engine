@@ -1,12 +1,12 @@
 """Bounded, offline structural validation; no compilation or source access."""
 
 import json
-from importlib.resources import files
 from itertools import islice
 from pathlib import Path
 
 import yaml
-from jsonschema import Draft202012Validator
+
+from .schemas import KINDS, validator
 
 MAX_BYTES = 1_048_576
 MAX_DEPTH = 64
@@ -14,12 +14,6 @@ MAX_SEQUENCE_ITEMS = 512
 MAX_MAPPING_ENTRIES = 1024
 MAX_EVENTS = 20_000
 MAX_DIAGNOSTICS = 100
-KINDS = {
-    "GraphModel": "graphmodel-v1alpha1.schema.json",
-    "GraphDataset": "graphdataset-v1alpha1.schema.json",
-    "GraphTestSuite": "graphtest-suite-v1alpha1.schema.json",
-    "ExpectedGraph": "expected-graph-v1alpha1.schema.json",
-}
 
 
 class DocumentError(ValueError):
@@ -97,11 +91,8 @@ def validate_document(path: Path) -> list[dict[str, str]]:
         document = parse_document(stream.read(MAX_BYTES + 1))
     kind = document.get("kind") if isinstance(document, dict) else None
     if not isinstance(kind, str) or kind not in KINDS:
-        raise DocumentError("Unsupported document kind; modular manifests are not implemented")
-    schema = json.loads(
-        files("graph_engine.resources").joinpath("schemas", KINDS[kind]).read_text(encoding="utf-8")
-    )
-    errors = list(islice(Draft202012Validator(schema).iter_errors(document), MAX_DIAGNOSTICS + 1))
+        raise DocumentError("Unsupported document kind")
+    errors = list(islice(validator(kind).iter_errors(document), MAX_DIAGNOSTICS + 1))
     diagnostics = [
         {
             "code": "SCHEMA_INVALID",

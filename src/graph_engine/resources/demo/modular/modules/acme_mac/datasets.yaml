@@ -1,0 +1,16 @@
+mac_assignments:
+  source: nautobot
+  query: queries/mac_assignments.graphql
+  operation: MacAssignments
+  variables: {}
+  records: data.interface_mac_assignments
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 500
+    max_pages: 1000
+    max_records: 500000
+  coverage:
+    mode: partial
+    description: The visible interface projection is not deletion authority.

@@ -1,0 +1,27 @@
+apiVersion: graphmodel-project/v1alpha1
+kind: GraphProject
+metadata:
+  name: example_infrastructure
+  version: 0.1.0
+  description: Independent inventory and custom MAC modules
+requires:
+  engine: '>=0.1.0a0,<0.2'
+sources:
+  nautobot:
+    adapter: nautobot_graphql
+modules:
+- id: core_inventory
+  path: modules/core_inventory/module.yaml
+- id: acme_mac
+  path: modules/acme_mac/module.yaml
+lockfile: model-lock.yaml
+sync:
+  mode: upsert
+  missing_records: retain
+  on_unresolved: error
+  on_conflict: error
+  batch_size: 500
+documentation:
+  audience: public
+  include:
+  - overview.md

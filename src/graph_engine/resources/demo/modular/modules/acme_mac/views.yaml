@@ -1,0 +1,10 @@
+addresses:
+  title: Interface MAC assignments
+  description: A shared interface definition extended by the custom module
+  nodes:
+  - core_inventory::interface
+  - mac_address
+  relationships:
+  - has_mac
+  direction: LR
+  max_nodes: 10

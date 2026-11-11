@@ -1,0 +1,64 @@
+{
+  "apiVersion": "graphmodel-tests/v1alpha1",
+  "kind": "ExpectedGraph",
+  "nodes": [
+    {
+      "ref": "switch",
+      "node": "device",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000001"
+      },
+      "labels": [
+        "Device"
+      ],
+      "properties": {
+        "name": "demo-switch-01"
+      }
+    },
+    {
+      "ref": "interface_1",
+      "node": "interface",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000101"
+      },
+      "labels": [
+        "Interface"
+      ],
+      "properties": {
+        "name": "Ethernet1"
+      }
+    },
+    {
+      "ref": "interface_2",
+      "node": "interface",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000102"
+      },
+      "labels": [
+        "Interface"
+      ],
+      "properties": {
+        "name": "Ethernet2"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "relationship": "has_interface",
+      "from": "switch",
+      "to": "interface_1",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "has_interface",
+      "from": "switch",
+      "to": "interface_2",
+      "identity": {},
+      "properties": {}
+    }
+  ]
+}

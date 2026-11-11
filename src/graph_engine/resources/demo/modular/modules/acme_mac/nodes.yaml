@@ -1,0 +1,15 @@
+mac_address:
+  labels:
+  - MACAddress
+  domain: addressing
+  description: A normalized MAC value, independent of NIC identity
+  identity:
+    strategy: composite
+    namespace: mac_address
+    fields:
+    - address
+  properties:
+    address:
+      type: string
+      required: true
+      description: Canonical MAC address

@@ -1,0 +1,7 @@
+interface_inventory:
+  target: core_inventory::interface
+  properties:
+    acme_mac_inventory_id:
+      type: string
+      required: false
+      description: Custom inventory reference owned by the MAC module

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "opennv-graph-engine"
-version = "0.1.0a0"
+version = "0.1.0a1"
 description = "Declarative graph model tooling for Nautobot and Neo4j"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -16,7 +16,7 @@ classifiers = [
   "Programming Language :: Python :: 3 :: Only",
   "Topic :: System :: Networking",
 ]
-dependencies = ["PyYAML>=6.0.2,<7", "jsonschema>=4.23,<5"]
+dependencies = ["PyYAML>=6.0.2,<7", "jsonschema>=4.23,<5", "referencing>=0.36,<1", "packaging>=24,<27"]
 
 [project.optional-dependencies]
 ui = ["PySide6-Essentials==6.10.3"]

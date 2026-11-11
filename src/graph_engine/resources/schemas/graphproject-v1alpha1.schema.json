@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ngm:graphproject:v1alpha1",
+  "title": "graphproject v1alpha1 structural contract",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "const": "graphmodel-project/v1alpha1"
+    },
+    "kind": {
+      "const": "GraphProject"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*(?![\\s\\S])"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "requires": {
+      "type": "object",
+      "properties": {
+        "engine": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "engine"
+      ],
+      "additionalProperties": false
+    },
+    "sources": {
+      "$ref": "urn:ngm:graphmodel:v1alpha1#/properties/sources",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*(?![\\s\\S])"
+      }
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(?![\\s\\S])"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(?![\\s\\S])"
+              },
+              "distribution": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "resource": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "distribution",
+              "version",
+              "resource"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "lockfile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sync": {
+      "$ref": "urn:ngm:graphmodel:v1alpha1#/properties/sync"
+    },
+    "documentation": {
+      "type": "object",
+      "properties": {
+        "audience": {
+          "enum": [
+            "public",
+            "internal"
+          ]
+        },
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "audience",
+        "include"
+      ],
+      "additionalProperties": false
+    },
+    "testing": {
+      "type": "object",
+      "properties": {
+        "suites": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "maxItems": 64
+        },
+        "required_profiles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "offline",
+              "neo4j"
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "suites"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "requires",
+    "sources",
+    "modules",
+    "sync",
+    "documentation"
+  ],
+  "additionalProperties": false
+}

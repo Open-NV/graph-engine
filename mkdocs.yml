@@ -11,6 +11,7 @@ markdown_extensions:
   - fenced_code
 nav:
   - Overview: index.md
+  - Modular loading: modular-loading.md
   - Architecture: design/architecture.md
   - YAML contracts: design/model-specification.md
   - Implementation plan: design/implementation-plan.md
@@ -18,3 +19,4 @@ nav:
   - Review template: contributing/review-template.md
   - Releases: releasing.md
   - Foundation decision: decisions/0001-foundation.md
+  - Modular loading decision: decisions/0002-modular-draft-loading.md

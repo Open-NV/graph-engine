@@ -1,0 +1,10 @@
+physical_inventory:
+  title: Devices and interfaces
+  description: Device ownership of physical interfaces.
+  nodes:
+  - device
+  - interface
+  relationships:
+  - has_interface
+  direction: LR
+  max_nodes: 30

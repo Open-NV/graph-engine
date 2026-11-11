@@ -1,0 +1,16 @@
+has_mac:
+  type: HAS_MAC
+  from: core_inventory::interface
+  to: mac_address
+  description: Configured interface MAC assignment
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}

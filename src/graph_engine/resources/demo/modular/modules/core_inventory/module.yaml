@@ -1,0 +1,37 @@
+apiVersion: graphmodel-module/v1alpha1
+kind: GraphModule
+metadata:
+  id: core_inventory
+  version: 0.1.0
+  description: Synthetic devices and interfaces
+requires:
+  engine: '>=0.1.0a0,<0.2'
+  modules: {}
+  sources:
+  - nautobot
+exports:
+  nodes:
+  - device
+  - interface
+  relationships:
+  - has_interface
+files:
+  datasets:
+  - datasets.yaml
+  nodes:
+  - nodes.yaml
+  relationships:
+  - relationships.yaml
+  mappings:
+  - mappings.yaml
+  views:
+  - views.yaml
+extension_points:
+  node_properties:
+  - interface
+documentation:
+  include:
+  - docs/overview.md
+testing:
+  suites:
+  - tests/suite.yaml

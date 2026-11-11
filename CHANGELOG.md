@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Add offline modular project loading for explicit local and installed data packs.
+- Validate dependencies, exports, typed references, property ownership, mapping
+  shapes, file containment, and fixture hashes with source diagnostics.
+- Preserve source/lock files and reject unsupported locked validation explicitly.
+- Add project/module schemas, a two-module MAC example, and clean-install checks.
+- Advance the development package version to `0.1.0a1`; no package is published.
 - Establish Graph Engine as a private OpenNV Python repository.
 - Add the architecture, YAML contracts, release strategy, and implementation plan.
 - Add headless reporting, bounded YAML/JSON validation, and capped diagnostics.

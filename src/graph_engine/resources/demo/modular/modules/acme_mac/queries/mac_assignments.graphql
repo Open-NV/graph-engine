@@ -1,0 +1,7 @@
+query MacAssignments($limit: Int!, $offset: Int!) {
+  interface_mac_assignments(limit: $limit, offset: $offset) {
+    interface { id }
+    address
+    inventory_id
+  }
+}

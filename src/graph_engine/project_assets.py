@@ -19,6 +19,20 @@ def load_assets(loader):
     def dataset(root, path, origin, location):
         loaded = document(root, path, origin, location, "GraphDataset")
         for alias, data in loaded.data["datasets"].items():
+            if "source_schema_file" in data:
+                at = ("datasets", alias)
+                raw = reader.read(
+                    root, data["source_schema_file"], loaded, (*at, "source_schema_file")
+                )
+                if (
+                    "source_schema_sha256" in data
+                    and hashlib.sha256(raw).hexdigest() != data["source_schema_sha256"]
+                ):
+                    loaded.fail(
+                        "DATASET_HASH_MISMATCH",
+                        (*at, "source_schema_sha256"),
+                        "Stored source schema differs from its manifest hash",
+                    )
             for index, entry in enumerate(data["files"]):
                 at = ("datasets", alias, "files", index)
                 raw = reader.read(root, entry["path"], loaded, (*at, "path"))

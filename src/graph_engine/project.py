@@ -1,6 +1,7 @@
 """Load and validate an explicit modular draft without changing its sources or lock."""
 
 import copy
+import csv
 import hashlib
 import json
 from dataclasses import dataclass
@@ -10,7 +11,7 @@ from pathlib import Path, PurePosixPath
 
 from packaging.specifiers import InvalidSpecifier, SpecifierSet
 from packaging.utils import canonicalize_name
-from packaging.version import InvalidVersion, Version
+from packaging.version import Version
 
 from . import __version__
 from .project_files import Document, ProjectError, Reader, Root, relative_path
@@ -30,7 +31,7 @@ def structural(document, schema):
 def version(value, document, path):
     try:
         return Version(value)
-    except (InvalidVersion, TypeError):
+    except (ValueError, TypeError):
         document.fail("VERSION_INVALID", path, "Expected a PEP 440 version")
 
 
@@ -39,14 +40,15 @@ def compatible(requirement, actual, document, path, code):
         specifiers = SpecifierSet(requirement)
         if not str(specifiers) or any(item.operator == "===" for item in specifiers):
             raise InvalidSpecifier()
-    except InvalidSpecifier:
+        # Explicitly opt into prereleases only when the range names one, across packaging versions.
+        accepted = specifiers.contains(actual, prereleases=bool(specifiers.prereleases))
+    except (ValueError, TypeError):
         document.fail(
             "VERSION_RANGE_INVALID",
             path,
             "Expected a nonempty PEP 440 range; arbitrary equality is unsupported",
         )
-    # Explicitly opt into prereleases only when the range names one, across packaging versions.
-    if not specifiers.contains(actual, prereleases=bool(specifiers.prereleases)):
+    if not accepted:
         document.fail(code, path, f"Selected version {actual} does not satisfy the declared range")
 
 
@@ -222,7 +224,7 @@ class Loader:
             try:
                 installed_version = distribution.version
                 entries = distribution.files
-            except (OSError, KeyError, TypeError, ValueError):
+            except (OSError, KeyError, TypeError, ValueError, csv.Error):
                 self.document.fail(
                     "DISTRIBUTION_METADATA_INVALID",
                     path,

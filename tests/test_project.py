@@ -1,6 +1,7 @@
 """Modular composition, source ownership, failure diagnostics, and preservation."""
 
 import copy
+import csv
 import hashlib
 import json
 import os
@@ -377,6 +378,88 @@ def test_nested_dataset_hash_and_path_checks(project):
     expect_error(project, "DATASET_HASH_MISMATCH")
 
 
+@pytest.fixture
+def captured_schema(project):
+    path = project / "modules/core_inventory/fixtures/schema.json"
+    path.write_bytes(b'{"schema":"synthetic"}')
+    edit(
+        project,
+        "modules/core_inventory/tests/datasets/core/manifest.yaml",
+        lambda d: d["datasets"]["interfaces"].update(
+            source_schema_status="captured",
+            source_schema_file="fixtures/schema.json",
+            source_schema_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+        ),
+    )
+    return path
+
+
+def test_captured_schema_is_in_the_recorded_closure(project, captured_schema):
+    before = hashes(project)
+    result = load_project(project / "project.yaml")
+    recorded = {entry["path"]: entry["sha256"] for entry in result.files}
+    assert (
+        recorded["modules/core_inventory/fixtures/schema.json"]
+        == hashlib.sha256(captured_schema.read_bytes()).hexdigest()
+    )
+    assert hashes(project) == before
+
+
+def test_captured_schema_hash_is_verified(project, captured_schema):
+    captured_schema.write_bytes(b'{"schema":"changed"}')
+    diagnostic = expect_error(project, "DATASET_HASH_MISMATCH")
+    assert diagnostic["path"] == "/datasets/interfaces/source_schema_sha256"
+
+
+@pytest.mark.parametrize(
+    "path,code",
+    [("fixtures/missing.json", "FILE_UNAVAILABLE"), ("../../../outside.json", "PATH_INVALID")],
+)
+def test_captured_schema_paths_are_checked(project, captured_schema, path, code):
+    edit(
+        project,
+        "modules/core_inventory/tests/datasets/core/manifest.yaml",
+        lambda d: d["datasets"]["interfaces"].update(source_schema_file=path),
+    )
+    diagnostic = expect_error(project, code)
+    assert diagnostic["path"] == "/datasets/interfaces/source_schema_file"
+
+
+def test_unhashed_schema_bytes_change_content_digest(project, captured_schema):
+    edit(
+        project,
+        "modules/core_inventory/tests/datasets/core/manifest.yaml",
+        lambda d: d["datasets"]["interfaces"].pop("source_schema_sha256"),
+    )
+    before = load_project(project / "project.yaml")
+    captured_schema.write_bytes(b'{"schema":"changed"}')
+    after = load_project(project / "project.yaml")
+    assert before.content_digest != after.content_digest
+    assert before.model_digest == after.model_digest
+
+
+@pytest.fixture
+def oversized_version():
+    previous = sys.get_int_max_str_digits()
+    sys.set_int_max_str_digits(4300)
+    try:
+        yield "1" * 4301
+    finally:
+        sys.set_int_max_str_digits(previous)
+
+
+@pytest.mark.parametrize("module", [False, True])
+def test_oversized_versions_return_diagnostics(project, oversized_version, module):
+    path = "modules/core_inventory/module.yaml" if module else "project.yaml"
+    edit(project, path, lambda d: d["metadata"].update(version=oversized_version))
+    expect_error(project, "VERSION_INVALID")
+
+
+def test_oversized_version_ranges_return_diagnostics(project, oversized_version):
+    edit(project, "project.yaml", lambda d: d["requires"].update(engine=f">={oversized_version}"))
+    expect_error(project, "VERSION_RANGE_INVALID")
+
+
 def test_cli_reports_success_failure_and_explicit_locked_refusal(project, capsys):
     assert main(["project", "check", "--project", str(project / "project.yaml")]) == 0
     assert json.loads(capsys.readouterr().out)["phase"] == "composition"
@@ -472,6 +555,20 @@ def test_installed_resource_must_be_listed_by_selected_distribution(project, ins
         )
     )
     expect_error(project, "RESOURCE_NOT_LISTED")
+
+
+def test_oversized_installed_version_returns_diagnostic(project, installed_pack, oversized_version):
+    _, metadata = installed_pack
+    (metadata / "METADATA").write_text(
+        f"Metadata-Version: 2.1\nName: graph-engine-test-pack\nVersion: {oversized_version}\n"
+    )
+    expect_error(project, "VERSION_INVALID")
+
+
+def test_malformed_installed_record_returns_diagnostic(project, installed_pack):
+    _, metadata = installed_pack
+    (metadata / "RECORD").write_text("x" * (csv.field_size_limit() + 1) + ",,\n")
+    expect_error(project, "DISTRIBUTION_METADATA_INVALID")
 
 
 @pytest.mark.parametrize(

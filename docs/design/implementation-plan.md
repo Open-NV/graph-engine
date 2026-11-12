@@ -68,7 +68,10 @@ Exit gate: a fresh target can load the synthetic model, rerun it idempotently, s
 
 ## Milestone 3 Automated diagrams and documentation
 
-This milestone can start once the IR contract is stable; it does not depend on a live source or a finished desktop UI.
+D01–D03 now generate bounded schema SVG/Mermaid diagrams, complete references and
+source views from preview IR. See [model documentation](../model-docs.md) for
+implemented scope. Versioned site assembly and evidence artifacts are next.
+This milestone does not depend on a live source or a finished desktop UI.
 
 | Work item | Deliverable | Acceptance criteria |
 | --- | --- | --- |

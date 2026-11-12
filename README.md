@@ -63,7 +63,8 @@ verifies and replays that closure without package discovery or fallback. See the
 The structural/composition commands do not execute transformations. `preview`
 executes stored inputs and `test` compares independently authored expectations;
 see [offline tests](docs/offline-tests.md). Live GraphQL and database queries
-remain planned. `demo-check` remains the three-case Device/Interface fixture
+remain planned. `model-docs` generates private SVG/Mermaid diagrams and complete
+references from the same compiler; see [model documentation](docs/model-docs.md). `demo-check` remains the three-case Device/Interface fixture
 demonstration, separate from the offline fixture suite runner.
 
 The current structural checker accepts at most 1 MiB, 64 nesting levels, 512

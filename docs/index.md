@@ -6,6 +6,7 @@ structural document checks, packaging, a synthetic fixture demonstration, and an
 optional desktop prototype. Offline module caches and proposed locks are supported;
 [offline compilation and graph preview](compiler-preview.md) are implemented.
 The [offline fixture runner](offline-tests.md) compares independently authored expectations.
+[Model diagrams and references](model-docs.md) are generated from the same IR.
 Live integrations remain planned. See [cache and locks](module-locks.md). Start with the [modular loading guide](modular-loading.md).
 
 ## Design

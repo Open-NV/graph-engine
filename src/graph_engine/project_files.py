@@ -38,13 +38,14 @@ class Document:
     data: object
     file: str
     locations: dict
+    path_prefix: tuple = ()
 
     def fail(self, code, parts, message):
         location = tuple(parts)
         while location not in self.locations and location:
             location = location[:-1]
         line, column = self.locations.get(location, (1, 1))
-        raise ProjectError(code, message, self.file, parts, line, column)
+        raise ProjectError(code, message, self.file, (*self.path_prefix, *parts), line, column)
 
 
 def relative_path(value, max_length=512):

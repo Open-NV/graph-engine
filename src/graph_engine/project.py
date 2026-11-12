@@ -121,7 +121,7 @@ def _digest(value):
 
 
 class Loader:
-    def __init__(self, path):
+    def __init__(self, path, document_kind="GraphProject"):
         path = Path(path).absolute()
         try:
             self.root = Root(path.parent.resolve())
@@ -132,7 +132,7 @@ class Loader:
         self.reader = Reader()
         initial = Document({}, path.name, {(): (1, 1)})
         self.document = self.reader.document(self.root, path.name, initial, ())
-        structural(self.document, validator("GraphProject"))
+        structural(self.document, validator(document_kind))
         self.modules = {}
         self.definitions = {section: {} for section in SECTIONS}
         self.property_owners = {}
@@ -188,7 +188,7 @@ class Loader:
                 line, column = definition.document.locations[(definition.local_id,)]
                 source_map[f"{section}/{key}"] = {
                     "file": definition.document.file,
-                    "path": f"/{definition.local_id}",
+                    "path": "/" + "/".join((*definition.document.path_prefix, definition.local_id)),
                     "line": line,
                     "column": column,
                     "module": definition.module,

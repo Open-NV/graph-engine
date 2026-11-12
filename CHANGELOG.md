@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0a3 (unreleased)
+
+- Compile flat and modular models into immutable preview IR.
+- Evaluate bounded expressions and emit deterministic offline node/edge intents.
+- Validate stored dataset fingerprints and preview model conformance with lineage.
+
+
 ## 0.1.0a2 (unreleased)
 
 - Cache verified module file closures in read-only content-addressed blobs.

@@ -3,7 +3,7 @@
 Implementation status: project/module structure, explicit draft loading, and
 static composition checks are implemented as described in the
 [modular loading guide](../modular-loading.md). Offline cache/lock generation and validation are implemented in the
-[cache and lock guide](../module-locks.md); execution remains planned. The guide identifies current limits and unsupported
+[cache and lock guide](../module-locks.md); [offline preview compilation](../compiler-preview.md) is implemented; live execution remains planned. The guide identifies current limits and unsupported
 checks; the broader contracts below are design requirements.
 
 This is the proposed `graphmodel/v1alpha1` contract. In this section, MUST identifies a conformance requirement for the planned implementation. The accompanying JSON Schema checks document structure; semantic validation, execution behavior, and compatibility checks also remain required. Passing the schema alone does not establish that a package can run against a particular Nautobot instance.

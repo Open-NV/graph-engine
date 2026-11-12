@@ -8,7 +8,8 @@ validates their composition, and reports file provenance without modifying
 authored sources. It also provides structural document checks, synthetic fixture
 checks, design documentation, and an optional native Python UI prototype.
 Explicit module resolution now creates a content-addressed cache and proposed lock.
-Row transformation, live Nautobot access, and Neo4j writes remain planned.
+Offline compilation and graph preview now execute stored inputs. Live Nautobot
+access and Neo4j writes remain planned. See [compiler and preview](docs/compiler-preview.md).
 
 ## Local installation
 

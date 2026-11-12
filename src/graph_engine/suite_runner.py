@@ -29,9 +29,9 @@ class Budget:
 
     def spend(self, field, amount, maximum, document):
         value = getattr(self, field) + amount
+        setattr(self, field, value)
         if value > maximum:
             document.fail("SUITE_LIMIT", (), f"Suite exceeds its {field} work budget")
-        setattr(self, field, value)
 
 
 def assertion_plan(expectations, assertion):
@@ -183,6 +183,7 @@ def run_suite(
         results.append(result)
 
     unexecuted = set(required_profiles) - {"offline"}
+    halted = False
     for case_index, case in enumerate(cases):
         prefix = ("cases", case_index)
         case_origin = Document(
@@ -196,6 +197,15 @@ def run_suite(
             prefix,
         )
         unexecuted.update(set(case["profiles"]) - {"offline"})
+        if halted:
+            record(
+                {
+                    "id": case["id"],
+                    "status": "not_run",
+                    "reason": "Suite halted after a harness error",
+                }
+            )
+            continue
         if "offline" not in case["profiles"]:
             record({"id": case["id"], "status": "not_run", "reason": "Profile not selected"})
             continue
@@ -212,6 +222,7 @@ def run_suite(
                 reader=reader,
                 root=root,
                 max_consumed_bytes=MAX_SUITE_INPUT_BYTES - budget.input_bytes,
+                max_records=MAX_SUITE_ROWS - budget.rows,
             )
             budget.input_bytes += fixture.consumed_bytes
             rows, context = json.loads(fixture.rows_json), json.loads(fixture.context_json)
@@ -303,6 +314,7 @@ def run_suite(
             )
         except ProjectError as exc:
             record({"id": case["id"], "status": "error", "diagnostics": [exc.diagnostic]})
+            halted = True
         except Exception:
             # Unexpected harness faults are never compared with expected domain errors.
             record(
@@ -314,6 +326,7 @@ def run_suite(
                     ],
                 }
             )
+            halted = True
     has_error = any(case["status"] == "error" for case in results)
     failed = any(case["status"] == "failed" for case in results)
     return {

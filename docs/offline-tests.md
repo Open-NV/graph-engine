@@ -69,8 +69,13 @@ runner. Corrupt hashes, malformed rows, missing bindings/artifacts, invalid expe
 graphs, unsupported assertions and unexpected runner faults are harness errors and
 can never satisfy expected domain rejections. Unexpected exceptions report a safe
 generic HARNESS_INTERNAL diagnostic and fail the case.
+Any harness error halts subsequent execution; remaining cases are explicitly
+not_run. Ordinary failed graph/domain expectations do not halt the suite.
 
 Budgets additionally limit suites to 64 cases, 1,000 assertions, 50,000 consumed rows,
+with the remaining row allowance checked before reading record files and enforced
+during consumption. Declared counts that cannot fit fail before parsing records.
+Further limits are
 64 MiB consumed record-file bytes (counting repeats), 100,000 comparison cells and
 100,000 typed traversal work units. Case reports have a 16 MiB aggregate budget;
 each comparison shows at most 100 differences and reports total/truncation. Preview,

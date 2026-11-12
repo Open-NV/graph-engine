@@ -118,7 +118,8 @@ def test_runner_crash_cannot_satisfy_expected_domain_error(flat, monkeypatch):
     monkeypatch.setattr("graph_engine.suite_runner.preview", crash)
     result = run(flat)
     assert result["status"] == "error"
-    assert result["cases"][2]["diagnostics"][0]["code"] == "HARNESS_INTERNAL"
+    assert result["cases"][0]["diagnostics"][0]["code"] == "HARNESS_INTERNAL"
+    assert result["cases"][2]["status"] == "not_run"
     assert "sensitive exception contents" not in json.dumps(result)
 
 
@@ -334,3 +335,23 @@ def test_invalid_fixture_context_encoding_cannot_match_domain_error(flat):
     report = run(flat)
     assert report["status"] == "error"
     assert report["cases"][0]["diagnostics"][0]["code"] == "FIXTURE_CONTEXT"
+
+
+def test_row_exhaustion_stops_record_parsing_and_later_cases(flat, monkeypatch):
+    from graph_engine import fixture_input
+
+    parsed_rows = []
+    original = fixture_input.parse_document
+
+    def track(raw):
+        result = original(raw)
+        if isinstance(result, dict) and "data" in result:
+            parsed_rows.extend(result["data"]["interfaces"])
+        return result
+
+    monkeypatch.setattr(fixture_input, "parse_document", track)
+    monkeypatch.setattr("graph_engine.suite_runner.MAX_SUITE_ROWS", 2)
+    report = run(flat)
+    assert [case["status"] for case in report["cases"]] == ["passed", "error", "not_run", "not_run"]
+    assert len(parsed_rows) == 2
+    assert report["cases"][1]["diagnostics"][0]["code"] == "FIXTURE_LIMIT"

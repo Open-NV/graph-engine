@@ -209,3 +209,51 @@ def test_cli_generates_offline_without_qt(project, tmp_path, capsys, monkeypatch
         == 0
     )
     assert json.loads(capsys.readouterr().out)["valid"]
+
+
+def test_extended_property_links_to_its_authored_source(project):
+    compiled = compile_model(project / "project.yaml")
+    location = json.loads(compiled.source_map_json)[
+        "properties/nodes/core_inventory::interface/acme_mac_inventory_id"
+    ]
+    assert location["file"] == "modules/acme_mac/property_extensions.yaml"
+    files = model_doc_files(compiled)
+    assert any(
+        b"Source: modules/acme_mac/property_extensions.yaml" in raw
+        for name, raw in files.items()
+        if name.startswith("sources/")
+    )
+    assert "property_extensions.yaml" in files["reference.html"].decode()
+    assert_links(files)
+
+
+def test_top_to_bottom_cycle_routes_outside_cards():
+    import re
+
+    names = ["a", "b", "c"]
+    model = {"nodes": {name: {"labels": ["Node"]} for name in names}, "relationships": {}}
+    for index, (start, end) in enumerate([("a", "b"), ("b", "c"), ("c", "a")]):
+        model["relationships"][str(index)] = {"type": "LINK", "from": start, "to": end}
+    svg, _ = render_diagram(model, names, model["relationships"], "TB")
+    root = ET.fromstring(svg)
+    edges = [item for item in root.iter() if "marker-end" in item.attrib]
+    assert len(edges) == 3
+    for edge in edges:
+        values = list(map(int, re.findall(r"-?\d+", edge.attrib["d"])))
+        assert values[3] > values[1] and values[5] > values[7]  # controls bend below endpoint ports
+    labels = [item for item in root.iter() if item.tag.endswith("text") and item.text == "LINK"]
+    assert len({(item.attrib["x"], item.attrib["y"]) for item in labels}) == 3
+
+
+def test_dense_overview_is_omitted_without_blocking_focused_view(project):
+    def add(data):
+        original = data["has_mac"]
+        for index in range(8):
+            data["parallel_" + str(index)] = {**original, "type": "PARALLEL_" + str(index)}
+
+    edit(project, "modules/acme_mac/relationships.yaml", add)
+    files = model_doc_files(compile_model(project / "project.yaml"))
+    manifest = json.loads(files["manifest.json"])
+    assert manifest["omitted_views"][0]["view"] == "overview"
+    assert "diagrams/overview.svg" not in files
+    assert any(name.endswith(".svg") for name in files)

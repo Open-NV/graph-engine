@@ -7,6 +7,7 @@ from . import __version__
 from .compiler import canonical
 from .diagram import render_diagram
 from .doc_output import MAX_OUTPUT_BYTES, Outputs, anchor, error, page, publish_outputs, text
+from .project_files import ProjectError
 
 
 class Body:
@@ -118,10 +119,24 @@ def model_doc_files(compiled, view=None):
         )
     if not diagrams:
         error("DIAGRAM_LIMIT", "No bounded view is available; configure/select a smaller view")
+    rendered = []
     for identifier, title, nodes, edges, direction in diagrams:
-        svg, mermaid = render_diagram(model, nodes, edges, direction, title)
+        try:
+            svg, mermaid = render_diagram(model, nodes, edges, direction, title)
+        except ProjectError as exc:
+            if identifier != "overview" or exc.diagnostic["code"] not in {
+                "DIAGRAM_LIMIT",
+                "DIAGRAM_DENSITY",
+            }:
+                raise
+            omitted.append({"view": "overview", "reason": exc.diagnostic["message"]})
+            continue
+        rendered.append((identifier, title, nodes, edges, direction))
         output.add(f"diagrams/{identifier}.svg", svg)
         output.add(f"diagrams/{identifier}.mmd", mermaid)
+    diagrams = rendered
+    if not diagrams:
+        error("DIAGRAM_LIMIT", "No bounded diagram is available; configure a focused view")
 
     body = Body()
     body.add(
@@ -172,7 +187,7 @@ def model_doc_files(compiled, view=None):
                         f"<h4>Cardinality</h4><pre>{text(json.dumps(value['cardinality'], sort_keys=True, indent=2))}</pre>"
                     )
                 body.add(
-                    "<h4>Properties</h4><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Missing / null</th><th>Owner</th><th>Description</th></tr></thead><tbody>"
+                    "<h4>Properties</h4><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Missing / null</th><th>Owner</th><th>Description</th><th>Source</th></tr></thead><tbody>"
                 )
                 for prop, descriptor in sorted(value["properties"].items()):
                     owner = (
@@ -198,7 +213,7 @@ def model_doc_files(compiled, view=None):
                                 descriptor["description"],
                             )
                         )
-                        + "</tr>"
+                        + f"<td>{source('properties/' + section, name + '/' + prop)}</td></tr>"
                     )
                 body.add("</tbody></table>")
             if section == "mappings":

@@ -87,16 +87,39 @@ def render_diagram(model, node_ids, edge_ids, direction="LR", title="Model overv
     if maximum_lane >= 8:
         error("DIAGRAM_DENSITY", "Select views with at most eight relationships per endpoint pair")
     ranked = layers(nodes, edges)
+    ranks = {node: rank for rank, names in ranked.items() for node in names}
+    intra_counts = Counter(
+        ranks[edge["from"]]
+        for edge in edges
+        if edge["from"] != edge["to"] and ranks[edge["from"]] == ranks[edge["to"]]
+    )
+    extra = max(intra_counts.values(), default=0) * 30
     positions = {}
     for rank, names in sorted(ranked.items()):
         for row, name in enumerate(names):
             positions[name] = (
-                (60 + rank * 490, 110 + maximum_lane * 24 + row * 195)
+                (
+                    60 + rank * (490 + extra),
+                    110 + maximum_lane * 24 + row * (195 + maximum_lane * 40),
+                )
                 if direction == "LR"
-                else (60 + row * 490, 110 + maximum_lane * 24 + rank * 240)
+                else (
+                    60 + row * (490 + maximum_lane * 40),
+                    110 + maximum_lane * 24 + rank * (240 + extra + maximum_lane * 30),
+                )
             )
-    max_x = max((x + WIDTH for x, _ in positions.values()), default=440) + 180 + maximum_lane * 110
-    max_y = max((y + HEIGHT for _, y in positions.values()), default=150) + 120 + maximum_lane * 30
+    max_x = (
+        max((x + WIDTH for x, _ in positions.values()), default=440)
+        + 220
+        + maximum_lane * 110
+        + extra
+    )
+    max_y = (
+        max((y + HEIGHT for _, y in positions.values()), default=150)
+        + 120
+        + maximum_lane * 30
+        + extra
+    )
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {max_x} {max_y}" role="img" aria-labelledby="diagram-title diagram-description">',
         f'<title id="diagram-title">{text(title)}</title>',
@@ -106,6 +129,7 @@ def render_diagram(model, node_ids, edge_ids, direction="LR", title="Model overv
         f'<text x="40" y="42" font-family="monospace" font-size="20" fill="#182b3a">{text(label(title, 70, 1)[0])}</text>',
     ]
     pair_counts = defaultdict(int)
+    intra_lanes = defaultdict(int)
     for edge in edges:
         start, end = positions[edge["from"]], positions[edge["to"]]
         pair = tuple(sorted((edge["from"], edge["to"])))
@@ -126,7 +150,21 @@ def render_diagram(model, node_ids, edge_ids, direction="LR", title="Model overv
             middle = (sy + ey) // 2
             path = f"M {sx} {sy} C {sx + lane * 20} {middle} {ex + lane * 20} {middle} {ex} {ey}"
             tx, ty = (sx + ex) // 2 + 12 + lane * 20, middle
+        elif direction == "TB":
+            lane = intra_lanes[start[1]]
+            intra_lanes[start[1]] += 1
+            sx, sy, ex, ey = (
+                start[0] + WIDTH // 2,
+                start[1] + HEIGHT,
+                end[0] + WIDTH // 2,
+                end[1] + HEIGHT,
+            )
+            bend = max(sy, ey) + 80 + lane * 25
+            path = f"M {sx} {sy} C {sx} {bend} {ex} {bend} {ex} {ey}"
+            tx, ty = (sx + ex) // 2 - 65, bend - 12
         else:
+            lane = intra_lanes[start[0]]
+            intra_lanes[start[0]] += 1
             sx, sy, ex, ey = (
                 start[0] + WIDTH,
                 start[1] + HEIGHT // 2,

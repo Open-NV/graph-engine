@@ -10,6 +10,7 @@ relationship, dataset, mapping, view, property, identity, ownership and synchron
 contracts come from the same compiler as preview/tests. Unpopulated types are marked.
 Dataset entries include frozen GraphQL text and its byte fingerprint.
 Source links open escaped original definition YAML with line anchors and pointers.
+Every property has its own source link, including separately authored extensions.
 Model configuration and mapping literals are included; outputs are private.
 Raw captures, expected graphs, runtime bindings and arbitrary files are not copied.
 
@@ -18,7 +19,7 @@ browser, web server or Qt is required. Open linked SVG opens the SVG itself, whe
 node/edge hyperlinks navigate to references; thumbnails are static. Mermaid labels
 are safely bounded and IDs are hashed. Configured views preserve membership, LR/TB
 orientation and semantic direction. Filtering diagrams never filters the catalog.
-By default all views and a bounded overview are generated; omitted overviews are
+By default all views and a bounded overview are generated; size/density-limited overviews are
 reported. SCC/layer ordering handles cycles. The basic deterministic curve layout
 is not a collision-free optimizer; use focused views for crowded domains. Full
 identifiers remain in tooltips/reference pages when visual labels are abbreviated.

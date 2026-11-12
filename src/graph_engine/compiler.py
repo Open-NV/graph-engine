@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .expressions import ValueFault, evaluate
 from .project import MAX_DEFINITIONS, Definition, Loader, Module, _digest
-from .project_files import Document, ProjectError, Reader, Root
+from .project_files import Document, ProjectError, Reader, Root, pointer
 from .schemas import SECTIONS
 
 
@@ -254,12 +254,46 @@ def compile_model(path, *, locked=False, cache=None, lockfile=None):
         module = loader.modules[dataset_id.split("::")[0]]
         query = loader.reader.read(module.root, dataset.pop("query"), module.document, ())
         dataset["query_sha256"] = hashlib.sha256(query).hexdigest()
+    source_map = copy.deepcopy(project.source_map)
+
+    def property_location(definition, parts=()):
+        original = (definition.local_id, *parts)
+        nearest = original
+        while nearest not in definition.document.locations and nearest:
+            nearest = nearest[:-1]
+        line, column = definition.document.locations.get(nearest, (1, 1))
+        return {
+            "file": definition.document.file,
+            "path": pointer((*definition.document.path_prefix, *original)),
+            "line": line,
+            "column": column,
+            "module": definition.module,
+        }
+
+    for section in ("nodes", "relationships"):
+        for name, definition in loader.definitions[section].items():
+            for prop in definition.data["properties"]:
+                if section == "nodes" and model["property_owners"][name][prop] != definition.module:
+                    continue
+                source_map[f"properties/{section}/{name}/{prop}"] = property_location(
+                    definition, ("properties", prop)
+                )
+    for owner, module in loader.modules.items():
+        for extension_id, extension in module.definitions["property_extensions"].items():
+            source_map[f"property_extensions/{owner}::{extension_id}"] = property_location(
+                extension
+            )
+            target = loader.reference(extension, "nodes", extension.data["target"], ("target",))
+            for prop in extension.data["properties"]:
+                source_map[f"properties/nodes/{target}/{prop}"] = property_location(
+                    extension, ("properties", prop)
+                )
     return CompiledModel(
         nodes,
         relationships,
         mappings,
         canonical(model),
-        canonical(project.source_map),
+        canonical(source_map),
         tuple(
             (name, module.root.name("marker").removesuffix("marker"))
             for name, module in sorted(loader.modules.items())

@@ -72,6 +72,13 @@ def load_dataset(compiled, model_path, manifest, module=None, *, reader=None, ro
     structural(document, validator("GraphDataset"))
     model = json.loads(compiled.model_json)
     rows = {}
+    consumed_bytes = 0
+    context = document.data["context"]
+    if any(
+        not value.strip()
+        for value in [context["graph_scope_id"], *context["source_instances"].values()]
+    ):
+        document.fail("FIXTURE_CONTEXT", ("context",), "Stable fixture IDs cannot be blank")
     for alias, data in sorted(document.data["datasets"].items()):
         at = ("datasets", alias)
         dataset_id = resolve_id(alias, "datasets", model, module, document, at)
@@ -109,6 +116,13 @@ def load_dataset(compiled, model_path, manifest, module=None, *, reader=None, ro
         records = []
         for index, entry in enumerate(data["files"]):
             raw = reader.read(root, entry["path"], document, (*at, "files", index, "path"))
+            consumed_bytes += len(raw)
+            if consumed_bytes > 16 * 1024 * 1024:
+                document.fail(
+                    "FIXTURE_LIMIT",
+                    at,
+                    "Fixture consumption exceeds 16 MiB including repeated files",
+                )
             if hashlib.sha256(raw).hexdigest() != entry["sha256"]:
                 document.fail("DATASET_HASH_MISMATCH", at, "Stored input hash differs")
             try:
@@ -143,6 +157,8 @@ def load_dataset(compiled, model_path, manifest, module=None, *, reader=None, ro
             document.fail(
                 "FIXTURE_RECORD_COUNT", at, "Stored logical record count differs from manifest"
             )
+        if any(not isinstance(record, dict) for record in records):
+            document.fail("FIXTURE_RECORD_SHAPE", at, "Every stored record must be an object")
         if dataset_id in rows:
             document.fail("FIXTURE_DUPLICATE", at, "Dataset selected more than once")
         rows[dataset_id] = records

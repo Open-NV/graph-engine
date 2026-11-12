@@ -293,3 +293,83 @@ def test_cli_preview_and_compile(flat, capsys):
         == 0
     )
     assert len(json.loads(capsys.readouterr().out)["nodes"]) == 3
+
+
+def test_query_digest_binds_bytes_independently_of_locator(flat):
+    first = compile_model(flat / "model.yaml")
+    query = flat / "queries/interfaces.graphql"
+    moved = flat / "queries/renamed.graphql"
+    query.rename(moved)
+    edit(
+        flat,
+        "model.yaml",
+        lambda d: d["datasets"]["interfaces"].update(query="queries/renamed.graphql"),
+    )
+    relocated = compile_model(flat / "model.yaml")
+    assert first.semantic_digest == relocated.semantic_digest
+    moved.write_text(moved.read_text() + "\n# changed query contract bytes\n")
+    assert relocated.semantic_digest != compile_model(flat / "model.yaml").semantic_digest
+
+
+def test_literal_fanout_is_bounded_before_graph_serialization(flat):
+    edit(
+        flat,
+        "model.yaml",
+        lambda d: d["mappings"]["interface_rows"]["nodes"]["interface"]["properties"].update(
+            name={"literal": "x" * 65536}
+        ),
+    )
+    compiled, rows, context = stored(flat)
+    record = rows["model::interfaces"][0]
+    rows["model::interfaces"] = [{**record, "id": str(index)} for index in range(300)]
+    with pytest.raises(PreviewError, match="byte budget") as caught:
+        preview(compiled, rows, context)
+    assert caught.value.diagnostic["code"] == "PREVIEW_LIMIT"
+
+
+@pytest.mark.parametrize("format", ["records_jsonl", "graphql_pages"])
+def test_nonobject_stored_records_are_harness_errors(flat, format):
+    raw = b"null\n" if format == "records_jsonl" else b'{"data":{"interfaces":[null]}}'
+    (flat / "fixtures/bad.json").write_bytes(raw)
+    edit(
+        flat,
+        "tests/datasets/core/manifest.yaml",
+        lambda d: d["datasets"]["interfaces"].update(
+            format=format,
+            record_count=1,
+            files=[{"path": "fixtures/bad.json", "sha256": hashlib.sha256(raw).hexdigest()}],
+        ),
+    )
+    compiled = compile_model(flat / "model.yaml")
+    with pytest.raises(ProjectError) as caught:
+        load_dataset(compiled, flat / "model.yaml", "tests/datasets/core/manifest.yaml")
+    assert caught.value.diagnostic["code"] == "FIXTURE_RECORD_SHAPE"
+
+
+def test_repeated_fixture_file_bytes_are_bounded(flat):
+    record = json.loads((flat / "fixtures/interfaces.json").read_text())["data"]["interfaces"][0]
+    record["unused_padding"] = "x" * 600000
+    raw = json.dumps({"data": {"interfaces": [record]}}).encode()
+    (flat / "fixtures/repeated.json").write_bytes(raw)
+    entry = {"path": "fixtures/repeated.json", "sha256": hashlib.sha256(raw).hexdigest()}
+    edit(
+        flat,
+        "tests/datasets/core/manifest.yaml",
+        lambda d: d["datasets"]["interfaces"].update(record_count=32, files=[entry] * 32),
+    )
+    compiled = compile_model(flat / "model.yaml")
+    with pytest.raises(ProjectError, match="consumption"):
+        load_dataset(compiled, flat / "model.yaml", "tests/datasets/core/manifest.yaml")
+
+
+def test_final_conformance_errors_retain_yaml_origin(flat):
+    compiled, rows, context = stored(flat)
+    for row in rows["model::interfaces"]:
+        del row["device"]["name"]
+    with pytest.raises(PreviewError) as caught:
+        preview(compiled, rows, context)
+    diagnostic = caught.value.diagnostic
+    assert diagnostic["code"] == "PROPERTY_REQUIRED"
+    assert diagnostic["file"] == "model.yaml"
+    assert diagnostic["yaml_path"] == "/mappings/interface_rows/nodes/device"
+    assert diagnostic["line"] > 1

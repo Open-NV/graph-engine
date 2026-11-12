@@ -24,10 +24,12 @@ memory, retaining original YAML pointers and locations, and writes no adapter fi
 The `ngm-preview-ir/v1alpha1` Python IR uses frozen dataclasses for node types,
 relationships, properties, identities and mapping plans, with immutable canonical
 JSON instructions and byte assets. No mutable YAML objects are retained. Reported
-semantic digests exclude file locations and raw formatting. This is a pre-alpha
+semantic digests replace query locators with query-byte fingerprints and exclude
+source-map locations and raw YAML formatting. This is a pre-alpha
 preview interface, not a deployable compiled release bundle. The source map points
-to original definitions; runtime diagnostics include row, mapping, dataset, source
-expression path and YAML pointer, with the nearest mapping's line/column.
+to original definitions. Mapping-associated diagnostics include row, mapping,
+dataset and a YAML pointer with the nearest mapping's line/column. Expression
+failures additionally identify their source expression path.
 
 Expressions support explicit object paths, ordered list expansions, literals, and
 the nine declared built-ins. Known incompatible transform chains and invalid
@@ -69,7 +71,11 @@ with the bounded reader. Locked replay refuses files outside its cached closure.
 
 Limits are 10,000 source rows, 1,000 expanded contexts per row, 50,000 attempted
 emissions, and 100,000 aggregate record/expansion work units, plus existing file and
-parser budgets. Overflow fails without partial success. No query, Cypher, network
+parser budgets. Attempted intent/provenance bytes have a conservative 16 MiB
+aggregate budget, counted before serialization even when deduplication could share
+values. Repeated fixture file consumption also counts against a 16 MiB budget.
+Malformed stored records and blank context IDs are harness errors. Overflow fails
+without partial success. No query, Cypher, network
 access, Qt import, baseline update, or authored-file write occurs.
 
 Python API: `compile_model(path, locked=False, cache=None, lockfile=None)`,

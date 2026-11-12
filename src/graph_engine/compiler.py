@@ -1,6 +1,7 @@
 """Immutable, versioned preview IR built through the shared composition validator."""
 
 import copy
+import hashlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -246,6 +247,11 @@ def compile_model(path, *, locked=False, cache=None, lockfile=None):
         MappingPlan(name, name.split("::")[0], value["dataset"], canonical(value))
         for name, value in sorted(model["mappings"].items())
     )
+    semantic = copy.deepcopy(model)
+    for dataset_id, dataset in semantic["datasets"].items():
+        module = loader.modules[dataset_id.split("::")[0]]
+        query = loader.reader.read(module.root, dataset.pop("query"), module.document, ())
+        dataset["query_sha256"] = hashlib.sha256(query).hexdigest()
     return CompiledModel(
         nodes,
         relationships,
@@ -258,5 +264,5 @@ def compile_model(path, *, locked=False, cache=None, lockfile=None):
         ),
         tuple(Asset(name, raw) for name, raw in sorted(loader.reader.snapshots.values())),
         project.locked,
-        _digest({"ir_version": "ngm-preview-ir/v1alpha1", "model": model}),
+        _digest({"ir_version": "ngm-preview-ir/v1alpha1", "model": semantic}),
     )

@@ -12,6 +12,7 @@ MAX_ROWS = 10_000
 MAX_EXPANSIONS = 1_000
 MAX_EMISSIONS = 50_000
 MAX_WORK = 100_000
+MAX_OUTPUT_BYTES = 16 * 1024 * 1024
 
 
 class PreviewError(ValueError):
@@ -113,6 +114,21 @@ def preview(compiled, datasets, context):
     nodes, edges, creators, provenance, suppressed = {}, {}, set(), {}, []
     emissions = 0
     work = 0
+    output_bytes = 0
+
+    def account(entity, values, trace, fail):
+        nonlocal output_bytes
+        estimate = {
+            "entity": entity,
+            "properties": {k: None if v is REMOVE else v for k, v in values.items()},
+            "origin": trace,
+        }
+        output_bytes += len(canonical(estimate).encode("utf-8")) + 512
+        if output_bytes > MAX_OUTPUT_BYTES:
+            fail(
+                "PREVIEW_LIMIT",
+                "Preview exceeds the 16 MiB aggregate intent/provenance byte budget",
+            )
 
     def merge(store, entity, values, origin, fail):
         existing = store.setdefault(entity["key"], {**entity, "values": {}})
@@ -297,6 +313,7 @@ def preview(compiled, datasets, context):
                             "kind": section,
                         }
                         if not present(emission, at):
+                            account({}, {}, trace, fail)
                             suppressed.append(
                                 {**trace, "reason": "when_present is missing or null"}
                             )
@@ -308,6 +325,7 @@ def preview(compiled, datasets, context):
                             if types[node_id].owner == plan.owner:
                                 creators.add(entity["key"])
                             values = properties(emission, model["nodes"][node_id]["properties"], at)
+                            account(entity, values, trace, fail)
                             merge(nodes, entity, values, trace, fail)
                         else:
                             edge_id = emission["relationship"]
@@ -342,19 +360,24 @@ def preview(compiled, datasets, context):
                                 "to": endpoints[1],
                                 "identity": values,
                             }
-                            merge(
-                                edges,
-                                entity,
-                                properties(
-                                    emission, model["relationships"][edge_id]["properties"], at
-                                ),
-                                trace,
-                                fail,
+                            values = properties(
+                                emission, model["relationships"][edge_id]["properties"], at
                             )
+                            account(entity, values, trace, fail)
+                            merge(edges, entity, values, trace, fail)
 
     def final_error(code, message, entity):
         trace = provenance[entity["key"]][0]
-        raise PreviewError(code, message, **{k: trace[k] for k in ("mapping", "dataset", "row")})
+        location = locations[f"mappings/{trace['mapping']}"]
+        raise PreviewError(
+            code,
+            message,
+            **{k: trace[k] for k in ("mapping", "dataset", "row")},
+            file=location["file"],
+            line=location["line"],
+            column=location["column"],
+            yaml_path=location["path"] + f"/{trace['kind']}/{trace['emission']}",
+        )
 
     for entity in nodes.values():
         if entity["key"] not in creators:

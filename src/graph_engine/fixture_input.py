@@ -74,6 +74,12 @@ def load_dataset(compiled, model_path, manifest, module=None, *, reader=None, ro
     rows = {}
     consumed_bytes = 0
     context = document.data["context"]
+    if not set(model["sources"]).issubset(context["source_instances"]):
+        document.fail(
+            "FIXTURE_CONTEXT",
+            ("context", "source_instances"),
+            "Every declared source alias requires a stable fixture binding",
+        )
     if any(
         not value.strip()
         for value in [context["graph_scope_id"], *context["source_instances"].values()]

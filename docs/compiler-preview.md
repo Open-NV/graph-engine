@@ -62,8 +62,9 @@ row reordering/duplicate rows do not change graph outcomes. It never writes a gr
 All outputs retain `release_ready: false`.
 
 Stored GraphDataset files use the existing schema. Replay verifies file/query/schema
-hashes, variables, record counts, transport completion and source bindings. Captured
-schemas require both artifact and hash, but source GraphQL compatibility remains
+hashes, variables, record counts, transport completion and source bindings. Fixture
+context must bind every compiled source alias, including aliases used by node and
+endpoint overrides. Captured schemas require both artifact and hash, but source GraphQL compatibility remains
 unchecked. GraphQL error responses or missing/null record arrays fail as fixture
 input errors. `records_jsonl` and ordered GraphQL pages are supported. Compiled
 closure assets are immutable snapshots; draft-only external fixture files are read

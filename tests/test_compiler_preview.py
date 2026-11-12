@@ -375,3 +375,24 @@ def test_final_conformance_errors_retain_yaml_origin(flat):
     assert diagnostic["file"] == "model.yaml"
     assert diagnostic["yaml_path"] == "/mappings/interface_rows/nodes/device"
     assert diagnostic["line"] > 1
+
+
+@pytest.mark.parametrize("override", ["node", "reference"])
+def test_fixture_source_overrides_require_verified_bindings(flat, override):
+    def change(data):
+        data["sources"]["second"] = {"adapter": "nautobot_graphql"}
+        mapping = data["mappings"]["interface_rows"]
+        if override == "node":
+            mapping["nodes"]["device"]["source"] = "second"
+        else:
+            mapping["relationships"]["device_interface"]["from"] = {
+                "node": "device",
+                "source": "second",
+                "identity": {"id": {"path": "row.device.id"}},
+            }
+
+    edit(flat, "model.yaml", change)
+    compiled = compile_model(flat / "model.yaml")
+    with pytest.raises(ProjectError) as caught:
+        load_dataset(compiled, flat / "model.yaml", "tests/datasets/core/manifest.yaml")
+    assert caught.value.diagnostic["code"] == "FIXTURE_CONTEXT"

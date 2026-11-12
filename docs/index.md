@@ -5,7 +5,8 @@ This repository implements read-only modular loading/composition validation,
 structural document checks, packaging, a synthetic fixture demonstration, and an
 optional desktop prototype. Offline module caches and proposed locks are supported;
 [offline compilation and graph preview](compiler-preview.md) are implemented.
-Live integrations and the generic suite runner remain planned. See [cache and locks](module-locks.md). Start with the [modular loading guide](modular-loading.md).
+The [offline fixture runner](offline-tests.md) compares independently authored expectations.
+Live integrations remain planned. See [cache and locks](module-locks.md). Start with the [modular loading guide](modular-loading.md).
 
 ## Design
 

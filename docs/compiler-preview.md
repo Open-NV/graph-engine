@@ -83,5 +83,5 @@ Python API: `compile_model(path, locked=False, cache=None, lockfile=None)`,
 `load_dataset(compiled, model_path, manifest, module=None)`, and
 `preview(compiled, datasets, context)`. FixtureInput stores canonical JSON rows and
 context. Harness/input errors raise ProjectError; domain transformation/conformance
-errors raise PreviewError with a structured diagnostic. The generic suite runner
-and independently reviewed expected-graph comparisons are the next increment.
+errors raise PreviewError with a structured diagnostic. The [offline fixture runner](offline-tests.md) uses the same compiler to compare
+independently authored expected graphs and assert domain outcomes.

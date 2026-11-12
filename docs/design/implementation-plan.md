@@ -9,8 +9,9 @@ proposed locks, and locked composition validation are now implemented; see
 [cache and locks](../module-locks.md).
 
 C02–C05 now support offline typed preview compilation and stored dataset execution;
-see [compiler and preview](../compiler-preview.md) for limits. The generic suite
-runner, compiled release artifacts, and portable bundles remain planned.
+see [compiler and preview](../compiler-preview.md) for limits. C07 now executes offline fixture suites and graph assertions; see
+[offline tests](../offline-tests.md). Compiled release artifacts and portable
+bundles remain planned.
 
 The implementation proceeds through six milestones with working artifacts and exit criteria. Milestones are dependency gates, not calendar promises. The first public alpha includes the compiler, safe upsert runtime, optional native desktop workbench, generated diagrams, versioned documentation, PyPI distribution, and modular model projects isolated from engine upgrades. It does not include automatic deletion, live change capture, or transparent data rollback.
 

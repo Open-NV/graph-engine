@@ -12,6 +12,7 @@ from graph_engine.fixture_input import load_dataset
 from graph_engine.module_lock import check_locked, resolve_modules
 from graph_engine.preview import preview
 from graph_engine.project import load_project
+from graph_engine.suite_runner import run_suite
 from graph_engine.ui.sample_data import run_fixture_checks
 from graph_engine.validation import validate_document
 
@@ -52,5 +53,9 @@ with tempfile.TemporaryDirectory(prefix="graph-engine-modular-") as temporary:
         compiled, json.loads(fixture.rows_json), json.loads(fixture.context_json)
     ).report()
     assert len(result["nodes"]) == 3 and len(result["relationships"]) == 2
+    assert run_suite(flat / "model.yaml", "tests/suite.yaml")["valid"]
+    assert run_suite(project / "project.yaml", "tests/suite.yaml", locked=True, cache=cache)[
+        "valid"
+    ]
 assert not any(name.startswith("PySide6") for name in sys.modules)
 print(json.dumps({"installed_package": "passed", "resources": "passed", "qt_imported": False}))

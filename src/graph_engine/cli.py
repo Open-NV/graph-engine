@@ -38,21 +38,30 @@ def main(argv=None) -> int:
     resolve.add_argument("--project", type=Path, default=Path("project.yaml"))
     resolve.add_argument("--cache", type=Path)
     resolve.add_argument("--output", type=Path, help="New proposed lock path; never overwritten")
-    for command in ("compile", "preview"):
+    for command in ("compile", "preview", "test"):
         sub = commands.add_parser(
             command,
-            help="Compile a model" if command == "compile" else "Preview verified local inputs",
+            help={
+                "compile": "Compile a model",
+                "preview": "Preview verified local inputs",
+                "test": "Run an offline fixture suite",
+            }[command],
         )
         sub.add_argument("--model", type=Path, required=True)
         sub.add_argument("--locked", action="store_true")
         sub.add_argument("--cache", type=Path)
         sub.add_argument("--lockfile")
+        if command in {"preview", "test"}:
+            sub.add_argument("--module", help="Use a selected module's fixture root")
         if command == "preview":
             sub.add_argument("--dataset", required=True, help="Root-relative GraphDataset manifest")
-            sub.add_argument("--module", help="Use a selected module's fixture root")
+        if command == "test":
+            sub.add_argument("--suite", required=True, help="Root-relative offline GraphTestSuite")
     ui = commands.add_parser("ui", help="Explicitly open the offline native prototype")
     ui.add_argument("--target", choices=("dev", "uat", "prod"), default="dev")
     args = parser.parse_args(argv)
+    if args.command in {"compile", "preview", "test"} and args.lockfile and not args.locked:
+        parser.error("--lockfile requires --locked")
     environment_runtime = os.environ.get("GRAPH_ENGINE_RUNTIME", "local")
     if environment_runtime not in {"local", "production"}:
         parser.error("GRAPH_ENGINE_RUNTIME must be local or production")
@@ -74,6 +83,7 @@ def main(argv=None) -> int:
                         "modular_draft_validation",
                         "locked_module_cache",
                         "offline_compiler_preview",
+                        "offline_suite_runner",
                         "synthetic_demo_checks",
                         "optional_ui_prototype",
                     ],
@@ -120,13 +130,26 @@ def main(argv=None) -> int:
             )
         )
         return int(any(r["status"] != "Passed" for r in results))
-    if args.command in {"compile", "preview"}:
+    if args.command in {"compile", "preview", "test"}:
         from .compiler import compile_model
         from .fixture_input import load_dataset
         from .preview import PreviewError, preview
         from .project_files import ProjectError
 
         try:
+            if args.command == "test":
+                from .suite_runner import run_suite
+
+                report = run_suite(
+                    args.model,
+                    args.suite,
+                    module=args.module,
+                    locked=args.locked,
+                    cache=args.cache,
+                    lockfile=args.lockfile,
+                )
+                print(json.dumps(report, indent=2))
+                return 0 if report["valid"] else 2 if report["status"] == "error" else 1
             compiled = compile_model(
                 args.model, locked=args.locked, cache=args.cache, lockfile=args.lockfile
             )
@@ -146,7 +169,9 @@ def main(argv=None) -> int:
                 json.dumps(
                     {
                         "valid": False,
-                        "phase": "compile"
+                        "phase": "harness"
+                        if args.command == "test"
+                        else "compile"
                         if isinstance(exc, ProjectError)
                         else exc.diagnostic["phase"],
                         "release_ready": False,
@@ -154,7 +179,7 @@ def main(argv=None) -> int:
                     }
                 )
             )
-            return 1
+            return 2 if args.command == "test" else 1
         print(json.dumps(report, indent=2))
         return 0
     if args.command in {"project", "modules"}:

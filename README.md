@@ -60,8 +60,10 @@ report explicitly says `locked: false` and `release_ready: false`.
 verifies and replays that closure without package discovery or fallback. See the
 [cache and lock guide](docs/module-locks.md) and [modular loading guide](docs/modular-loading.md).
 
-These checks do not execute GraphQL, transformations, fixture expectations, or
-database queries. `demo-check` remains the three-case Device/Interface fixture
+The structural/composition commands do not execute transformations. `preview`
+executes stored inputs and `test` compares independently authored expectations;
+see [offline tests](docs/offline-tests.md). Live GraphQL and database queries
+remain planned. `demo-check` remains the three-case Device/Interface fixture
 demonstration, separate from the future generic test runner.
 
 The current structural checker accepts at most 1 MiB, 64 nesting levels, 512

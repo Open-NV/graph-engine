@@ -1,0 +1,33 @@
+apiVersion: graphmodel-tests/v1alpha1
+kind: GraphDataset
+metadata:
+  id: full_mac
+  description: Synthetic inventory and repeated MAC assignment, with independent expected
+    facts.
+  origin: synthetic
+  visibility: public
+context:
+  graph_scope_id: fixture-infrastructure
+  source_instances:
+    nautobot: fixture-nautobot
+datasets:
+  core_inventory::interfaces:
+    format: graphql_pages
+    files:
+    - path: modules/core_inventory/fixtures/interfaces.json
+      sha256: 0882de38af6a71a10e1de0ced77c6e809aa7793ae2e04c5e37814b3c76005585
+    record_count: 2
+    query_sha256: c9c2a8e1ef219cebf2e6df8603bf5058fbdcc3f6358161be26e40ecd45cc772d
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  acme_mac::mac_assignments:
+    format: graphql_pages
+    files:
+    - path: tests/mac.json
+      sha256: 2849aa4db40312f45a5e77b4c10d2ab2f621853104c7f648734534c4ceeca7c7
+    record_count: 2
+    query_sha256: 36fc144aa7742bfef0fd5890e02953c74e2f200760db10dfbfdda5ed0708b7e4
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified

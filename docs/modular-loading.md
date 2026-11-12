@@ -133,8 +133,9 @@ schemas, and nested fixture/query-result files enter the recorded closure when
 explicitly referenced. Suite/dataset/expected-graph structures are checked.
 Fixture file hashes and declared hashes for referenced captured-schema files are
 verified. Suite references currently use the existing flat test contracts:
-cross-module expected-graph/assertion references and full suite semantics are
-not implemented. A suite's `model` pointer is read for containment/existence;
+qualified expected-graph/assertion references and offline suite execution are
+now supported by the [offline fixture runner](offline-tests.md). Composition
+checking itself continues to check structure/file closure only. A suite's `model` pointer is read for containment/existence;
 it does not select another model. Tests and Cypher are never executed here.
 
 Each file is limited to 1 MiB. Structured documents retain the existing limits of

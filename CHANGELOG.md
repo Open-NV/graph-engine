@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0a4 (unreleased)
+
+- Run offline fixture suites with exact/subgraph business-state comparisons.
+- Add bounded count/property/edge/typed-path assertions and diagnostic matching.
+- Keep harness errors and unexecuted Neo4j profiles distinct from passing tests.
+- Support qualified test references and a synthetic combined inventory/MAC suite.
+
+
 ## 0.1.0a3 (unreleased)
 
 - Compile flat and modular models into immutable preview IR.

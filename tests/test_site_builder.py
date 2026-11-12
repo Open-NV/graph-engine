@@ -1,10 +1,12 @@
 """Version preservation, artifact integrity, inert narratives and evidence binding."""
 
 import builtins
+import copy
 import hashlib
 import json
 
 import pytest
+import yaml
 from test_model_docs import Tags
 from test_project import edit, hashes
 from test_project import project as project
@@ -13,7 +15,7 @@ pytest.importorskip("markdown")
 
 from graph_engine.cli import main
 from graph_engine.project_files import ProjectError
-from graph_engine.site_builder import build_site
+from graph_engine.site_builder import SafeMarkdown, build_site
 from graph_engine.site_checks import verify_site
 from graph_engine.suite_runner import run_suite
 
@@ -195,3 +197,134 @@ def test_malformed_metadata_stays_a_structured_error(project, tmp_path):
     path.write_text(json.dumps(manifest))
     with pytest.raises(ProjectError):
         verify_site(root)
+
+
+@pytest.mark.parametrize(
+    "source,code",
+    [
+        ("|" + "x|" * 512 + "\n|" + "---|" * 512 + "\n" + "|x|\n" * 512, "DOC_LIMIT"),
+        (
+            "[long]: https://example.invalid/" + "x" * 1000 + "\n[long] " * 1000,
+            "DOC_NARRATIVE_FORMAT",
+        ),
+        ("> " * 65 + "nested", "DOC_LIMIT"),
+        (" " * 257 + "nested", "DOC_LIMIT"),
+        ("x" * 10_001, "DOC_LIMIT"),
+        ("x\n" * 10_001, "DOC_LIMIT"),
+    ],
+)
+def test_expansive_narratives_fail_before_markdown_runs(
+    project, tmp_path, monkeypatch, source, code
+):
+    import markdown
+
+    (project / "overview.md").write_text(source)
+    original = markdown.markdown
+
+    def guarded(value, *args, **kwargs):
+        if value == source:
+            pytest.fail("Rejected narrative entered renderer")
+        return original(value, *args, **kwargs)
+
+    monkeypatch.setattr("markdown.markdown", guarded)
+    with pytest.raises(ProjectError) as caught:
+        build(project, tmp_path)
+    assert caught.value.diagnostic["code"] == code
+    assert not (tmp_path / "v1").exists()
+
+
+def test_safe_tables_inline_links_and_headings_remain_supported(project, tmp_path):
+    (project / "overview.md").write_text(
+        "# Overview\n\n[Heading](#overview)\n\n| A | B |\n| --- | --- |\n| a | b |\n\n[TOC]\n\n[TOC]\n"
+    )
+    build(project, tmp_path)
+    assert verify_site(tmp_path / "v1")["valid"]
+    narrative = next(
+        path
+        for path in (tmp_path / "v1/narratives").glob("*.html")
+        if b"<table>" in path.read_bytes()
+    )
+    raw = narrative.read_text()
+    assert "<td>a</td>" in raw and raw.count("[TOC]") == 2
+
+
+def test_sanitizer_bounds_accumulated_escaped_output(monkeypatch):
+    monkeypatch.setattr("graph_engine.site_builder.MAX_NARRATIVE_BYTES", 32)
+    parser = SafeMarkdown(lambda value: value)
+    parser.feed("&amp;" * 6)
+    with pytest.raises(ProjectError) as caught:
+        parser.feed("&amp;")
+    assert caught.value.diagnostic["code"] == "DOC_LIMIT"
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        b'fill="URL(https://example.invalid/paint.svg#pattern)"',
+        b'fill="URL(#does-not-exist)"',
+        b'fill="u\\72l(https://example.invalid/paint.svg)"',
+        b'marker-end="URL(#arrow)"',
+        b'marker-end="url(#does-not-exist)"',
+        b'<?xml-stylesheet type="text/css" href="https://example.invalid/style.css"?>',
+    ],
+)
+def test_svg_resource_bypasses_fail_even_with_updated_hash(project, tmp_path, payload):
+    build(project, tmp_path)
+    root = tmp_path / "v1"
+    path = next((root / "diagrams").glob("*.svg"))
+    raw = path.read_bytes()
+    if payload.startswith(b"<?"):
+        raw = payload + raw
+    elif payload.startswith(b"marker-end"):
+        raw = raw.replace(b'marker-end="url(#arrow)"', payload)
+    else:
+        raw = raw.replace(b'fill="#ffffff"', payload)
+    assert raw != path.read_bytes()
+    path.write_bytes(raw)
+    manifest = json.loads((root / "manifest.json").read_bytes())
+    entry = next(
+        value for value in manifest["files"] if value["path"] == path.relative_to(root).as_posix()
+    )
+    entry.update(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
+    (root / "manifest.json").write_text(json.dumps(manifest))
+    with pytest.raises(ProjectError) as caught:
+        verify_site(root)
+    assert caught.value.diagnostic["code"] in {"DOC_MARKUP_INVALID", "DOC_LINK_INVALID"}
+
+
+def test_over_budget_aggregate_catalog_fails_before_publication(project, tmp_path):
+    template = yaml.safe_load((project / "modules/core_inventory/nodes.yaml").read_text())["device"]
+    for group in range(2):
+        definitions = {}
+        for index in range(260):
+            name = f"extra_{group}_{index}"
+            definition = copy.deepcopy(template)
+            definition["identity"]["namespace"] = name
+            definitions[name] = definition
+        (project / f"modules/core_inventory/extra{group}.yaml").write_text(
+            yaml.safe_dump(definitions)
+        )
+    edit(
+        project,
+        "modules/core_inventory/module.yaml",
+        lambda data: data["files"].update(nodes=["nodes.yaml", "extra0.yaml", "extra1.yaml"]),
+    )
+    with pytest.raises(ProjectError) as caught:
+        build(project, tmp_path)
+    assert caught.value.diagnostic["code"] == "DOC_MANIFEST_INVALID"
+    assert not (tmp_path / "v1").exists()
+
+
+def test_final_receipt_reader_budget_is_applied_before_publication(project, tmp_path, monkeypatch):
+    from graph_engine.model_docs import model_doc_files
+
+    def many_files(*args, **kwargs):
+        files = model_doc_files(*args, **kwargs)
+        files.update({f"extra/{i}.txt": b"small" for i in range(520)})
+        return files
+
+    monkeypatch.setattr("graph_engine.site_builder.model_doc_files", many_files)
+    with pytest.raises(ProjectError) as caught:
+        build(project, tmp_path)
+    assert caught.value.diagnostic["code"] == "DOC_MANIFEST_INVALID"
+    assert not (tmp_path / "v1").exists()

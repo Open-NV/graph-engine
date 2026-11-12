@@ -6,6 +6,7 @@
 - Bind summarized offline evidence to matching semantic/content digests.
 - Verify receipts, file hashes, markup and local fragments without network access.
 - Upload private synthetic CI/candidate previews; preserve existing local versions.
+- Bound Markdown expansion before rendering and apply full verification before publication.
 
 
 ## 0.1.0a5 (unreleased)

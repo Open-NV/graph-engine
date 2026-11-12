@@ -13,9 +13,38 @@ from . import __version__
 from .compiler import canonical, compile_model
 from .doc_output import Outputs, anchor, error, page, publish_outputs, text
 from .model_docs import model_doc_files
-from .site_checks import check_files, split_link
+from .site_checks import check_files, check_site, split_link
 from .suite_runner import run_suite
 from .validation import parse_document
+
+MAX_NARRATIVE_BYTES = 2 * 1024 * 1024
+
+
+def check_markdown_budget(source):
+    """Conservatively bound renderer expansion before it allocates an HTML tree."""
+    lines = source.splitlines()
+    if len(lines) > 10_000:
+        error("DOC_LIMIT", "Narratives must fit 10,000 lines")
+    cells = rows = columns = 0
+    for line in [*lines, ""]:
+        expanded = line.expandtabs(4)
+        quote_prefix = re.match(r"^(?:\s*>)+", expanded)
+        if (
+            len(expanded) > 10_000
+            or len(expanded) - len(expanded.lstrip()) > 256
+            or (quote_prefix and quote_prefix.group().count(">") > 64)
+        ):
+            error("DOC_LIMIT", "Narrative line length or nesting exceeds the rendering budget")
+        if "]:" in line:
+            error("DOC_NARRATIVE_FORMAT", "Use inline links; reference definitions are unsupported")
+        if line.strip():
+            rows += 1
+            columns = max(columns, line.count("|") + 1)
+        else:
+            cells += rows * columns
+            rows = columns = 0
+        if cells + rows * columns > 10_000:
+            error("DOC_LIMIT", "Narrative blocks exceed the 10,000 potential table-cell budget")
 
 
 class SafeMarkdown(HTMLParser):
@@ -28,10 +57,17 @@ class SafeMarkdown(HTMLParser):
     def __init__(self, resolve):
         super().__init__(convert_charrefs=True)
         self.resolve, self.parts = resolve, []
+        self.total = 0
+
+    def append(self, part):
+        self.total += len(part.encode("utf-8"))
+        if self.total > MAX_NARRATIVE_BYTES:
+            error("DOC_LIMIT", "Rendered narrative exceeds 2 MiB")
+        self.parts.append(part)
 
     def handle_starttag(self, tag, attrs):
         if tag not in self.allowed:
-            self.parts.append(text(self.get_starttag_text()))
+            self.append(text(self.get_starttag_text()))
             return
         values = dict(attrs)
         safe = {}
@@ -42,7 +78,7 @@ class SafeMarkdown(HTMLParser):
             if "href" not in values or values["href"] is None:
                 error("DOC_LINK_INVALID", "Narrative anchors require an href")
             safe["href"] = self.resolve(values["href"])
-        self.parts.append(
+        self.append(
             "<"
             + tag
             + "".join(f' {name}="{text(value)}"' for name, value in sorted(safe.items()))
@@ -57,10 +93,10 @@ class SafeMarkdown(HTMLParser):
     def handle_endtag(self, tag):
         if tag in {"hr", "br"}:
             return
-        self.parts.append("</" + tag + ">" if tag in self.allowed else text("</" + tag + ">"))
+        self.append("</" + tag + ">" if tag in self.allowed else text("</" + tag + ">"))
 
     def handle_data(self, data):
-        self.parts.append(text(data))
+        self.append(text(data))
 
 
 def narrative_files(compiled, generated):
@@ -86,7 +122,7 @@ def narrative_files(compiled, generated):
     sources.update(
         {name: "sources/" + anchor("file", name) + ".html" for _, name in compiled.entrypoints}
     )
-    result = {}
+    result = Outputs()
     markdown_version = "not-used"
     for logical, target in sorted(narratives.items()):
         try:
@@ -103,6 +139,7 @@ def narrative_files(compiled, generated):
                     "Install opennv-graph-engine[docs] for Markdown site builds",
                 )
             markdown_version = markdown.__version__
+            check_markdown_budget(source)
 
             def resolve(value):
                 parsed = split_link(value)
@@ -124,17 +161,29 @@ def narrative_files(compiled, generated):
                 return relative + ("#" + parsed.fragment if parsed.fragment else "")
 
             parser = SafeMarkdown(resolve)
-            parser.feed(markdown.markdown(source, extensions=["fenced_code", "tables", "toc"]))
+            rendered = markdown.markdown(
+                source,
+                extensions=["fenced_code", "tables", "toc"],
+                extension_configs={"toc": {"marker": ""}},
+            )
+            if len(rendered.encode("utf-8")) > MAX_NARRATIVE_BYTES:
+                error("DOC_LIMIT", "Rendered narrative exceeds 2 MiB")
+            parser.feed(rendered)
             parser.close()
             content = "".join(parser.parts)
         else:
             content = "<pre>" + text(source) + "</pre>"
-        result[target] = page(
-            "Narrative: " + logical,
-            '<nav><a href="../index.html">Version overview</a><a href="../reference.html">Reference</a></nav>'
-            + content,
+        if len(content.encode("utf-8")) > MAX_NARRATIVE_BYTES:
+            error("DOC_LIMIT", "Rendered narrative exceeds 2 MiB")
+        result.add(
+            target,
+            page(
+                "Narrative: " + logical,
+                '<nav><a href="../index.html">Version overview</a><a href="../reference.html">Reference</a></nav>'
+                + content,
+            ),
         )
-    return result, narratives, markdown_version
+    return result.files, narratives, markdown_version
 
 
 def evidence_summary(report, suite, module):
@@ -252,9 +301,6 @@ def build_site(
         + "</p>"
     )
     outputs.add("index.html", page("Model documentation " + version, body))
-    for name in ("catalog.json", "evidence.json", "site-info.json"):
-        if len(outputs.files[name]) > 1024 * 1024:
-            error("DOC_LIMIT", "Site JSON metadata must fit the bounded 1 MiB reader")
     # Manifest link targets are checked using a placeholder before the receipt is finalized.
     checks = check_files({**outputs.files, "manifest.json": b"{}"})
     receipt = {
@@ -273,8 +319,8 @@ def build_site(
         ],
     }
     outputs.add("manifest.json", canonical(receipt) + "\n")
-    if len(outputs.files["manifest.json"]) > 1024 * 1024:
-        error("DOC_LIMIT", "Site receipt exceeds 1 MiB")
+    # Use the verifier's complete bounded contract before consuming a version directory.
+    check_site(outputs.files)
     destination = publish_outputs(outputs.files, Path(output) / version)
     return {
         "valid": True,

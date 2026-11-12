@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from .doc_output import MAX_OUTPUT_BYTES, STYLE, error
+from .doc_output import MAX_OUTPUT_BYTES, STYLE, error, text
 from .project_files import _open_regular, relative_path
 from .validation import DocumentError, parse_document
 
@@ -93,9 +93,13 @@ def check_files(files):
                 links.extend((name, value, external) for value, external in facts.links)
                 html_count += 1
             elif name.endswith(".svg"):
-                if b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper():
-                    error("DOC_MARKUP_INVALID", "SVG declarations/entities are forbidden")
-                root = ET.fromstring(raw)
+                source = raw.decode("utf-8")
+                text(source)  # Require XML-compatible UTF-8, including no UTF-16 NUL bypass.
+                if any(token in source.upper() for token in ("<!DOCTYPE", "<!ENTITY", "<?")):
+                    error(
+                        "DOC_MARKUP_INVALID", "SVG declarations/entities/instructions are forbidden"
+                    )
+                root = ET.fromstring(source)
                 known = set()
                 local_urls = []
                 for element in root.iter():
@@ -112,11 +116,21 @@ def check_files(files):
                             known.add(value)
                         if attr == "href":
                             links.append((name, value, False))
-                        if "url(" in value:
+                        if attr in {"fill", "stroke"} and not re.fullmatch(
+                            r"none|#[a-fA-F0-9]{3}|#[a-fA-F0-9]{6}", value
+                        ):
+                            error("DOC_MARKUP_INVALID", "SVG paint must be a canonical solid color")
+                        if attr == "font-family" and value != "monospace":
+                            error("DOC_MARKUP_INVALID", "Only the generated SVG font is supported")
+                        if attr == "paint-order" and value != "stroke":
+                            error("DOC_MARKUP_INVALID", "Unsupported SVG paint order")
+                        if attr == "marker-end":
                             matched = re.fullmatch(r"url\(#([A-Za-z0-9_-]+)\)", value)
                             if not matched:
                                 error("DOC_LINK_INVALID", "SVG resources must use local fragments")
                             local_urls.append(matched[1])
+                        elif re.search(r"url\s*\(", value, re.IGNORECASE):
+                            error("DOC_MARKUP_INVALID", "Unsupported SVG resource attribute")
                 if not set(local_urls).issubset(known):
                     error("DOC_LINK_INVALID", "SVG resource fragment is missing")
                 ids[name] = known
@@ -153,89 +167,68 @@ def check_files(files):
     }
 
 
-def verify_site(path):
-    """Receipt integrity, not publisher authenticity. Reject unlisted files and links."""
-    root = Path(path).absolute()
-    try:
-        with _open_regular(root, ("manifest.json",)) as stream:
-            raw = stream.read(1024 * 1024 + 1)
-        manifest = parse_document(raw)
-        if (
-            not isinstance(manifest, dict)
-            or manifest.get("format") != "ngm-model-site/v1alpha1"
-            or manifest.get("audience") != "private"
+def _receipt(raw):
+    manifest = parse_document(raw)
+    if (
+        not isinstance(manifest, dict)
+        or manifest.get("format") != "ngm-model-site/v1alpha1"
+        or manifest.get("audience") != "private"
+    ):
+        error("DOC_MANIFEST_INVALID", "Expected a private versioned site receipt")
+    if set(manifest) != {
+        "format",
+        "version",
+        "audience",
+        "engine_version",
+        "semantic_digest",
+        "content_digest",
+        "locked",
+        "release_ready",
+        "checks",
+        "files",
+    }:
+        error("DOC_MANIFEST_INVALID", "Unexpected receipt fields")
+    for field in ("semantic_digest", "content_digest"):
+        if not isinstance(manifest[field], str) or not re.fullmatch(
+            r"[a-f0-9]{64}", manifest[field]
         ):
-            error("DOC_MANIFEST_INVALID", "Expected a private versioned site receipt")
-        if set(manifest) != {
-            "format",
-            "version",
-            "audience",
-            "engine_version",
-            "semantic_digest",
-            "content_digest",
-            "locked",
-            "release_ready",
-            "checks",
-            "files",
-        }:
-            error("DOC_MANIFEST_INVALID", "Unexpected receipt fields")
-        for field in ("semantic_digest", "content_digest"):
-            if not isinstance(manifest[field], str) or not re.fullmatch(
-                r"[a-f0-9]{64}", manifest[field]
-            ):
-                error("DOC_MANIFEST_INVALID", "Receipt digest fields are invalid")
-        entries = manifest.get("files")
-        if not isinstance(entries, list) or len(entries) > 1023:
-            error("DOC_MANIFEST_INVALID", "Receipt must contain a bounded file list")
-        files = {"manifest.json": raw}
-        total = len(raw)
-        for entry in entries:
-            if not isinstance(entry, dict) or set(entry) != {"path", "sha256", "bytes"}:
-                error("DOC_MANIFEST_INVALID", "File entries require path/hash/bytes")
-            if (
-                type(entry["bytes"]) is not int
-                or entry["bytes"] < 0
-                or not isinstance(entry["sha256"], str)
-                or not re.fullmatch(r"[a-f0-9]{64}", entry["sha256"])
-            ):
-                error("DOC_MANIFEST_INVALID", "File size/hash fields are invalid")
+            error("DOC_MANIFEST_INVALID", "Receipt digest fields are invalid")
+    entries = manifest.get("files")
+    if not isinstance(entries, list) or len(entries) > 1023:
+        error("DOC_MANIFEST_INVALID", "Receipt must contain a bounded file list")
+    seen = {"manifest.json"}
+    for entry in entries:
+        if not isinstance(entry, dict) or set(entry) != {"path", "sha256", "bytes"}:
+            error("DOC_MANIFEST_INVALID", "File entries require path/hash/bytes")
+        if (
+            type(entry["bytes"]) is not int
+            or entry["bytes"] < 0
+            or not isinstance(entry["sha256"], str)
+            or not re.fullmatch(r"[a-f0-9]{64}", entry["sha256"])
+        ):
+            error("DOC_MANIFEST_INVALID", "File size/hash fields are invalid")
+        name = entry["path"]
+        relative_path(name)
+        if name in seen:
+            error("DOC_MANIFEST_INVALID", "Receipt paths must be unique")
+        seen.add(name)
+    return manifest
+
+
+def check_site(files):
+    """Validate the finalized in-memory artifact before publication or after safe reads."""
+    try:
+        manifest = _receipt(files["manifest.json"])
+        if len(files) > 1024 or sum(map(len, files.values())) > MAX_OUTPUT_BYTES:
+            error("DOC_LIMIT", "Site exceeds 1,024 files or 16 MiB")
+        listed = {"manifest.json"}
+        for entry in manifest["files"]:
             name = entry["path"]
-            relative = relative_path(name)
-            if name in files:
-                error("DOC_MANIFEST_INVALID", "Receipt paths must be unique")
-            with _open_regular(root, relative.parts) as stream:
-                data = stream.read(MAX_OUTPUT_BYTES + 1)
-            total += len(data)
-            if total > MAX_OUTPUT_BYTES:
-                error("DOC_LIMIT", "Site exceeds 16 MiB")
+            listed.add(name)
+            data = files[name]
             if hashlib.sha256(data).hexdigest() != entry["sha256"] or len(data) != entry["bytes"]:
                 error("DOC_HASH_MISMATCH", "Site content differs from its receipt")
-            files[name] = data
-        # Do not traverse links, including unexpected directory links.
-        import os
-        import stat
-
-        actual = set()
-        pending = [root]
-        seen = 0
-        while pending:
-            directory = pending.pop()
-            with os.scandir(directory) as children:
-                for child in children:
-                    seen += 1
-                    if seen > 2048:
-                        error("DOC_LIMIT", "Site exceeds 2,048 filesystem entries")
-                    info = child.stat(follow_symlinks=False)
-                    if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
-                        error("DOC_PATH_INVALID", "Site must not contain symlinks/reparse points")
-                    candidate = Path(child.path)
-                    if stat.S_ISDIR(info.st_mode):
-                        pending.append(candidate)
-                    elif stat.S_ISREG(info.st_mode):
-                        actual.add(candidate.relative_to(root).as_posix())
-                    else:
-                        error("DOC_PATH_INVALID", "Site members must be regular files/directories")
-        if actual != set(files):
+        if listed != set(files):
             error("DOC_MANIFEST_INVALID", "Unlisted or missing files invalidate the site")
         metadata = {
             name: parse_document(files[name])
@@ -300,6 +293,59 @@ def verify_site(path):
             "checks": checks,
             "release_ready": False,
         }
+    except (DocumentError, KeyError, TypeError, ValueError) as exc:
+        from .project_files import ProjectError
+
+        if isinstance(exc, ProjectError):
+            raise
+        error("DOC_MANIFEST_INVALID", "Site receipt/content is missing, unsafe, or malformed")
+
+
+def verify_site(path):
+    """Receipt integrity, not publisher authenticity. Reject unlisted files and links."""
+    root = Path(path).absolute()
+    try:
+        with _open_regular(root, ("manifest.json",)) as stream:
+            raw = stream.read(1024 * 1024 + 1)
+        manifest = _receipt(raw)
+        files = {"manifest.json": raw}
+        total = len(raw)
+        for entry in manifest["files"]:
+            name = entry["path"]
+            relative = relative_path(name)
+            with _open_regular(root, relative.parts) as stream:
+                data = stream.read(MAX_OUTPUT_BYTES + 1)
+            total += len(data)
+            if total > MAX_OUTPUT_BYTES:
+                error("DOC_LIMIT", "Site exceeds 16 MiB")
+            files[name] = data
+        # Do not traverse links, including unexpected directory links.
+        import os
+        import stat
+
+        actual = set()
+        pending = [root]
+        seen = 0
+        while pending:
+            directory = pending.pop()
+            with os.scandir(directory) as children:
+                for child in children:
+                    seen += 1
+                    if seen > 2048:
+                        error("DOC_LIMIT", "Site exceeds 2,048 filesystem entries")
+                    info = child.stat(follow_symlinks=False)
+                    if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
+                        error("DOC_PATH_INVALID", "Site must not contain symlinks/reparse points")
+                    candidate = Path(child.path)
+                    if stat.S_ISDIR(info.st_mode):
+                        pending.append(candidate)
+                    elif stat.S_ISREG(info.st_mode):
+                        actual.add(candidate.relative_to(root).as_posix())
+                    else:
+                        error("DOC_PATH_INVALID", "Site members must be regular files/directories")
+        if actual != set(files):
+            error("DOC_MANIFEST_INVALID", "Unlisted or missing files invalidate the site")
+        return check_site(files)
     except (OSError, DocumentError, KeyError, TypeError, ValueError) as exc:
         from .project_files import ProjectError
 

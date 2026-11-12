@@ -70,6 +70,18 @@ def test_writer_rejects_existing_or_closed_target():
         Neo4jWriter(DisposableNeo4j())
 
 
+@pytest.mark.parametrize("operation", ["", False, 0, [], {}, 1])
+def test_explicit_invalid_operation_ids_fail_before_driver_access(project, monkeypatch, operation):
+    compiled, rows, context = prepared(project)
+    target = DisposableNeo4j()
+    target.active = True
+    writer = Neo4jWriter(target)
+    monkeypatch.setattr(writer, "_constraints", lambda *_: pytest.fail("Database accessed"))
+    with pytest.raises(ProjectError) as caught:
+        writer.apply(compiled, preview(compiled, rows, context), context, operation_id=operation)
+    assert caught.value.diagnostic["code"] == "NEO4J_OPERATION_INVALID"
+
+
 def test_driver_extra_failure_is_actionable(monkeypatch):
     original = builtins.__import__
 

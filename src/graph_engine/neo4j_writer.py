@@ -303,7 +303,7 @@ class Neo4jWriter:
         graph, model, scope = write_plan(compiled, intents, context)
         if not self.target.active:
             fault("NEO4J_TARGET_FORBIDDEN", "Disposable target has already closed")
-        operation = operation_id or uuid.uuid4().hex
+        operation = uuid.uuid4().hex if operation_id is None else operation_id
         if not isinstance(operation, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", operation):
             fault("NEO4J_OPERATION_INVALID", "Operation ID must be a bounded portable identifier")
         receipt_id, payload = key([scope, operation]), key([compiled.semantic_digest, graph])

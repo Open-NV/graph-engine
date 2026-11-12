@@ -62,18 +62,41 @@ class FixtureInput:
     rows_json: str
     context_json: str
     files_json: str
+    consumed_bytes: int
 
 
-def load_dataset(compiled, model_path, manifest, module=None, *, reader=None, root=None):
+def load_dataset(
+    compiled,
+    model_path,
+    manifest,
+    module=None,
+    *,
+    reader=None,
+    root=None,
+    max_consumed_bytes=16 * 1024 * 1024,
+    max_records=MAX_ROWS,
+):
     reader = reader or FixtureReader(compiled)
     root = root or fixture_root(compiled, model_path, module)
     initial = Document({}, str(manifest), {(): (1, 1)})
     document = reader.document(root, str(manifest), initial, ())
     structural(document, validator("GraphDataset"))
+    allowance = min(MAX_ROWS, max_records)
+    if sum(data["record_count"] for data in document.data["datasets"].values()) > allowance:
+        document.fail(
+            "FIXTURE_LIMIT",
+            ("datasets",),
+            "Declared records exceed remaining offline row allowance",
+        )
     model = json.loads(compiled.model_json)
     rows = {}
     consumed_bytes = 0
     context = document.data["context"]
+    try:
+        for value in [context["graph_scope_id"], *context["source_instances"].values()]:
+            value.encode("utf-8")
+    except UnicodeEncodeError:
+        document.fail("FIXTURE_CONTEXT", ("context",), "Stable fixture IDs must be valid UTF-8")
     if not set(model["sources"]).issubset(context["source_instances"]):
         document.fail(
             "FIXTURE_CONTEXT",
@@ -123,7 +146,7 @@ def load_dataset(compiled, model_path, manifest, module=None, *, reader=None, ro
         for index, entry in enumerate(data["files"]):
             raw = reader.read(root, entry["path"], document, (*at, "files", index, "path"))
             consumed_bytes += len(raw)
-            if consumed_bytes > 16 * 1024 * 1024:
+            if consumed_bytes > min(16 * 1024 * 1024, max_consumed_bytes):
                 document.fail(
                     "FIXTURE_LIMIT",
                     at,
@@ -133,9 +156,16 @@ def load_dataset(compiled, model_path, manifest, module=None, *, reader=None, ro
                 document.fail("DATASET_HASH_MISMATCH", at, "Stored input hash differs")
             try:
                 if data["format"] == "records_jsonl":
-                    records.extend(
-                        parse_document(line) for line in raw.splitlines() if line.strip()
-                    )
+                    for line in raw.splitlines():
+                        if not line.strip():
+                            continue
+                        if len(records) >= data["record_count"]:
+                            document.fail(
+                                "FIXTURE_RECORD_COUNT",
+                                at,
+                                "Stored records exceed the declared count",
+                            )
+                        records.append(parse_document(line))
                 else:
                     page = parse_document(raw)
                     if not isinstance(page, dict) or page.get("errors") not in (None, []):
@@ -151,12 +181,16 @@ def load_dataset(compiled, model_path, manifest, module=None, *, reader=None, ro
                             at,
                             "Stored response records must be a present array",
                         )
+                    if len(records) + len(selected) > data["record_count"]:
+                        document.fail(
+                            "FIXTURE_RECORD_COUNT", at, "Stored records exceed the declared count"
+                        )
                     records.extend(selected)
             except (DocumentError, ValueFault):
                 document.fail("FIXTURE_RESPONSE", at, "Stored data could not be parsed or selected")
             if (
-                len(records) > MAX_ROWS
-                or sum(len(value) for value in rows.values()) + len(records) > MAX_ROWS
+                len(records) > allowance
+                or sum(len(value) for value in rows.values()) + len(records) > allowance
             ):
                 document.fail("FIXTURE_LIMIT", at, "Offline preview exceeds 10,000 records")
         if len(records) != data["record_count"]:
@@ -171,5 +205,8 @@ def load_dataset(compiled, model_path, manifest, module=None, *, reader=None, ro
     if set(rows) != set(model["datasets"]):
         document.fail("FIXTURE_DATASET_SELECTION", (), "Fixture must supply every compiled dataset")
     return FixtureInput(
-        canonical(rows), canonical(document.data["context"]), canonical(reader.file_manifest())
+        canonical(rows),
+        canonical(document.data["context"]),
+        canonical(reader.file_manifest()),
+        consumed_bytes,
     )

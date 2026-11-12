@@ -25,3 +25,7 @@ documentation:
   audience: public
   include:
   - overview.md
+testing:
+  suites:
+  - tests/suite.yaml
+  required_profiles: [offline]

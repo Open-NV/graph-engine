@@ -1,0 +1,85 @@
+{
+  "apiVersion": "graphmodel-tests/v1alpha1",
+  "kind": "ExpectedGraph",
+  "nodes": [
+    {
+      "ref": "switch",
+      "node": "core_inventory::device",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000001"
+      },
+      "labels": [
+        "Device"
+      ],
+      "properties": {
+        "name": "demo-switch-01"
+      }
+    },
+    {
+      "ref": "interface_1",
+      "node": "core_inventory::interface",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000101"
+      },
+      "labels": [
+        "Interface"
+      ],
+      "properties": {
+        "name": "Ethernet1",
+        "acme_mac_inventory_id": "synthetic-nic-01"
+      }
+    },
+    {
+      "ref": "interface_2",
+      "node": "core_inventory::interface",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000102"
+      },
+      "labels": [
+        "Interface"
+      ],
+      "properties": {
+        "name": "Ethernet2"
+      }
+    },
+    {
+      "ref": "mac",
+      "node": "acme_mac::mac_address",
+      "identity": {
+        "address": "aa:bb:cc:dd:ee:ff"
+      },
+      "labels": [
+        "MACAddress"
+      ],
+      "properties": {
+        "address": "aa:bb:cc:dd:ee:ff"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "relationship": "core_inventory::has_interface",
+      "from": "switch",
+      "to": "interface_1",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "core_inventory::has_interface",
+      "from": "switch",
+      "to": "interface_2",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "acme_mac::has_mac",
+      "from": "interface_1",
+      "to": "mac",
+      "identity": {},
+      "properties": {}
+    }
+  ]
+}

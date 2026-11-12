@@ -108,7 +108,7 @@
                             },
                             "node": {
                               "type": "string",
-                              "pattern": "^[a-z][a-z0-9_]*$"
+                              "pattern": "^(?:[a-z][a-z0-9_]*::)?[a-z][a-z0-9_]*(?![\\s\\S])"
                             },
                             "equals": {
                               "type": "integer",
@@ -130,7 +130,7 @@
                             },
                             "relationship": {
                               "type": "string",
-                              "pattern": "^[a-z][a-z0-9_]*$"
+                              "pattern": "^(?:[a-z][a-z0-9_]*::)?[a-z][a-z0-9_]*(?![\\s\\S])"
                             },
                             "equals": {
                               "type": "integer",
@@ -172,7 +172,7 @@
                               "properties": {
                                 "node": {
                                   "type": "string",
-                                  "pattern": "^[a-z][a-z0-9_]*$"
+                                  "pattern": "^(?:[a-z][a-z0-9_]*::)?[a-z][a-z0-9_]*(?![\\s\\S])"
                                 },
                                 "source": {
                                   "type": "string",
@@ -227,14 +227,14 @@
                             },
                             "relationship": {
                               "type": "string",
-                              "pattern": "^[a-z][a-z0-9_]*$"
+                              "pattern": "^(?:[a-z][a-z0-9_]*::)?[a-z][a-z0-9_]*(?![\\s\\S])"
                             },
                             "from": {
                               "type": "object",
                               "properties": {
                                 "node": {
                                   "type": "string",
-                                  "pattern": "^[a-z][a-z0-9_]*$"
+                                  "pattern": "^(?:[a-z][a-z0-9_]*::)?[a-z][a-z0-9_]*(?![\\s\\S])"
                                 },
                                 "source": {
                                   "type": "string",
@@ -264,7 +264,7 @@
                               "properties": {
                                 "node": {
                                   "type": "string",
-                                  "pattern": "^[a-z][a-z0-9_]*$"
+                                  "pattern": "^(?:[a-z][a-z0-9_]*::)?[a-z][a-z0-9_]*(?![\\s\\S])"
                                 },
                                 "source": {
                                   "type": "string",
@@ -313,7 +313,7 @@
                               "properties": {
                                 "node": {
                                   "type": "string",
-                                  "pattern": "^[a-z][a-z0-9_]*$"
+                                  "pattern": "^(?:[a-z][a-z0-9_]*::)?[a-z][a-z0-9_]*(?![\\s\\S])"
                                 },
                                 "source": {
                                   "type": "string",
@@ -343,7 +343,7 @@
                               "properties": {
                                 "node": {
                                   "type": "string",
-                                  "pattern": "^[a-z][a-z0-9_]*$"
+                                  "pattern": "^(?:[a-z][a-z0-9_]*::)?[a-z][a-z0-9_]*(?![\\s\\S])"
                                 },
                                 "source": {
                                   "type": "string",
@@ -375,7 +375,7 @@
                                 "properties": {
                                   "relationship": {
                                     "type": "string",
-                                    "pattern": "^[a-z][a-z0-9_]*$"
+                                    "pattern": "^(?:[a-z][a-z0-9_]*::)?[a-z][a-z0-9_]*(?![\\s\\S])"
                                   },
                                   "direction": {
                                     "enum": [
@@ -477,7 +477,7 @@
                         },
                         "mapping": {
                           "type": "string",
-                          "pattern": "^[a-z][a-z0-9_]*$"
+                          "pattern": "^(?:[a-z][a-z0-9_]*::)?[a-z][a-z0-9_]*(?![\\s\\S])"
                         },
                         "path": {
                           "type": "string",

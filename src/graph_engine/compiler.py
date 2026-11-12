@@ -125,6 +125,7 @@ class CompiledModel:
     assets: tuple[Asset, ...]
     locked: bool
     semantic_digest: str
+    entrypoints: tuple[tuple[str, str], ...]
 
     def report(self):
         return {
@@ -265,4 +266,8 @@ def compile_model(path, *, locked=False, cache=None, lockfile=None):
         tuple(Asset(name, raw) for name, raw in sorted(loader.reader.snapshots.values())),
         project.locked,
         _digest({"ir_version": "ngm-preview-ir/v1alpha1", "model": semantic}),
+        tuple(
+            [("@project", loader.document.file)]
+            + [(name, module.document.file) for name, module in sorted(loader.modules.items())]
+        ),
     )

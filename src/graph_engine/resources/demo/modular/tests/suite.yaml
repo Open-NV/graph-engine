@@ -1,0 +1,56 @@
+apiVersion: graphmodel-tests/v1alpha1
+kind: GraphTestSuite
+metadata:
+  name: full_mac
+  description: Cross-module augmentation, MAC deduplication and typed path outcomes.
+model: project.yaml
+datasets:
+  full: tests/full-dataset.yaml
+cases:
+- id: inventory_mac
+  dataset: full
+  profiles:
+  - offline
+  expect:
+    outcome: success
+    graph:
+      path: tests/full.graph.json
+      match: exact
+    model_conformance: required
+    assertions:
+    - kind: node_count
+      node: acme_mac::mac_address
+      equals: 1
+    - kind: relationship_count
+      relationship: acme_mac::has_mac
+      equals: 1
+    - kind: path_exists
+      from:
+        node: core_inventory::device
+        source: nautobot
+        identity:
+          id: 00000000-0000-4000-8000-000000000001
+      to:
+        node: acme_mac::mac_address
+        identity:
+          address: aa:bb:cc:dd:ee:ff
+      via:
+      - relationship: core_inventory::has_interface
+        direction: out
+      - relationship: acme_mac::has_mac
+        direction: out
+      exists: true
+    - kind: path_exists
+      from:
+        node: acme_mac::mac_address
+        identity:
+          address: aa:bb:cc:dd:ee:ff
+      to:
+        node: core_inventory::interface
+        source: nautobot
+        identity:
+          id: 00000000-0000-4000-8000-000000000102
+      via:
+      - relationship: acme_mac::has_mac
+        direction: in
+      exists: false

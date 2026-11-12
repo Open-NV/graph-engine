@@ -1,0 +1,1 @@
+{"data":{"interface_mac_assignments":[{"interface":{"id":"00000000-0000-4000-8000-000000000101"},"inventory_id":"synthetic-nic-01","address":"AABB.CCDD.EEFF"},{"interface":{"id":"00000000-0000-4000-8000-000000000101"},"inventory_id":"synthetic-nic-01","address":"aa:bb:cc:dd:ee:ff"}]}}

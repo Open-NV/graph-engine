@@ -355,7 +355,9 @@ def test_repeated_fixture_file_bytes_are_bounded(flat):
     edit(
         flat,
         "tests/datasets/core/manifest.yaml",
-        lambda d: d["datasets"]["interfaces"].update(record_count=32, files=[entry] * 32),
+        lambda d: d["datasets"]["interfaces"].update(
+            record_count=32, files=[dict(entry) for _ in range(32)]
+        ),
     )
     compiled = compile_model(flat / "model.yaml")
     with pytest.raises(ProjectError, match="consumption"):

@@ -7,7 +7,8 @@ optional desktop prototype. Offline module caches and proposed locks are support
 [offline compilation and graph preview](compiler-preview.md) are implemented.
 The [offline fixture runner](offline-tests.md) compares independently authored expectations.
 [Model diagrams and references](model-docs.md) are generated from the same IR.
-Live integrations remain planned. See [cache and locks](module-locks.md). Start with the [modular loading guide](modular-loading.md).
+[Versioned private sites](model-sites.md) include authored narratives and bounded
+offline evidence summaries; CI uploads synthetic preview artifacts. Live integrations remain planned. See [cache and locks](module-locks.md). Start with the [modular loading guide](modular-loading.md).
 
 ## Design
 

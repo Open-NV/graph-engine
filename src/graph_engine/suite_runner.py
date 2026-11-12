@@ -337,6 +337,7 @@ def run_suite(
         "release_ready": False,
         "locked": compiled.locked,
         "semantic_digest": compiled.semantic_digest,
+        "model_content_digest": compiled.content_digest,
         "unexecuted_profiles": sorted(unexecuted),
         "required_profiles": required_profiles,
         "cases": results,

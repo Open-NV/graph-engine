@@ -8,6 +8,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Require private artifact policy
+        env:
+          REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
+        run: test "$REPOSITORY_PRIVATE" = true
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
@@ -21,9 +25,16 @@ jobs:
       - run: python -m mkdocs build --strict
       - run: python -m build
       - run: python -m twine check dist/*
+      - name: Build verified synthetic model documentation
+        env:
+          DOC_VERSION: candidate-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          mkdir site/model-sites
+          graph-engine docs build --model src/graph_engine/resources/demo/modular/project.yaml --suite tests/suite.yaml --output site/model-sites --version "$DOC_VERSION"
+          graph-engine docs verify "site/model-sites/$DOC_VERSION"
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         with:
-          name: graph-engine-candidate-${{ github.sha }}
+          name: graph-engine-candidate-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             dist/
             site/

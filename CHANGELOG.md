@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0a6 (unreleased)
+
+- Build private, versioned static sites with sanitized authored Markdown and strict links.
+- Bind summarized offline evidence to matching semantic/content digests.
+- Verify receipts, file hashes, markup and local fragments without network access.
+- Upload private synthetic CI/candidate previews; preserve existing local versions.
+
+
 ## 0.1.0a5 (unreleased)
 
 - Generate deterministic native SVG and Mermaid schema diagrams from compiled IR.

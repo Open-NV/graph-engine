@@ -70,7 +70,9 @@ Exit gate: a fresh target can load the synthetic model, rerun it idempotently, s
 
 D01–D03 now generate bounded schema SVG/Mermaid diagrams, complete references and
 source views from preview IR. See [model documentation](../model-docs.md) for
-implemented scope. Versioned site assembly and evidence artifacts are next.
+implemented scope. D06/D08/D09 now build private versioned sites with narratives and summarized
+offline evidence. D07 supplies private synthetic CI/candidate artifacts with bounded
+retention; public/permanent release hosting remains planned. See [site builds](../model-sites.md).
 This milestone does not depend on a live source or a finished desktop UI.
 
 | Work item | Deliverable | Acceptance criteria |

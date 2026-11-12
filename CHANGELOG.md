@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0a7 (unreleased)
+
+- Add optional runner-owned disposable Neo4j Community targets and atomic writer.
+- Validate persisted graph outcomes, repeat apply, scope/property isolation and receipts.
+- Require real-container regression and installed-wheel tests in CI.
+
 ## 0.1.0a6 (unreleased)
 
 - Build private, versioned static sites with sanitized authored Markdown and strict links.

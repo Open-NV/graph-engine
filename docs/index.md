@@ -26,3 +26,5 @@ offline evidence summaries; CI uploads synthetic preview artifacts. Live integra
 Authored documents stay in source control. Build the script-free static site with
 `python -m mkdocs build --strict`; output goes to the ignored `site/` directory.
 No documentation is publicly hosted by this scaffold.
+
+[Disposable Neo4j tests](neo4j-tests.md) exercise the bounded writer against real Community targets before live extraction.

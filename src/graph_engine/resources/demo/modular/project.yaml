@@ -28,4 +28,6 @@ documentation:
 testing:
   suites:
   - tests/suite.yaml
-  required_profiles: [offline]
+  - tests/neo4j-suite.yaml
+  required_profiles:
+  - offline

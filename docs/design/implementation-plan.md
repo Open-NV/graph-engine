@@ -52,6 +52,11 @@ Exit gate: users can author a model, inspect the graph it would emit from synthe
 
 ## Milestone 2 Extraction planning and Neo4j loading
 
+R04/R08 now have a bounded atomic writer and disposable Community test profile;
+see [Neo4j tests](../neo4j-tests.md). Production bindings, multi-transaction
+planning/recovery, leases/fencing and raw Cypher assertions remain planned.
+
+
 | Work item | Deliverable | Acceptance criteria |
 | --- | --- | --- |
 | R01 Nautobot adapter | Read-only query execution, imported schema validation, pagination, bounded retries | HTTP 200 with GraphQL errors fails; nested unbounded collections are rejected or split |

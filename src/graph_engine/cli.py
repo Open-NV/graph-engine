@@ -57,6 +57,8 @@ def main(argv=None) -> int:
             sub.add_argument("--dataset", required=True, help="Root-relative GraphDataset manifest")
         if command == "test":
             sub.add_argument("--suite", required=True, help="Root-relative offline GraphTestSuite")
+            sub.add_argument("--profile", choices=("offline", "neo4j"), default="offline")
+            sub.add_argument("--target", choices=("disposable",), help="Runner-created Neo4j only")
     docs = commands.add_parser("model-docs", help="Generate private schema diagrams and references")
     docs.add_argument("--model", type=Path, required=True)
     docs.add_argument("--output", type=Path, required=True)
@@ -95,6 +97,11 @@ def main(argv=None) -> int:
     if environment_runtime not in {"local", "production"}:
         parser.error("GRAPH_ENGINE_RUNTIME must be local or production")
     runtime = "production" if "production" in {args.runtime, environment_runtime} else "local"
+    if args.command == "test":
+        if args.target and args.profile != "neo4j":
+            parser.error("--target requires --profile neo4j")
+        if args.profile == "neo4j" and runtime == "production":
+            parser.error("Disposable database tests require the local runtime")
     if args.command is None:
         parser.print_help()
         return 0
@@ -115,12 +122,13 @@ def main(argv=None) -> int:
                         "offline_suite_runner",
                         "model_diagrams_reference",
                         "private_versioned_model_sites",
+                        "disposable_neo4j_writer",
                         "synthetic_demo_checks",
                         "optional_ui_prototype",
                     ],
                     "planned": [
                         "nautobot_reader",
-                        "neo4j_writer",
+                        "production_neo4j_deployment",
                     ],
                 },
                 indent=2,
@@ -216,6 +224,7 @@ def main(argv=None) -> int:
                     locked=args.locked,
                     cache=args.cache,
                     lockfile=args.lockfile,
+                    profile=args.profile,
                 )
                 print(json.dumps(report, indent=2))
                 return 0 if report["valid"] else 2 if report["status"] == "error" else 1

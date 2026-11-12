@@ -63,4 +63,5 @@ with tempfile.TemporaryDirectory(prefix="graph-engine-modular-") as temporary:
     assert generate_model_docs(compiled, docs)["valid"]
     assert (docs / "diagrams/overview.svg").is_file()
 assert not any(name.startswith("PySide6") for name in sys.modules)
+assert "neo4j" not in sys.modules
 print(json.dumps({"installed_package": "passed", "resources": "passed", "qt_imported": False}))

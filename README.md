@@ -8,8 +8,8 @@ validates their composition, and reports file provenance without modifying
 authored sources. It also provides structural document checks, synthetic fixture
 checks, design documentation, and an optional native Python UI prototype.
 Explicit module resolution now creates a content-addressed cache and proposed lock.
-Offline compilation and graph preview now execute stored inputs. Live Nautobot
-access and Neo4j writes remain planned. See [compiler and preview](docs/compiler-preview.md).
+Offline compilation and graph preview now execute stored inputs. Disposable Neo4j writer tests are available through the optional `[neo4j]` extra.
+Live Nautobot access and production deployment remain planned. See [compiler and preview](docs/compiler-preview.md).
 
 ## Local installation
 
@@ -62,8 +62,8 @@ verifies and replays that closure without package discovery or fallback. See the
 
 The structural/composition commands do not execute transformations. `preview`
 executes stored inputs and `test` compares independently authored expectations;
-see [offline tests](docs/offline-tests.md). Live GraphQL and database queries
-remain planned. `model-docs` generates private SVG/Mermaid diagrams and complete
+see [offline tests](docs/offline-tests.md). Live GraphQL and production database bindings
+remain planned. See [disposable Neo4j tests](docs/neo4j-tests.md) for real writer/readback tests. `model-docs` generates private SVG/Mermaid diagrams and complete
 references from the same compiler; see [model documentation](docs/model-docs.md).
 `docs build` assembles private versioned sites with matching offline test summaries;
 see [site builds and previews](docs/model-sites.md). `demo-check` remains the three-case Device/Interface fixture

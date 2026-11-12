@@ -15,6 +15,7 @@ nav:
   - Module cache and locks: module-locks.md
   - Compiler and preview: compiler-preview.md
   - Offline tests: offline-tests.md
+  - Disposable Neo4j tests: neo4j-tests.md
   - Model diagrams and reference: model-docs.md
   - Versioned model sites: model-sites.md
   - Architecture: design/architecture.md
@@ -30,3 +31,4 @@ nav:
   - Offline outcome decision: decisions/0005-offline-outcome-validation.md
   - Model documentation decision: decisions/0006-model-diagrams-reference.md
   - Private model sites decision: decisions/0007-private-versioned-model-sites.md
+  - Disposable writer decision: decisions/0008-disposable-neo4j-writer.md

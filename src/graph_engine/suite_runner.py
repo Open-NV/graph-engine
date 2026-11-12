@@ -34,16 +34,20 @@ class Budget:
             document.fail("SUITE_LIMIT", (), f"Suite exceeds its {field} work budget")
 
 
-def assertion_plan(expectations, assertion):
+def assertion_plan(expectations, assertion, profile="offline"):
     """Resolve and type-check selectors before domain execution, including negative assertions."""
     kind = assertion["kind"]
     document = expectations.document
     plan = dict(assertion)
+    if kind == "idempotence" and profile == "neo4j":
+        if assertion["applications"] > 5:
+            document.fail("SUITE_LIMIT", (), "Idempotence assertions permit at most five applies")
+        return plan
     if kind in {"query_result", "idempotence"}:
         document.fail(
             "ASSERTION_PROFILE",
             (),
-            "Cypher and idempotence assertions require the unimplemented Neo4j profile",
+            "This assertion is unsupported by the selected profile (raw Cypher is not implemented)",
         )
     if kind in {"node_count", "relationship_count"}:
         field, section = (
@@ -143,9 +147,9 @@ def diagnostic_matches(expected, actual, expectations):
 def run_suite(
     model_path, suite, *, module=None, locked=False, cache=None, lockfile=None, profile="offline"
 ):
-    if profile != "offline":
+    if profile not in {"offline", "neo4j"}:
         raise ProjectError(
-            "PROFILE_UNSUPPORTED", "Only offline execution is implemented", str(suite)
+            "PROFILE_UNSUPPORTED", "Select offline or disposable Neo4j execution", str(suite)
         )
     compiled = compile_model(model_path, locked=locked, cache=cache, lockfile=lockfile)
     reader = FixtureReader(compiled)
@@ -167,8 +171,8 @@ def run_suite(
         document.fail("SUITE_LIMIT", ("cases",), "Suite exceeds 64 cases")
     if len({case["id"] for case in cases}) != len(cases):
         document.fail("CASE_DUPLICATE", ("cases",), "Case IDs must be unique")
-    if not any("offline" in case["profiles"] for case in cases):
-        document.fail("SUITE_NO_CASES", (), "Suite has no applicable offline cases")
+    if not any(profile in case["profiles"] for case in cases):
+        document.fail("SUITE_NO_CASES", (), "Suite has no applicable selected-profile cases")
     if sum(len(case["expect"].get("assertions", [])) for case in cases) > MAX_ASSERTIONS:
         document.fail("SUITE_LIMIT", (), "Suite exceeds 1,000 assertions")
     budget = Budget()
@@ -182,7 +186,8 @@ def run_suite(
             document.fail("SUITE_LIMIT", (), "Suite case reports exceed 16 MiB")
         results.append(result)
 
-    unexecuted = set(required_profiles) - {"offline"}
+    unexecuted = set(required_profiles) - {profile}
+    targets_started = 0
     halted = False
     for case_index, case in enumerate(cases):
         prefix = ("cases", case_index)
@@ -196,7 +201,7 @@ def run_suite(
             },
             prefix,
         )
-        unexecuted.update(set(case["profiles"]) - {"offline"})
+        unexecuted.update(set(case["profiles"]) - {profile})
         if halted:
             record(
                 {
@@ -206,7 +211,7 @@ def run_suite(
                 }
             )
             continue
-        if "offline" not in case["profiles"]:
+        if profile not in case["profiles"]:
             record({"id": case["id"], "status": "not_run", "reason": "Profile not selected"})
             continue
         try:
@@ -237,7 +242,8 @@ def run_suite(
                 structural(expected_document, validator("ExpectedGraph"))
                 expected_graph = expectations.graph(expected_document)
                 plans = [
-                    assertion_plan(expectations, assertion) for assertion in expected["assertions"]
+                    assertion_plan(expectations, assertion, profile)
+                    for assertion in expected["assertions"]
                 ]
             else:
                 for diagnostic in expected["diagnostics"]:
@@ -250,7 +256,8 @@ def run_suite(
                     if "mapping" in diagnostic:
                         expectations.resolve(diagnostic["mapping"], "mappings")
             try:
-                actual = preview(compiled, rows, context).report()
+                intents = preview(compiled, rows, context)
+                actual = intents.report()
             except PreviewError as exc:
                 matches = expected["outcome"] == "diagnostic" and diagnostic_matches(
                     expected["diagnostics"], exc.diagnostic, expectations
@@ -272,6 +279,35 @@ def run_suite(
                     }
                 )
                 continue
+            database = None
+            if profile == "neo4j":
+                from .neo4j_target import DisposableNeo4j
+                from .neo4j_writer import Neo4jWriter
+
+                applications = max(
+                    [2] + [plan["applications"] for plan in plans if plan["kind"] == "idempotence"]
+                )
+                with DisposableNeo4j() as target:
+                    targets_started += 1
+                    writer = Neo4jWriter(target)
+                    first_digest = None
+                    receipts = []
+                    stable = True
+                    for _ in range(applications):
+                        persisted = writer.apply(compiled, intents, context)
+                        first_digest = first_digest or persisted["graph_digest"]
+                        stable = stable and persisted["graph_digest"] == first_digest
+                        receipts.append(persisted["receipt"]["id"])
+                    actual = {**persisted["graph"], "graph_digest": persisted["graph_digest"]}
+                    database = {
+                        "target": target.name,
+                        "applications": applications,
+                        "idempotent": stable,
+                        "receipts": receipts,
+                        "atomic": True,
+                        "versions": target.versions,
+                    }
+                database["cleanup"] = "completed"
             cells = sum(
                 1 + len(entity["properties"])
                 for graph in (expected_graph, actual)
@@ -292,12 +328,16 @@ def run_suite(
                 {
                     "index": index,
                     "kind": plan["kind"],
-                    "passed": check_assertion(plan, budget, document, (nodes, counts, adjacency)),
+                    "passed": database["idempotent"]
+                    if plan["kind"] == "idempotence"
+                    else check_assertion(plan, budget, document, (nodes, counts, adjacency)),
                 }
                 for index, plan in enumerate(plans)
             ]
-            passed = comparison["difference_count"] == 0 and all(
-                value["passed"] for value in assertions
+            passed = (
+                (database is None or database["idempotent"])
+                and comparison["difference_count"] == 0
+                and all(value["passed"] for value in assertions)
             )
             record(
                 {
@@ -310,6 +350,7 @@ def run_suite(
                         "nodes": len(actual["nodes"]),
                         "relationships": len(actual["relationships"]),
                     },
+                    **({"database": database} if database is not None else {}),
                 }
             )
         except ProjectError as exc:
@@ -332,7 +373,7 @@ def run_suite(
     return {
         "valid": not has_error and not failed,
         "phase": "test",
-        "profile": "offline",
+        "profile": profile,
         "status": "error" if has_error else "failed" if failed else "passed",
         "release_ready": False,
         "locked": compiled.locked,
@@ -341,5 +382,13 @@ def run_suite(
         "unexecuted_profiles": sorted(unexecuted),
         "required_profiles": required_profiles,
         "cases": results,
+        **(
+            {
+                "targets_started": targets_started,
+                "database_validated": targets_started > 0 and not has_error and not failed,
+            }
+            if profile == "neo4j"
+            else {}
+        ),
         "files": reader.file_manifest(),
     }

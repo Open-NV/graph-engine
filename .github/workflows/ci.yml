@@ -132,10 +132,40 @@ jobs:
           path: ${{ runner.temp }}/model-docs/
           retention-days: 14
           if-no-files-found: error
+  neo4j:
+    name: Disposable Neo4j writer
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GRAPH_ENGINE_NEO4J_TESTS: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev,neo4j]'
+      - run: python -m pytest -q tests/test_neo4j_writer.py tests/test_neo4j_integration.py
+      - run: python -m build --wheel
+      - name: Verify installed wheel Neo4j extra outside checkout
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/neo4j-wheel-env"
+          python - <<'PY'
+          import os
+          import pathlib
+          import subprocess
+          python = pathlib.Path(os.environ["RUNNER_TEMP"]) / "neo4j-wheel-env/bin/python"
+          wheel = next(pathlib.Path("dist").glob("*.whl")).resolve()
+          subprocess.run([str(python), "-m", "pip", "install", str(wheel) + "[neo4j]"], check=True)
+          PY
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/neo4j-wheel-env/bin/python" "$GITHUB_WORKSPACE/tools/smoke_neo4j_installed.py"
   gate:
     name: CI
     if: always()
-    needs: [tests, quality, ui, packaging, model_docs]
+    needs: [tests, quality, ui, packaging, model_docs, neo4j]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -146,9 +176,11 @@ jobs:
           UI_RESULT: ${{ needs.ui.result }}
           PACKAGING_RESULT: ${{ needs.packaging.result }}
           MODEL_DOCS_RESULT: ${{ needs.model_docs.result }}
+          NEO4J_RESULT: ${{ needs.neo4j.result }}
         run: |
           test "$TESTS_RESULT" = success
           test "$QUALITY_RESULT" = success
           test "$UI_RESULT" = success
           test "$PACKAGING_RESULT" = success
           test "$MODEL_DOCS_RESULT" = success
+          test "$NEO4J_RESULT" = success

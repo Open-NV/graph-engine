@@ -19,8 +19,8 @@ Exit codes are 0 for all selected offline cases passing, 1 for failed domain/gra
 expectations, and 2 for harness/input/unsupported-feature errors. Reports identify
 each case as passed, failed, error, or not_run, and list unexecuted profiles.
 Successful offline execution always retains `release_ready: false`. Required
-profiles are reported from the selected model/module manifest; Neo4j evidence and
-release gates remain unimplemented. A missing applicable offline case fails.
+profiles are reported from the selected model/module manifest; this offline run
+cannot satisfy Neo4j evidence or automated release gates. A missing applicable offline case fails.
 
 Suite paths are relative to the model root. `--module ID` instead uses the selected
 module's root and qualifies local reference names. `suite.model` must identify the
@@ -87,5 +87,7 @@ Python API: `run_suite(model_path, suite, module=None, locked=False, cache=None,
 lockfile=None, profile="offline")` in `graph_engine.suite_runner`. Initial model/suite
 errors raise ProjectError; per-case harness errors are returned as error cases.
 The caller receives JSON-compatible results. Automatic all-suite discovery, parallel
-execution, Neo4j assertions, persistent evidence/release gating and capture remain
-future increments.
+execution, raw Cypher assertions, persistent evidence/release gating and capture
+remain future increments.
+
+The explicit [Neo4j profile](neo4j-tests.md) now provides disposable writer/readback tests. Offline execution remains the default.

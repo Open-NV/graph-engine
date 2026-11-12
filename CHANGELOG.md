@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0a5 (unreleased)
+
+- Generate deterministic native SVG and Mermaid schema diagrams from compiled IR.
+- Generate complete model references, property ownership and escaped YAML source views.
+- Honor configured views and publish only into new private output directories.
+
+
 ## 0.1.0a4 (unreleased)
 
 - Run offline fixture suites with exact/subgraph business-state comparisons.

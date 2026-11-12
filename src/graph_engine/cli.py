@@ -57,10 +57,21 @@ def main(argv=None) -> int:
             sub.add_argument("--dataset", required=True, help="Root-relative GraphDataset manifest")
         if command == "test":
             sub.add_argument("--suite", required=True, help="Root-relative offline GraphTestSuite")
+    docs = commands.add_parser("model-docs", help="Generate private schema diagrams and references")
+    docs.add_argument("--model", type=Path, required=True)
+    docs.add_argument("--output", type=Path, required=True)
+    docs.add_argument("--view", help="Select one qualified configured view")
+    docs.add_argument("--locked", action="store_true")
+    docs.add_argument("--cache", type=Path)
+    docs.add_argument("--lockfile")
     ui = commands.add_parser("ui", help="Explicitly open the offline native prototype")
     ui.add_argument("--target", choices=("dev", "uat", "prod"), default="dev")
     args = parser.parse_args(argv)
-    if args.command in {"compile", "preview", "test"} and args.lockfile and not args.locked:
+    if (
+        args.command in {"compile", "preview", "test", "model-docs"}
+        and args.lockfile
+        and not args.locked
+    ):
         parser.error("--lockfile requires --locked")
     environment_runtime = os.environ.get("GRAPH_ENGINE_RUNTIME", "local")
     if environment_runtime not in {"local", "production"}:
@@ -84,6 +95,7 @@ def main(argv=None) -> int:
                         "locked_module_cache",
                         "offline_compiler_preview",
                         "offline_suite_runner",
+                        "model_diagrams_reference",
                         "synthetic_demo_checks",
                         "optional_ui_prototype",
                     ],
@@ -130,7 +142,7 @@ def main(argv=None) -> int:
             )
         )
         return int(any(r["status"] != "Passed" for r in results))
-    if args.command in {"compile", "preview", "test"}:
+    if args.command in {"compile", "preview", "test", "model-docs"}:
         from .compiler import compile_model
         from .fixture_input import load_dataset
         from .preview import PreviewError, preview
@@ -153,6 +165,11 @@ def main(argv=None) -> int:
             compiled = compile_model(
                 args.model, locked=args.locked, cache=args.cache, lockfile=args.lockfile
             )
+            if args.command == "model-docs":
+                from .model_docs import generate_model_docs
+
+                print(json.dumps(generate_model_docs(compiled, args.output, args.view), indent=2))
+                return 0
             report = compiled.report()
             if args.command == "preview":
                 fixture = load_dataset(compiled, args.model, args.dataset, args.module)

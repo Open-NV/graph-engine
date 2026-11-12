@@ -9,6 +9,7 @@ from pathlib import Path
 from graph_engine.cli import main
 from graph_engine.compiler import compile_model
 from graph_engine.fixture_input import load_dataset
+from graph_engine.model_docs import generate_model_docs
 from graph_engine.module_lock import check_locked, resolve_modules
 from graph_engine.preview import preview
 from graph_engine.project import load_project
@@ -57,5 +58,9 @@ with tempfile.TemporaryDirectory(prefix="graph-engine-modular-") as temporary:
     assert run_suite(project / "project.yaml", "tests/suite.yaml", locked=True, cache=cache)[
         "valid"
     ]
+    docs = temporary / "model-docs"
+    compiled = compile_model(project / "project.yaml", locked=True, cache=cache)
+    assert generate_model_docs(compiled, docs)["valid"]
+    assert (docs / "diagrams/overview.svg").is_file()
 assert not any(name.startswith("PySide6") for name in sys.modules)
 print(json.dumps({"installed_package": "passed", "resources": "passed", "qt_imported": False}))

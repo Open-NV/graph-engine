@@ -126,6 +126,7 @@ class CompiledModel:
     locked: bool
     semantic_digest: str
     entrypoints: tuple[tuple[str, str], ...]
+    modules_json: str
 
     def report(self):
         return {
@@ -270,4 +271,5 @@ def compile_model(path, *, locked=False, cache=None, lockfile=None):
             [("@project", loader.document.file)]
             + [(name, module.document.file) for name, module in sorted(loader.modules.items())]
         ),
+        canonical(project.modules),
     )

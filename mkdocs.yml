@@ -15,6 +15,7 @@ nav:
   - Module cache and locks: module-locks.md
   - Compiler and preview: compiler-preview.md
   - Offline tests: offline-tests.md
+  - Model diagrams and reference: model-docs.md
   - Architecture: design/architecture.md
   - YAML contracts: design/model-specification.md
   - Implementation plan: design/implementation-plan.md
@@ -26,3 +27,4 @@ nav:
   - Cache and lock decision: decisions/0003-cache-and-lock-replay.md
   - Offline preview decision: decisions/0004-offline-preview-ir.md
   - Offline outcome decision: decisions/0005-offline-outcome-validation.md
+  - Model documentation decision: decisions/0006-model-diagrams-reference.md

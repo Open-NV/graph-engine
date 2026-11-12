@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from .doc_output import MAX_OUTPUT_BYTES, STYLE, error, text
+from .doc_output import CSP, MAX_OUTPUT_BYTES, STYLE, error, text
 from .project_files import _open_regular, relative_path
 from .validation import DocumentError, parse_document
 
@@ -94,12 +94,45 @@ class HtmlFacts(HTMLParser):
     def __init__(self, raw):
         super().__init__(convert_charrefs=True)
         self.ids, self.links, self.style_text, self.in_style = set(), [], [], False
+        self.stack, self.shell, self.metadata = [], set(), set()
+        self.doctype = self.style_count = 0
+        text(raw.decode("utf-8"))
         self.feed(raw.decode("utf-8"))
         self.close()
+        if (
+            self.stack
+            or self.shell != {"html", "head", "body"}
+            or self.metadata != {"charset", "viewport", "csp"}
+            or self.doctype != 1
+            or self.style_count != 1
+        ):
+            error("DOC_MARKUP_INVALID", "HTML requires the complete generated document structure")
 
     def handle_starttag(self, tag, attrs):
         if tag not in HTML_TAGS or any(name not in HTML_ATTRS for name, _ in attrs):
             error("DOC_MARKUP_INVALID", "Active or unsupported HTML markup is forbidden")
+        values = dict(attrs)
+        if len(values) != len(attrs) or any(value is None for value in values.values()):
+            error("DOC_MARKUP_INVALID", "HTML attributes require unique names and explicit values")
+        if tag in {"html", "head", "body"}:
+            expected = [] if tag == "html" else ["html"]
+            if (
+                self.stack != expected
+                or self.doctype != 1
+                or tag in self.shell
+                or (tag == "body" and "head" not in self.shell)
+            ):
+                error("DOC_MARKUP_INVALID", "Unsupported HTML document structure")
+            self.shell.add(tag)
+        elif tag in {"meta", "title", "style"}:
+            if self.stack != ["html", "head"]:
+                error("DOC_MARKUP_INVALID", "Generated head elements must be inside the head")
+        elif "body" not in self.stack:
+            error("DOC_MARKUP_INVALID", "Content must be inside the generated body")
+        if tag not in {"meta", "img", "hr", "br"}:
+            self.stack.append(tag)
+            if len(self.stack) > 128:
+                error("DOC_LIMIT", "HTML nesting exceeds 128 levels")
         for name, value in attrs:
             if name == "id":
                 if value in self.ids:
@@ -107,22 +140,54 @@ class HtmlFacts(HTMLParser):
                 self.ids.add(value)
             if name in {"href", "src"}:
                 self.links.append((value, tag == "a"))
-            if name == "style":
-                error("DOC_MARKUP_INVALID", "Authored inline styles are unsupported")
         if tag == "style":
+            if attrs:
+                error("DOC_MARKUP_INVALID", "Only the generated style element is supported")
+            self.style_count += 1
             self.in_style = True
         if tag == "meta":
-            values = dict(attrs)
-            if "http-equiv" in values and values["http-equiv"].lower() != "content-security-policy":
-                error("DOC_MARKUP_INVALID", "Only the generated CSP meta directive is supported")
+            if values == {"charset": "utf-8"}:
+                kind = "charset"
+            elif values == {"name": "viewport", "content": "width=device-width,initial-scale=1"}:
+                kind = "viewport"
+            elif values == {"http-equiv": "Content-Security-Policy", "content": CSP}:
+                kind = "csp"
+            else:
+                error("DOC_MARKUP_INVALID", "Only canonical generated metadata is supported")
+            if kind in self.metadata:
+                error("DOC_MARKUP_INVALID", "Generated metadata must be unique")
+            self.metadata.add(kind)
+
+    def handle_startendtag(self, tag, attrs):
+        if tag not in {"meta", "img", "hr", "br"}:
+            error("DOC_MARKUP_INVALID", "Non-void HTML elements cannot be self-closing")
+        self.handle_starttag(tag, attrs)
 
     def handle_data(self, data):
+        if not self.stack and data.strip():
+            error("DOC_MARKUP_INVALID", "Text must be inside the generated document")
         if self.in_style:
             self.style_text.append(data)
 
     def handle_endtag(self, tag):
+        if not self.stack or self.stack.pop() != tag:
+            error("DOC_MARKUP_INVALID", "HTML elements must be explicitly balanced")
         if tag == "style":
             self.in_style = False
+
+    def handle_decl(self, decl):
+        if decl.lower() != "doctype html" or self.stack or self.doctype:
+            error("DOC_MARKUP_INVALID", "Only the generated HTML doctype is supported")
+        self.doctype += 1
+
+    def handle_pi(self, data):
+        error("DOC_MARKUP_INVALID", "HTML processing instructions are unsupported")
+
+    def handle_comment(self, data):
+        error("DOC_MARKUP_INVALID", "HTML comments are unsupported")
+
+    def unknown_decl(self, data):
+        error("DOC_MARKUP_INVALID", "Unsupported HTML declaration")
 
 
 def check_files(files):

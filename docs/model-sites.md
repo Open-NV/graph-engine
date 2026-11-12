@@ -69,6 +69,9 @@ SVG and Mermaid exports, and the four named JSON metadata files are accepted.
 Other paths/extensions are rejected, including uppercase variants. Every JSON
 file must parse as a bounded JSON object; Mermaid accepts only the generator's
 static flowchart statements and local reference links, without directives or HTML.
+HTML requires a balanced generated document shell, the canonical metadata/CSP and
+one exact generated theme. Duplicate attributes and self-closing non-void elements
+are rejected to avoid differences between Python and browser parsing.
 
 Limits include the existing model-doc/preview/suite budgets, 16 MiB total site,
 1,024 files, 1 MiB for each JSON metadata document and 2,048 filesystem entries

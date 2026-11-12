@@ -177,7 +177,7 @@ def test_forged_active_markup_fails_even_with_updated_hash(project, tmp_path):
     build(project, tmp_path)
     root = tmp_path / "v1"
     page = root / "index.html"
-    page.write_bytes(page.read_bytes() + b"<script>alert(1)</script>")
+    page.write_bytes(page.read_bytes().replace(b"</body>", b"<script>alert(1)</script></body>"))
     manifest = json.loads((root / "manifest.json").read_bytes())
     entry = next(value for value in manifest["files"] if value["path"] == "index.html")
     entry.update(sha256=hashlib.sha256(page.read_bytes()).hexdigest(), bytes=page.stat().st_size)
@@ -345,7 +345,11 @@ def test_rehashed_linked_unsupported_artifacts_are_rejected(project, tmp_path, n
     raw = b'<script>alert("active")</script>'
     (root / name).write_bytes(raw)
     path = root / "index.html"
-    path.write_bytes(path.read_bytes() + f'<a href="{name}">Added artifact</a>'.encode())
+    path.write_bytes(
+        path.read_bytes().replace(
+            b"</body>", f'<a href="{name}">Added artifact</a></body>'.encode()
+        )
+    )
     manifest = json.loads((root / "manifest.json").read_bytes())
     entry = next(value for value in manifest["files"] if value["path"] == "index.html")
     entry.update(sha256=hashlib.sha256(path.read_bytes()).hexdigest(), bytes=path.stat().st_size)
@@ -379,3 +383,55 @@ def test_allowed_text_formats_are_validated_even_with_updated_hash(project, tmp_
     with pytest.raises(ProjectError) as caught:
         verify_site(root)
     assert caught.value.diagnostic["code"] in {"DOC_MARKUP_INVALID", "DOC_MANIFEST_INVALID"}
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "self_closing_style",
+        "style_without_csp",
+        "no_csp",
+        "relaxed_csp",
+        "duplicate_attribute",
+        "body_meta",
+        "unbalanced",
+        "self_closing_div",
+    ],
+)
+def test_rehashed_html_parser_discrepancies_and_policy_changes_are_rejected(
+    project, tmp_path, change
+):
+    import re
+
+    build(project, tmp_path)
+    root = tmp_path / "v1"
+    path = root / "index.html"
+    raw = path.read_bytes()
+    csp = re.search(rb'<meta http-equiv="Content-Security-Policy"[^>]*>', raw)[0]
+    if change in {"self_closing_style", "style_without_csp"}:
+        raw = raw.replace(
+            b"</head>",
+            b"<style/>@import url(https://example.invalid/style.css);</style></head>",
+        )
+        if change == "style_without_csp":
+            raw = raw.replace(csp, b"")
+    elif change == "no_csp":
+        raw = raw.replace(csp, b"")
+    elif change == "relaxed_csp":
+        raw = raw.replace(csp, csp.replace(b"default-src", b"default-src *; old-default-src"))
+    elif change == "duplicate_attribute":
+        raw = raw.replace(csp, csp.replace(b"<meta ", b'<meta http-equiv="refresh" '))
+    elif change == "body_meta":
+        raw = raw.replace(csp, b"").replace(b"<body>", b"<body>" + csp)
+    elif change == "unbalanced":
+        raw = raw.replace(b"</body>", b"")
+    else:
+        raw = raw.replace(b"</body>", b"<div/></body>")
+    path.write_bytes(raw)
+    manifest = json.loads((root / "manifest.json").read_bytes())
+    entry = next(value for value in manifest["files"] if value["path"] == "index.html")
+    entry.update(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
+    (root / "manifest.json").write_text(json.dumps(manifest))
+    with pytest.raises(ProjectError) as caught:
+        verify_site(root)
+    assert caught.value.diagnostic["code"] == "DOC_MARKUP_INVALID"

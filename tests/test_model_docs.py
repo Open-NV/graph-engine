@@ -249,7 +249,10 @@ def test_dense_overview_is_omitted_without_blocking_focused_view(project):
     def add(data):
         original = data["has_mac"]
         for index in range(8):
-            data["parallel_" + str(index)] = {**original, "type": "PARALLEL_" + str(index)}
+            data["parallel_" + str(index)] = {
+                **json.loads(json.dumps(original)),
+                "type": "PARALLEL_" + str(index),
+            }
 
     edit(project, "modules/acme_mac/relationships.yaml", add)
     files = model_doc_files(compile_model(project / "project.yaml"))

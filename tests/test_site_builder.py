@@ -14,6 +14,7 @@ from test_project import project as project
 pytest.importorskip("markdown")
 
 from graph_engine.cli import main
+from graph_engine.doc_output import page
 from graph_engine.project_files import ProjectError
 from graph_engine.site_builder import SafeMarkdown, build_site
 from graph_engine.site_checks import verify_site
@@ -320,7 +321,12 @@ def test_final_receipt_reader_budget_is_applied_before_publication(project, tmp_
 
     def many_files(*args, **kwargs):
         files = model_doc_files(*args, **kwargs)
-        files.update({f"extra/{i}.txt": b"small" for i in range(520)})
+        files.update(
+            {
+                f"sources/file-{i:064x}.html": page("Extra source", "<p>Synthetic</p>")
+                for i in range(520)
+            }
+        )
         return files
 
     monkeypatch.setattr("graph_engine.site_builder.model_doc_files", many_files)
@@ -328,3 +334,48 @@ def test_final_receipt_reader_budget_is_applied_before_publication(project, tmp_
         build(project, tmp_path)
     assert caught.value.diagnostic["code"] == "DOC_MANIFEST_INVALID"
     assert not (tmp_path / "v1").exists()
+
+
+@pytest.mark.parametrize(
+    "name", ["active.htm", "active.xhtml", "active.HTML", "active.SVG", "active.html"]
+)
+def test_rehashed_linked_unsupported_artifacts_are_rejected(project, tmp_path, name):
+    build(project, tmp_path)
+    root = tmp_path / "v1"
+    raw = b'<script>alert("active")</script>'
+    (root / name).write_bytes(raw)
+    path = root / "index.html"
+    path.write_bytes(path.read_bytes() + f'<a href="{name}">Added artifact</a>'.encode())
+    manifest = json.loads((root / "manifest.json").read_bytes())
+    entry = next(value for value in manifest["files"] if value["path"] == "index.html")
+    entry.update(sha256=hashlib.sha256(path.read_bytes()).hexdigest(), bytes=path.stat().st_size)
+    manifest["files"].append(
+        {"path": name, "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
+    )
+    manifest["checks"]["internal_links"] += 1
+    (root / "manifest.json").write_text(json.dumps(manifest))
+    with pytest.raises(ProjectError) as caught:
+        verify_site(root)
+    assert caught.value.diagnostic["code"] == "DOC_MARKUP_INVALID"
+
+
+@pytest.mark.parametrize("kind", ["mermaid", "json"])
+def test_allowed_text_formats_are_validated_even_with_updated_hash(project, tmp_path, kind):
+    build(project, tmp_path)
+    root = tmp_path / "v1"
+    path = next((root / "diagrams").glob("*.mmd")) if kind == "mermaid" else root / "catalog.json"
+    raw = (
+        b"flowchart LR\n%%{init: {}}%%\n"
+        if kind == "mermaid"
+        else b'<script>alert("active")</script>'
+    )
+    path.write_bytes(raw)
+    manifest = json.loads((root / "manifest.json").read_bytes())
+    entry = next(
+        value for value in manifest["files"] if value["path"] == path.relative_to(root).as_posix()
+    )
+    entry.update(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
+    (root / "manifest.json").write_text(json.dumps(manifest))
+    with pytest.raises(ProjectError) as caught:
+        verify_site(root)
+    assert caught.value.diagnostic["code"] in {"DOC_MARKUP_INVALID", "DOC_MANIFEST_INVALID"}

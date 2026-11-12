@@ -1,6 +1,7 @@
 """Strict local links, inert markup and bounded artifact hash verification; never fetch."""
 
 import hashlib
+import json
 import posixpath
 import re
 import xml.etree.ElementTree as ET
@@ -22,6 +23,51 @@ SVG_ATTRS = set(
     "viewBox role aria-labelledby id href d x y width height rx fill stroke stroke-width marker-end font-family font-size paint-order refX refY markerWidth markerHeight orient".split()
 )
 SVG_TAGS = set("svg title desc defs marker path rect text a".split())
+JSON_FILES = {"manifest.json", "catalog.json", "site-info.json", "evidence.json"}
+HTML_PATH = r"(?:index|diagrams|reference)\.html|(?:sources/file|narratives/doc)-[a-f0-9]{64}\.html"
+DIAGRAM_PATH = r"diagrams/(?:overview|view-[a-f0-9]{64})\."
+
+
+def _json_object(raw):
+    try:
+        value = parse_document(raw)
+        json.loads(raw)  # The bounded reader also supports YAML; artifacts require JSON.
+        if not isinstance(value, dict):
+            raise DocumentError("Expected an object")
+        return value
+    except (DocumentError, ValueError, UnicodeError):
+        error("DOC_MANIFEST_INVALID", "Site metadata must be bounded JSON objects")
+
+
+def _mermaid_links(raw):
+    """Accept only the generator's static text grammar, with no directives or HTML."""
+    lines = raw.decode("utf-8").splitlines()
+    if not lines or lines[0] not in {"flowchart LR", "flowchart TB"} or len(lines) > 901:
+        error("DOC_MARKUP_INVALID", "Unsupported Mermaid diagram")
+    nodes, referenced, links = set(), set(), []
+    for line in lines[1:]:
+        node = re.fullmatch(r'  (n_[a-f0-9]{64})\["[A-Za-z0-9_: .-]{0,202}"\]', line)
+        click = re.fullmatch(
+            r'  click (n_[a-f0-9]{64}) "(\.\./reference\.html#nodes-[a-f0-9]{64})" "Reference"',
+            line,
+        )
+        edge = re.fullmatch(
+            r"  (n_[a-f0-9]{64}) -->\|[A-Za-z0-9_: .-]{0,100}\| (n_[a-f0-9]{64})", line
+        )
+        if node:
+            if node[1] in nodes:
+                error("DOC_LINK_INVALID", "Mermaid node IDs must be unique")
+            nodes.add(node[1])
+        elif click:
+            referenced.add(click[1])
+            links.append(click[2])
+        elif edge:
+            referenced.update(edge.groups())
+        else:
+            error("DOC_MARKUP_INVALID", "Unsupported Mermaid statement")
+    if not referenced.issubset(nodes):
+        error("DOC_LINK_INVALID", "Mermaid reference has no node")
+    return links
 
 
 def split_link(value):
@@ -85,14 +131,14 @@ def check_files(files):
     try:
         for name, raw in sorted(files.items()):
             relative_path(name)
-            if name.endswith(".html"):
+            if re.fullmatch(HTML_PATH, name):
                 facts = HtmlFacts(raw)
                 if "".join(facts.style_text) != STYLE:
                     error("DOC_MARKUP_INVALID", "Only the generated script-free theme is supported")
                 ids[name] = facts.ids
                 links.extend((name, value, external) for value, external in facts.links)
                 html_count += 1
-            elif name.endswith(".svg"):
+            elif re.fullmatch(DIAGRAM_PATH + "svg", name):
                 source = raw.decode("utf-8")
                 text(source)  # Require XML-compatible UTF-8, including no UTF-16 NUL bypass.
                 if any(token in source.upper() for token in ("<!DOCTYPE", "<!ENTITY", "<?")):
@@ -135,6 +181,12 @@ def check_files(files):
                     error("DOC_LINK_INVALID", "SVG resource fragment is missing")
                 ids[name] = known
                 svg_count += 1
+            elif re.fullmatch(DIAGRAM_PATH + "mmd", name):
+                links.extend((name, value, False) for value in _mermaid_links(raw))
+            elif name in JSON_FILES:
+                _json_object(raw)
+            else:
+                error("DOC_MARKUP_INVALID", "Unsupported generated artifact path or file type")
     except (UnicodeError, ET.ParseError, ValueError) as exc:
         from .project_files import ProjectError
 
@@ -168,7 +220,7 @@ def check_files(files):
 
 
 def _receipt(raw):
-    manifest = parse_document(raw)
+    manifest = _json_object(raw)
     if (
         not isinstance(manifest, dict)
         or manifest.get("format") != "ngm-model-site/v1alpha1"
@@ -231,7 +283,7 @@ def check_site(files):
         if listed != set(files):
             error("DOC_MANIFEST_INVALID", "Unlisted or missing files invalidate the site")
         metadata = {
-            name: parse_document(files[name])
+            name: _json_object(files[name])
             for name in ("catalog.json", "site-info.json", "evidence.json")
         }
         if any(not isinstance(value, dict) for value in metadata.values()):

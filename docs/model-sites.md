@@ -64,6 +64,11 @@ metadata. It is read-only and offline. Hash receipts establish internal integrit
 not publisher authenticity or proof that an untrusted author actually ran tests.
 Only trust artifacts from an authorized build. Verification uses the generating
 engine/theme contract; archive the recorded tool versions for reproducible checks.
+Only generated entry pages, hashed source/narrative HTML, overview/hashed-view
+SVG and Mermaid exports, and the four named JSON metadata files are accepted.
+Other paths/extensions are rejected, including uppercase variants. Every JSON
+file must parse as a bounded JSON object; Mermaid accepts only the generator's
+static flowchart statements and local reference links, without directives or HTML.
 
 Limits include the existing model-doc/preview/suite budgets, 16 MiB total site,
 1,024 files, 1 MiB for each JSON metadata document and 2,048 filesystem entries

@@ -7,6 +7,7 @@ from pathlib import Path
 from .project_files import ProjectError, relative_path
 
 MAX_OUTPUT_BYTES = 16 * 1024 * 1024
+CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'"
 
 
 def error(code, message):
@@ -45,8 +46,7 @@ def page(title, body):
     return (
         f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f'<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; '
-        f'style-src &#39;unsafe-inline&#39;; img-src &#39;self&#39; data:; base-uri &#39;none&#39;">'
+        f'<meta http-equiv="Content-Security-Policy" content="{text(CSP)}">'
         f"<title>{text(title)}</title><style>{STYLE}</style></head><body>{body}</body></html>"
     )
 

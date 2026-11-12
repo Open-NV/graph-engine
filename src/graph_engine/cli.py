@@ -64,6 +64,24 @@ def main(argv=None) -> int:
     docs.add_argument("--locked", action="store_true")
     docs.add_argument("--cache", type=Path)
     docs.add_argument("--lockfile")
+    site = commands.add_parser("docs", help="Build or verify a private versioned model site")
+    site_commands = site.add_subparsers(dest="docs_command", required=True)
+    build = site_commands.add_parser(
+        "build", help="Build a new version under an existing output parent"
+    )
+    build.add_argument("--model", type=Path, required=True)
+    build.add_argument("--output", type=Path, required=True)
+    build.add_argument("--version", required=True)
+    build.add_argument("--suite", required=True)
+    build.add_argument("--module")
+    build.add_argument("--view")
+    build.add_argument("--locked", action="store_true")
+    build.add_argument("--cache", type=Path)
+    build.add_argument("--lockfile")
+    verify = site_commands.add_parser(
+        "verify", help="Verify receipt hashes and static links offline"
+    )
+    verify.add_argument("path", type=Path)
     ui = commands.add_parser("ui", help="Explicitly open the offline native prototype")
     ui.add_argument("--target", choices=("dev", "uat", "prod"), default="dev")
     args = parser.parse_args(argv)
@@ -96,6 +114,7 @@ def main(argv=None) -> int:
                         "offline_compiler_preview",
                         "offline_suite_runner",
                         "model_diagrams_reference",
+                        "private_versioned_model_sites",
                         "synthetic_demo_checks",
                         "optional_ui_prototype",
                     ],
@@ -142,6 +161,44 @@ def main(argv=None) -> int:
             )
         )
         return int(any(r["status"] != "Passed" for r in results))
+    if args.command == "docs":
+        from .project_files import ProjectError
+
+        try:
+            if args.docs_command == "build":
+                if args.lockfile and not args.locked:
+                    parser.error("--lockfile requires --locked")
+                from .site_builder import build_site
+
+                report = build_site(
+                    args.model,
+                    args.output,
+                    args.version,
+                    args.suite,
+                    module=args.module,
+                    view=args.view,
+                    locked=args.locked,
+                    cache=args.cache,
+                    lockfile=args.lockfile,
+                )
+            else:
+                from .site_checks import verify_site
+
+                report = verify_site(args.path)
+        except ProjectError as exc:
+            print(
+                json.dumps(
+                    {
+                        "valid": False,
+                        "phase": "docs",
+                        "diagnostics": [exc.diagnostic],
+                        "release_ready": False,
+                    }
+                )
+            )
+            return 1
+        print(json.dumps(report, indent=2))
+        return 0
     if args.command in {"compile", "preview", "test", "model-docs"}:
         from .compiler import compile_model
         from .fixture_input import load_dataset

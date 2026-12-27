@@ -1,6 +1,6 @@
 # Repository instructions
 
-Graph Engine is a private OpenNV pre-alpha Python project. Read `README.md` for
+Graph Engine is an OpenNV alpha Python project. Read `README.md` for
 implemented capabilities and `docs/design/implementation-plan.md` for planned
 work. The architecture does not make unimplemented commands real.
 

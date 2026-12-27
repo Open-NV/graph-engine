@@ -3,7 +3,7 @@
 Graph Engine is OpenNV's Python application for defining, validating, documenting,
 and eventually deploying Nautobot data models into Neo4j property graphs.
 
-**Private, pre-alpha.** The core loads local and installed data-pack modules,
+**Alpha for local evaluation.** The core loads local and installed data-pack modules,
 validates their composition, and reports file provenance without modifying
 authored sources. It also provides structural document checks, synthetic fixture
 checks, design documentation, and an optional native Python UI prototype.
@@ -11,10 +11,27 @@ Explicit module resolution now creates a content-addressed cache and proposed lo
 Offline compilation and graph preview now execute stored inputs. Disposable Neo4j writer tests are available through the optional `[neo4j]` extra.
 Live Nautobot access and production deployment remain planned. See [compiler and preview](docs/compiler-preview.md).
 
+## Install the alpha
+
+Use Python 3.11 or newer in a fresh virtual environment. Check the
+[release notes](https://github.com/Open-NV/graph-engine/releases) for the
+published files. To install version `0.1.0a7` from PyPI once available, run
+
+```sh
+python -m pip install "opennv-graph-engine==0.1.0a7"
+graph-engine doctor
+graph-engine demo-check
+```
+
+For the desktop prototype, documentation builder and disposable database tests,
+install `"opennv-graph-engine[ui,docs,neo4j]==0.1.0a7"` instead. Run
+`graph-engine ui --target dev` on a desktop. The database tests require
+a local Docker engine on Linux or macOS. Keep workplace data in a separate
+private workspace. Use only synthetic data for public issues and examples.
+
 ## Local installation
 
-Python 3.11 or newer is required. The proposed PyPI distribution name is
-`opennv-graph-engine`; this repository has not published a PyPI release.
+For development, run these commands from a source checkout.
 
 ```sh
 python3 -m venv .venv
@@ -76,6 +93,8 @@ scaffold limits apply to YAML and JSON before schema evaluation; they are not
 production graph-size limits. JSON exponent numbers retain their numeric type.
 
 ## Development
+
+Activate the source environment from Local installation before running checks.
 
 ```sh
 .venv/bin/python -m pytest

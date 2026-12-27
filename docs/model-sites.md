@@ -85,15 +85,10 @@ markup checks as verification. Metadata also follows the bounded document reader
 events per document. A model that exceeds the aggregate catalog budget fails
 before creating a version directory; select smaller independently versioned models.
 
-CI's required Model docs preview job runs the optional-doc tests, builds/verifies
-the bundled synthetic inventory/MAC site and uploads an artifact named with commit,
-run and attempt. The manual candidate workflow includes a versioned synthetic site
-under site/model-sites. Both require a private repository before running, use read-only
-repository permissions and pinned actions, and have no Pages, public release or PyPI
-publication job. They publish no production inputs or raw test reports. Preview and
-candidate artifacts have **14-day retention**, so download/archive versions you need
-longer. Local version directories are never automatically expired. Permanent release
-hosting, public export review and version-index promotion remain future work.
+CI builds and verifies the bundled synthetic inventory/MAC site. It leaves the
+preview on the ephemeral runner. Package releases exclude generated model sites.
+Keep your own generated sites in access-controlled storage. Local version
+directories are never automatically expired. See the [release policy](releasing.md).
 
 Python APIs: build_site(model_path, output_parent, version, suite, ...) and
 verify_site(version_directory). Errors are ProjectError diagnostics; CLI exits 1 on

@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.1.0a7 (unreleased)
+## 0.1.0a7 (first public alpha candidate)
+
+- Prepare a pip-installable evaluation release with verified GitHub assets and
+  PyPI Trusted Publishing. Keep generated model sites out of public uploads.
+- Include the earlier internal development milestones listed below.
 
 - Add optional runner-owned disposable Neo4j Community targets and atomic writer.
 - Validate persisted graph outcomes, repeat apply, scope/property isolation and receipts.
@@ -45,7 +49,7 @@
 - Reject stale locks, corrupt/missing cache content, and mismatched provenance.
 
 
-## Unreleased
+## 0.1.0a1 (internal)
 
 - Add offline modular project loading for explicit local and installed data packs.
 - Validate dependencies, exports, typed references, property ownership, mapping
@@ -62,4 +66,4 @@
 - Add contributor/security/governance policies, CI, and build-only release scaffolding.
 - Install the Linux graphics runtime required by the offscreen UI CI job.
 
-No PyPI distribution or production-compatible engine has been released.
+No alpha version is supported for production deployment.

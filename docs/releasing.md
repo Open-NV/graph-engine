@@ -1,32 +1,61 @@
-# Release readiness
+# Evaluation alpha releases
 
-The repository is private. **The release workflow only builds artifacts.** It
-does not create a GitHub Release, publish to PyPI, enable a public documentation
-site, or expose source outside authorized repository access.
+The distribution is `opennv-graph-engine`, the import is `graph_engine` and
+the command is `graph-engine`. The alpha covers local model tooling, synthetic
+fixtures, a desktop prototype and a disposable Neo4j writer. It makes no live
+Nautobot, production deployment or stable model compatibility promise.
+Use the latest alpha for evaluation. Fixes target main and the latest alpha.
+Each newer alpha ends maintenance for the previous one.
 
-The distribution is `opennv-graph-engine`; the Python import is `graph_engine`
-and the CLI is `graph-engine`. The development version is `0.1.0a7`. No PyPI name
-reservation or release is implied by that metadata.
+## Compatibility and upgrades
 
-## Before the first published release
+CI exercises Python 3.11–3.14 on Linux, with separate Python 3.12 checks for
+Qt, docs, packaging and [disposable Neo4j](neo4j-tests.md). The optional Qt
+dependency has platform-specific wheels. The Apache 2.0 license covers Graph
+Engine. Separately installed dependencies have their own terms, including
+[Qt for Python](https://doc.qt.io/qtforpython-6/licenses.html).
+The Neo4j server image is downloaded separately by the opt-in tests.
 
-1. Complete the relevant implementation and compatibility gates in the design.
-2. Confirm the distribution name and ownership in PyPI and TestPyPI.
-3. Decide explicitly whether the code may be public; public PyPI publication
-   exposes the wheel/source distribution even when GitHub remains private.
-4. Configure protected publishing environments and PyPI Trusted Publishers for
-   the exact repository/workflow/environment. Do not store a broad personal token.
-5. Add a publishing job that consumes the already tested artifacts. It must
-   remain disabled until public-release authorization and setup are complete.
-6. Verify license/notices, source docs, support dates, private vulnerability
-   reporting, wheel resources, sdist rebuild, clean installation, and upgrade tests.
-7. Run both AI review perspectives and record the human release decision.
+Keep models, queries, locks and caches outside the installation. Save the
+previous environment and test an exact new pin in a fresh virtual environment.
+Run `graph-engine doctor`, `graph-engine demo-check` and your [offline suites](offline-tests.md).
+Compare the workspace against source control before accepting any proposed lock.
+To roll back, switch back to the prior environment and its corresponding locks.
+The first public alpha has no previous public release to upgrade from.
 
-Publish immutable versions, retain prior docs/model artifacts, and record hashes
-and provenance. Failed destinations are retried with the same tested bytes.
-Model-pack updates remain independent of engine updates; pip installation cannot
-rewrite user modules, queries, documentation, or model locks.
+## Maintainer setup
 
-The longer-term [release and upgrade design](design/architecture.md#distribution-releases-and-upgrades)
-includes maintenance windows, candidate channels, and recovery rules. Those are
-implementation targets, not claims that the scaffold already enforces them.
+Protect main with the aggregate CI check. Restrict the GitHub `pypi` environment
+to main and require a maintainer review. With a single maintainer, allow that
+maintainer to approve their own deployment. Verify private vulnerability reporting
+in the repository security settings. Configure a [pending PyPI publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
+for `opennv-graph-engine`, owner `Open-NV`, repository `graph-engine`, workflow
+`release.yml`, environment `pypi`. A pending publisher does not reserve a name.
+Never put a PyPI token in the repository.
+
+## Release procedure
+
+1. Update the version, compatibility notes and changelog by reviewed PR. Check
+   licensing, dependency advisories, pinned action revisions, tracked files and
+   release archives. Confirm both advisory reviews, maintainer authorization
+   and green CI on the merged commit. Use synthetic examples throughout.
+2. From main, dispatch **Alpha release** with the exact version (e.g. `0.1.0a7`)
+   and an empty digest. Download the distributions artifact within 14 days.
+   Inspect the contents, run `sha256sum -c SHA256SUMS` and record
+   `sha256sum SHA256SUMS` independently. Keep the verified files.
+3. Tag that commit with `v` plus the version. Create a GitHub prerelease with
+   those three files, the checksum file digest, compatibility notes and links to
+   review and test evidence. Verify the downloads. Check the tag still resolves
+   to the tip of main before the next step.
+4. Dispatch **Alpha release** on the same main commit with the version and
+   reviewed digest in `publish_sha256`. Review the environment deployment.
+   Only the isolated upload job receives OIDC permission. It checks the files
+   again and uses the PyPA action with attestations enabled.
+5. Check both PyPI file digests and attestations, install the exact version from
+   PyPI in a new environment and run the quick checks above. Record publication
+   status on the GitHub prerelease. For an upload failure inspect the destination
+   before retrying. Reuse the reviewed files. Stop on partial uploads or
+   mismatches and investigate before publishing a corrected version.
+
+CI discards generated model sites. Permanent docs hosting, a stable release
+channel and production support remain [design goals](design/architecture.md#github-to-pypi-release-sequence).

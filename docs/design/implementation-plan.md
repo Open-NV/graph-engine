@@ -76,8 +76,8 @@ Exit gate: a fresh target can load the synthetic model, rerun it idempotently, s
 D01–D03 now generate bounded schema SVG/Mermaid diagrams, complete references and
 source views from preview IR. See [model documentation](../model-docs.md) for
 implemented scope. D06/D08/D09 now build private versioned sites with narratives and summarized
-offline evidence. D07 supplies private synthetic CI/candidate artifacts with bounded
-retention; public/permanent release hosting remains planned. See [site builds](../model-sites.md).
+offline evidence. CI verifies the synthetic site and discards it on the runner.
+D07 hosting and retention remain planned. See [site builds](../model-sites.md).
 This milestone does not depend on a live source or a finished desktop UI.
 
 | Work item | Deliverable | Acceptance criteria |
@@ -110,7 +110,9 @@ Exit gate: changing a declared relationship updates the reference page, diagram,
 
 Exit gate: a user can import a query, define a mapping, preview a fixture, inspect its diagram, explore a bounded development graph, run saved tests, and export docs through the native workbench. Deployment runs through the same CLI/CI plan/apply contract. GUI and CLI compilation/testing produce equivalent semantic results. Windows, macOS, Linux, keyboard access, cancellation, and headless packaging pass their release checks.
 
-## Milestone 5 Public alpha release
+## Milestone 5 Full workbench alpha
+
+These exit criteria are future targets beyond the initial 0.1.0a7 evaluation release.
 
 | Work item | Deliverable | Acceptance criteria |
 | --- | --- | --- |

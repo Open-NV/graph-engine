@@ -64,7 +64,9 @@ jobs:
         run: |
           [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
           test "$(gh run list --workflow ci.yml --event push --branch main --commit "$GITHUB_SHA" --limit 1 --json conclusion --jq '.[0].conclusion')" = success
-          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v$VERSION" --jq .sha)" = "$GITHUB_SHA"
+          for ref in heads/main "tags/v$VERSION"; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/commits/refs/$ref" --jq .sha)" = "$GITHUB_SHA"
+          done
           gh release download "v$VERSION" --dir dist -p SHA256SUMS -p '*.whl' -p '*.tar.gz'
           echo "$EXPECTED  dist/SHA256SUMS" | sha256sum --check
       - name: Verify artifact set and metadata

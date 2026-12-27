@@ -9,7 +9,7 @@ authored sources. It also provides structural document checks, synthetic fixture
 checks, design documentation, and an optional native Python UI prototype.
 Explicit module resolution now creates a content-addressed cache and proposed lock.
 Offline compilation and graph preview now execute stored inputs. Disposable Neo4j writer tests are available through the optional `[neo4j]` extra.
-Live Nautobot access and production deployment remain planned. See [compiler and preview](docs/compiler-preview.md).
+Live Nautobot access and production deployment remain planned. See [compiler and preview](https://github.com/Open-NV/graph-engine/blob/main/docs/compiler-preview.md).
 
 ## Install the alpha
 
@@ -75,15 +75,15 @@ ownership, mapping identity shapes, endpoints, and file integrity. The JSON
 report explicitly says `locked: false` and `release_ready: false`.
 `modules resolve` creates a proposed lock and cache. `project check --locked`
 verifies and replays that closure without package discovery or fallback. See the
-[cache and lock guide](docs/module-locks.md) and [modular loading guide](docs/modular-loading.md).
+[cache and lock guide](https://github.com/Open-NV/graph-engine/blob/main/docs/module-locks.md) and [modular loading guide](https://github.com/Open-NV/graph-engine/blob/main/docs/modular-loading.md).
 
 The structural/composition commands do not execute transformations. `preview`
 executes stored inputs and `test` compares independently authored expectations;
-see [offline tests](docs/offline-tests.md). Live GraphQL and production database bindings
-remain planned. See [disposable Neo4j tests](docs/neo4j-tests.md) for real writer/readback tests. `model-docs` generates private SVG/Mermaid diagrams and complete
-references from the same compiler; see [model documentation](docs/model-docs.md).
+see [offline tests](https://github.com/Open-NV/graph-engine/blob/main/docs/offline-tests.md). Live GraphQL and production database bindings
+remain planned. See [disposable Neo4j tests](https://github.com/Open-NV/graph-engine/blob/main/docs/neo4j-tests.md) for real writer/readback tests. `model-docs` generates private SVG/Mermaid diagrams and complete
+references from the same compiler; see [model documentation](https://github.com/Open-NV/graph-engine/blob/main/docs/model-docs.md).
 `docs build` assembles private versioned sites with matching offline test summaries;
-see [site builds and previews](docs/model-sites.md). `demo-check` remains the three-case Device/Interface fixture
+see [site builds and previews](https://github.com/Open-NV/graph-engine/blob/main/docs/model-sites.md). `demo-check` remains the three-case Device/Interface fixture
 demonstration, separate from the offline fixture suite runner.
 
 The current structural checker accepts at most 1 MiB, 64 nesting levels, 512
@@ -112,14 +112,14 @@ ignored. Do not put organization model sources inside `site-packages`.
 
 ## Project organization
 
-- [Design and implementation plan](docs/index.md)
-- [Contributing](CONTRIBUTING.md), [governance](GOVERNANCE.md), and [security](SECURITY.md)
-- [Three contributor roles](.agents/README.md) and [review workflow](docs/contributing/ai-review.md)
-- [Release readiness](docs/releasing.md)
-- [Change history](CHANGELOG.md)
+- [Design and implementation plan](https://github.com/Open-NV/graph-engine/blob/main/docs/index.md)
+- [Contributing](https://github.com/Open-NV/graph-engine/blob/main/CONTRIBUTING.md), [governance](https://github.com/Open-NV/graph-engine/blob/main/GOVERNANCE.md), and [security](https://github.com/Open-NV/graph-engine/blob/main/SECURITY.md)
+- [Three contributor roles](https://github.com/Open-NV/graph-engine/blob/main/.agents/README.md) and [review workflow](https://github.com/Open-NV/graph-engine/blob/main/docs/contributing/ai-review.md)
+- [Release readiness](https://github.com/Open-NV/graph-engine/blob/main/docs/releasing.md)
+- [Change history](https://github.com/Open-NV/graph-engine/blob/main/CHANGELOG.md)
 
 The core architectural requirement is that engine upgrades preserve separately
 owned custom modules, queries, tests, documentation, and dependency locks.
 Reusable packs and organization workspaces have independent versioning.
 
-Licensed under [Apache 2.0](LICENSE), following existing OpenNV projects.
+Licensed under [Apache 2.0](https://github.com/Open-NV/graph-engine/blob/main/LICENSE), following existing OpenNV projects.

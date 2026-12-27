@@ -25,7 +25,7 @@ The `ngm-preview-ir/v1alpha1` Python IR uses frozen dataclasses for node types,
 relationships, properties, identities and mapping plans, with immutable canonical
 JSON instructions and byte assets. No mutable YAML objects are retained. Reported
 semantic digests replace query locators with query-byte fingerprints and exclude
-source-map locations and raw YAML formatting. This is a pre-alpha
+source-map locations and raw YAML formatting. This is an alpha
 preview interface, not a deployable compiled release bundle. The source map points
 to original definitions. Mapping-associated diagnostics include row, mapping,
 dataset and a YAML pointer with the nearest mapping's line/column. Expression

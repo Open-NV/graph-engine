@@ -1,24 +1,18 @@
 # Security policy
 
-Graph Engine is a private pre-alpha scaffold with no supported production release.
-No live Nautobot or Neo4j operations are implemented. Until the first release,
-fixes target `main`; published support windows will be listed with actual release
-dates. The longer-term support policy is in the design and is not a present SLA.
+Graph Engine is an evaluation alpha. Security fixes target `main` and the
+latest alpha. Earlier builds have no maintenance window. There is no
+production support commitment. Live Nautobot and persistent database targets
+remain outside this release. Disposable Neo4j tests require a trusted local
+Docker daemon and explicit opt-in.
 
-## Reporting while private
+## Reporting a vulnerability
 
-Authorized repository collaborators can open a private-repository issue with a
-sanitized summary and tag @ColtMercer to arrange a restricted follow-up. Such an
-issue is visible to **all repository readers**. Do not include credentials,
-production inventory, personal data, or a sensitive exploit in that first report.
-Use an existing private channel with the maintainer if even the summary cannot
-be shared with every reader. A broader security-contact method must be confirmed
-before inviting external reporters.
-
-Before public release, configure and test GitHub private vulnerability reporting
-and publish its verified reporting URL here. A `SECURITY.md` file alone does not
-enable that GitHub feature. Do not open a public issue containing vulnerability
-details after the repository becomes public.
+[Report a vulnerability privately on GitHub](https://github.com/Open-NV/graph-engine/security/advisories/new).
+If the form is unavailable, ask @ColtMercer for a private contact channel
+without disclosing any details. Never submit a vulnerability in a public
+issue or pull request. Include the affected version, impact and synthetic
+reproduction in the private report. Omit credentials and real inventory.
 
 ## Engineering expectations
 
@@ -33,7 +27,6 @@ Production credentials and private datasets never enter public examples or docs.
 AI review execution needs its own data-access decision: do not send private code
 or fixtures to a new provider merely because a role file exists.
 
-CI defaults to read-only repository permissions. Publishing is not configured
-in this private scaffold. Future AI checks should read untrusted PR code without
-write/secrets access; a separate trusted job may publish sanitized results. Never
-run PR-controlled code under `pull_request_target` with privileged credentials.
+Pull request CI has read-only repository permissions. Never run PR-controlled
+code with secrets or write access. Only the dedicated release upload job
+requests a GitHub OIDC token. See [release controls](docs/releasing.md).

@@ -13,7 +13,7 @@ see [compiler and preview](../compiler-preview.md) for limits. C07 now executes 
 [offline tests](../offline-tests.md). Compiled release artifacts and portable
 bundles remain planned.
 
-The implementation proceeds through six milestones with working artifacts and exit criteria. Milestones are dependency gates, not calendar promises. The first public alpha includes the compiler, safe upsert runtime, optional native desktop workbench, generated diagrams, versioned documentation, PyPI distribution, and modular model projects isolated from engine upgrades. It does not include automatic deletion, live change capture, or transparent data rollback.
+The implementation proceeds through six milestones with working artifacts and exit criteria. Milestones are dependency gates, not calendar promises. The [initial evaluation alpha](../releasing.md) ships a narrower subset. The full workbench milestone includes the compiler, safe upsert runtime, optional native desktop workbench, generated diagrams, versioned documentation, PyPI distribution, and modular model projects isolated from engine upgrades. It does not include automatic deletion, live change capture, or transparent data rollback.
 
 The documents, sample YAML, fixture, and structural JSON Schema are design artifacts. The included offline native UI mockup demonstrates the proposed interactions and limited fixture checks. It does not establish that the compiler, loader, deployment pipeline, or live integration already exists.
 
@@ -76,8 +76,8 @@ Exit gate: a fresh target can load the synthetic model, rerun it idempotently, s
 D01–D03 now generate bounded schema SVG/Mermaid diagrams, complete references and
 source views from preview IR. See [model documentation](../model-docs.md) for
 implemented scope. D06/D08/D09 now build private versioned sites with narratives and summarized
-offline evidence. D07 supplies private synthetic CI/candidate artifacts with bounded
-retention; public/permanent release hosting remains planned. See [site builds](../model-sites.md).
+offline evidence. CI verifies the synthetic site and discards it on the runner.
+D07 hosting and retention remain planned. See [site builds](../model-sites.md).
 This milestone does not depend on a live source or a finished desktop UI.
 
 | Work item | Deliverable | Acceptance criteria |
@@ -110,7 +110,9 @@ Exit gate: changing a declared relationship updates the reference page, diagram,
 
 Exit gate: a user can import a query, define a mapping, preview a fixture, inspect its diagram, explore a bounded development graph, run saved tests, and export docs through the native workbench. Deployment runs through the same CLI/CI plan/apply contract. GUI and CLI compilation/testing produce equivalent semantic results. Windows, macOS, Linux, keyboard access, cancellation, and headless packaging pass their release checks.
 
-## Milestone 5 Public alpha release
+## Milestone 5 Full workbench alpha
+
+These exit criteria are future targets beyond the initial 0.1.0a7 evaluation release.
 
 | Work item | Deliverable | Acceptance criteria |
 | --- | --- | --- |

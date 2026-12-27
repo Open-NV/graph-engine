@@ -1,6 +1,6 @@
 # Contributing to Graph Engine
 
-The project is private and pre-alpha. The current human maintainer is
+Graph Engine is in alpha. The current human maintainer is
 [@ColtMercer](https://github.com/ColtMercer). Contributions are licensed under
 Apache 2.0; contribute only material you have the right to share. Disclose
 substantial AI assistance and verify its output as you would any other code.

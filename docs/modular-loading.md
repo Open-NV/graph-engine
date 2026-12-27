@@ -175,4 +175,4 @@ else:
 ```
 
 The returned composition and definition source map support later compiler and UI
-work. They are pre-alpha Python interfaces, not a frozen executable IR format.
+work. They are alpha Python interfaces, not a frozen executable IR format.

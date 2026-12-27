@@ -31,4 +31,5 @@ nav:
   - Offline outcome decision: decisions/0005-offline-outcome-validation.md
   - Model documentation decision: decisions/0006-model-diagrams-reference.md
   - Private model sites decision: decisions/0007-private-versioned-model-sites.md
+  - Alpha release decision: decisions/0009-public-alpha.md
   - Disposable writer decision: decisions/0008-disposable-neo4j-writer.md

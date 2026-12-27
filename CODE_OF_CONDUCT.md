@@ -8,10 +8,11 @@ Give contributors useful evidence and room to correct mistakes. Clearly label
 AI-generated review output and keep the human maintainer accountable for final
 decisions. Apply the same standards to human and automated comments.
 
-While the repository is private, contact @ColtMercer through an existing private
-channel for conduct concerns. A sanitized repository issue may request that
-channel, but all repository readers can see it. Do not post sensitive details.
-An external reporting contact must be established before public launch.
+Report platform abuse through [GitHub Support](https://support.github.com/contact/report-abuse).
+For project concerns, use a private channel with an OpenNV owner. If you
+need a contact route, request one from @ColtMercer in an issue without
+identifying anyone involved or describing the incident. Never post sensitive
+details. Report vulnerabilities through the [security policy](SECURITY.md).
 
 The maintainer may remove abusive content, request corrections, or restrict
 participation. Decisions should be proportionate and documented without exposing

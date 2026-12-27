@@ -44,4 +44,4 @@ bundles, live instance graphs or release-ready evidence.
 Python APIs are model_doc_files(compiled, view=None) and
 generate_model_docs(compiled, output, view=None). They raise ProjectError on errors.
 The [versioned site builder](model-sites.md) adds narratives, evidence summaries
-and private CI previews. No public hosting is performed.
+and CI checks for synthetic examples. No public hosting is performed.

@@ -4,6 +4,7 @@
 
 - Ship a separate data wheel for Nautobot 3.0.11 with synthetic app and outcome tests.
 - Initialize stock or example projects and plan or apply offline pack upgrades.
+- Stabilize disposable Neo4j graph comparisons across property return orders.
 - Test both distributions in CI and publish independently from reviewed main.
 
 ## 0.1.0a7 (first public alpha candidate)

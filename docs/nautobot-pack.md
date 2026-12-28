@@ -27,6 +27,11 @@ graph-engine preview --model project.yaml --locked --dataset tests/dataset.yaml
 graph-engine model-docs --model project.yaml --locked --output diagrams
 ```
 
+With the engine's optional neo4j extra and local Docker on Linux or macOS,
+run `graph-engine test --model project.yaml --locked --suite tests/suite.yaml --profile neo4j --target disposable`
+in sandbox. This applies the synthetic graph twice and compares the readback.
+See [disposable testing](neo4j-tests.md).
+
 Read company/module.yaml, company/property_extensions.yaml and company/views.yaml.
 The example adds a NIC identifier to nb_dcim::interface and links declared services
 and observed network evidence to scoped records. Its queries are fictional.

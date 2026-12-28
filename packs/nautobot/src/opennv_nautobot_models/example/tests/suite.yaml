@@ -11,6 +11,7 @@ cases:
   dataset: full
   profiles:
   - offline
+  - neo4j
   expect:
     outcome: success
     graph:

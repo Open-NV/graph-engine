@@ -82,6 +82,8 @@ def test_rejected_upgrade_preserves_authored_files(revisions, monkeypatch, probl
     elif problem == "suite":
         monkeypatch.setattr(packs, "run_suite", lambda *a, **kw: {"valid": False})
     else:
+        path.chmod(0o600)
+        original_mode = path.stat().st_mode
         replace = packs.os.replace
 
         def break_lock(a, b):
@@ -96,6 +98,8 @@ def test_rejected_upgrade_preserves_authored_files(revisions, monkeypatch, probl
         packs.upgrade(path, cache, True)
     after = hashes(path.parent)
     assert all(after[n] == v for n, v in before.items())
+    if problem == "io":
+        assert path.stat().st_mode == original_mode
 
 
 def test_init_is_exclusive_and_rejects_missing_template(revisions, tmp_path):

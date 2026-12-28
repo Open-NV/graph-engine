@@ -182,13 +182,17 @@ def commit(base, staged, originals):
             fail("PACK_STALE", "Workspace changed while preparing the upgrade")
     for name in originals:
         (staged / name).chmod((base / name).stat().st_mode & 0o777)
+    # Reserve the original inode before swapping either file. Rollback then
+    # needs no new file allocation and preserves original permissions and ACLs.
+    rollback = backup / "rollback"
+    os.link(base / PROJECT, rollback, follow_symlinks=False)
     os.replace(staged / PROJECT, base / PROJECT)
     try:
         os.replace(staged / LOCK, base / LOCK)
     except BaseException:
-        shutil.copyfile(backup / PROJECT, staged / PROJECT)
-        os.replace(staged / PROJECT, base / PROJECT)
+        os.replace(rollback, base / PROJECT)
         raise
+    rollback.unlink()
     return str(backup)
 
 

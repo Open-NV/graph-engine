@@ -1,8 +1,10 @@
 """Exercise installed data and the public CLI from a fresh directory."""
 
+import csv
 import json
 import subprocess
 import sys
+from collections import Counter
 from importlib.metadata import distribution
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -24,6 +26,19 @@ assert sum(f.endswith(".graphql") for f in files) == 109
 assert all(
     f"opennv_nautobot_models/{file}.csv" in files for file in ("models", "fields", "graphql")
 )
+
+
+def policies(table):
+    path = pack.locate_file(f"opennv_nautobot_models/{table}.csv")
+    with path.open(encoding="utf-8", newline="") as stream:
+        return Counter(row["policy"] for row in csv.DictReader(stream))
+
+
+models = policies("models")
+fields = policies("fields")
+assert models == {"node": 103, "adapter": 6, "exclude": 51}
+assert fields["edge"] == 346 and fields["derived, documentation only"] == 7
+assert fields["property"] == 308 and fields["identity"] == models["node"]
 with TemporaryDirectory() as tmp:
     root = Path(tmp)
     standard = root / "inventory"

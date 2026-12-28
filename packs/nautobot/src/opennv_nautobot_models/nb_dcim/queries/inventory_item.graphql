@@ -1,0 +1,17 @@
+query ReadInventoryItem($limit: Int!, $offset: Int!) {
+  inventory_items(limit: $limit, offset: $offset) {
+    id
+    parent { id }
+    device { id }
+    name
+    label
+    manufacturer { id }
+    part_id
+    serial
+    asset_tag
+    discovered
+    software_version { id }
+    tags { id }
+    software_image_files { id }
+  }
+}

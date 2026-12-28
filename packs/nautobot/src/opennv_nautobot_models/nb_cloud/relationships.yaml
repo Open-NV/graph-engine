@@ -1,0 +1,128 @@
+cloud_network__cloud_resource_type:
+  type: HAS_CLOUD_RESOURCE_TYPE
+  from: nb_cloud::cloud_network
+  to: nb_cloud::cloud_resource_type
+  description: cloud.cloudnetwork.cloud_resource_type references cloud.cloudresourcetype.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cloud_network__cloud_account:
+  type: HAS_CLOUD_ACCOUNT
+  from: nb_cloud::cloud_network
+  to: nb_cloud::cloud_account
+  description: cloud.cloudnetwork.cloud_account references cloud.cloudaccount.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cloud_network__parent:
+  type: WITHIN_NETWORK
+  from: nb_cloud::cloud_network
+  to: nb_cloud::cloud_network
+  description: cloud.cloudnetwork.parent references cloud.cloudnetwork.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cloud_network_prefix_assignment__cloud_network:
+  type: HAS_CLOUD_NETWORK
+  from: nb_cloud::cloud_network_prefix_assignment
+  to: nb_cloud::cloud_network
+  description: cloud.cloudnetworkprefixassignment.cloud_network references cloud.cloudnetwork.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cloud_service__cloud_resource_type:
+  type: HAS_CLOUD_RESOURCE_TYPE
+  from: nb_cloud::cloud_service
+  to: nb_cloud::cloud_resource_type
+  description: cloud.cloudservice.cloud_resource_type references cloud.cloudresourcetype.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cloud_service__cloud_account:
+  type: HAS_CLOUD_ACCOUNT
+  from: nb_cloud::cloud_service
+  to: nb_cloud::cloud_account
+  description: cloud.cloudservice.cloud_account references cloud.cloudaccount.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cloud_service_network_assignment__cloud_network:
+  type: HAS_CLOUD_NETWORK
+  from: nb_cloud::cloud_service_network_assignment
+  to: nb_cloud::cloud_network
+  description: cloud.cloudservicenetworkassignment.cloud_network references cloud.cloudnetwork.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cloud_service_network_assignment__cloud_service:
+  type: HAS_CLOUD_SERVICE
+  from: nb_cloud::cloud_service_network_assignment
+  to: nb_cloud::cloud_service
+  description: cloud.cloudservicenetworkassignment.cloud_service references cloud.cloudservice.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}

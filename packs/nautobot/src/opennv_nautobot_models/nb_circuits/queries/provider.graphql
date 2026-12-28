@@ -1,0 +1,8 @@
+query ReadProvider($limit: Int!, $offset: Int!) {
+  providers(limit: $limit, offset: $offset) {
+    id
+    name
+    asn
+    tags { id }
+  }
+}

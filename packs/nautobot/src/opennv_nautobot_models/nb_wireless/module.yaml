@@ -1,0 +1,46 @@
+apiVersion: graphmodel-module/v1alpha1
+kind: GraphModule
+metadata:
+  id: nb_wireless
+  version: 0.1.0
+  description: Nautobot 3.0.11 wireless projection
+requires:
+  engine: '>=0.1.0a8,<0.2'
+  modules: {}
+  sources:
+  - nautobot
+exports:
+  nodes:
+  - controller_managed_device_group_radio_profile_assignment
+  - controller_managed_device_group_wireless_network_assignment
+  - radio_profile
+  - supported_data_rate
+  - wireless_network
+  datasets:
+  - controller_managed_device_group_radio_profile_assignment
+  - controller_managed_device_group_wireless_network_assignment
+  - radio_profile
+  - supported_data_rate
+  - wireless_network
+  relationships:
+  - controller_managed_device_group_radio_profile_assignment__radio_profile
+  - controller_managed_device_group_wireless_network_assignment__wireless_network
+  - radio_profile__supported_data_rates
+files:
+  nodes:
+  - nodes.yaml
+  mappings:
+  - mappings.yaml
+  relationships:
+  - relationships.yaml
+  datasets:
+  - datasets.yaml
+  views:
+  - views.yaml
+extension_points:
+  node_properties:
+  - controller_managed_device_group_radio_profile_assignment
+  - controller_managed_device_group_wireless_network_assignment
+  - radio_profile
+  - supported_data_rate
+  - wireless_network

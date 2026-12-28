@@ -1,0 +1,10 @@
+query ReadCloudNetwork($limit: Int!, $offset: Int!) {
+  cloud_networks(limit: $limit, offset: $offset) {
+    id
+    cloud_resource_type { id }
+    name
+    cloud_account { id }
+    parent { id }
+    tags { id }
+  }
+}

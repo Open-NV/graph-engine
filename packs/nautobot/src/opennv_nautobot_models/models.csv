@@ -1,0 +1,161 @@
+model,app,label,graphql_list,policy,graph_node,note
+circuits.circuit,circuits,Circuit,circuits,node,nb_circuits::circuit,Infrastructure or shared classification
+circuits.circuittermination,circuits,CircuitTermination,circuit_terminations,node,nb_circuits::circuit_termination,Infrastructure or shared classification
+circuits.circuittype,circuits,CircuitType,circuit_types,node,nb_circuits::circuit_type,Infrastructure or shared classification
+circuits.provider,circuits,Provider,providers,node,nb_circuits::provider,Infrastructure or shared classification
+circuits.providernetwork,circuits,ProviderNetwork,provider_networks,node,nb_circuits::provider_network,Infrastructure or shared classification
+cloud.cloudaccount,cloud,CloudAccount,cloud_accounts,node,nb_cloud::cloud_account,Infrastructure or shared classification
+cloud.cloudnetwork,cloud,CloudNetwork,cloud_networks,node,nb_cloud::cloud_network,Infrastructure or shared classification
+cloud.cloudnetworkprefixassignment,cloud,CloudNetworkPrefixAssignment,cloud_network_prefix_assignments,node,nb_cloud::cloud_network_prefix_assignment,Infrastructure or shared classification
+cloud.cloudresourcetype,cloud,CloudResourceType,cloud_resource_types,node,nb_cloud::cloud_resource_type,Infrastructure or shared classification
+cloud.cloudservice,cloud,CloudService,cloud_services,node,nb_cloud::cloud_service,Infrastructure or shared classification
+cloud.cloudservicenetworkassignment,cloud,CloudServiceNetworkAssignment,cloud_service_network_assignments,node,nb_cloud::cloud_service_network_assignment,Infrastructure or shared classification
+data_validation.datacompliance,data_validation,DataCompliance,data_compliance,exclude,,Outside inventory projection. Review ownership before opting in.
+data_validation.minmaxvalidationrule,data_validation,MinMaxValidationRule,min_max_validation_rules,exclude,,Outside inventory projection. Review ownership before opting in.
+data_validation.regularexpressionvalidationrule,data_validation,RegularExpressionValidationRule,regular_expression_validation_rules,exclude,,Outside inventory projection. Review ownership before opting in.
+data_validation.requiredvalidationrule,data_validation,RequiredValidationRule,required_validation_rules,exclude,,Outside inventory projection. Review ownership before opting in.
+data_validation.uniquevalidationrule,data_validation,UniqueValidationRule,unique_validation_rules,exclude,,Outside inventory projection. Review ownership before opting in.
+dcim.cable,dcim,Cable,cables,node,nb_dcim::cable,Infrastructure or shared classification
+dcim.cablepath,dcim,CablePath,cable_paths,node,nb_dcim::cable_path,Infrastructure or shared classification
+dcim.consoleport,dcim,ConsolePort,console_ports,node,nb_dcim::console_port,Infrastructure or shared classification
+dcim.consoleporttemplate,dcim,ConsolePortTemplate,console_port_templates,node,nb_dcim::console_port_template,Infrastructure or shared classification
+dcim.consoleserverport,dcim,ConsoleServerPort,console_server_ports,node,nb_dcim::console_server_port,Infrastructure or shared classification
+dcim.consoleserverporttemplate,dcim,ConsoleServerPortTemplate,console_server_port_templates,node,nb_dcim::console_server_port_template,Infrastructure or shared classification
+dcim.controller,dcim,Controller,controllers,node,nb_dcim::controller,Infrastructure or shared classification
+dcim.controllermanageddevicegroup,dcim,ControllerManagedDeviceGroup,controller_managed_device_groups,node,nb_dcim::controller_managed_device_group,Infrastructure or shared classification
+dcim.device,dcim,Device,devices,node,nb_dcim::device,Infrastructure or shared classification
+dcim.devicebay,dcim,DeviceBay,device_bays,node,nb_dcim::device_bay,Infrastructure or shared classification
+dcim.devicebaytemplate,dcim,DeviceBayTemplate,device_bay_templates,node,nb_dcim::device_bay_template,Infrastructure or shared classification
+dcim.deviceclusterassignment,dcim,DeviceClusterAssignment,device_cluster_assignments,node,nb_dcim::device_cluster_assignment,Infrastructure or shared classification
+dcim.devicefamily,dcim,DeviceFamily,device_families,node,nb_dcim::device_family,Infrastructure or shared classification
+dcim.deviceredundancygroup,dcim,DeviceRedundancyGroup,device_redundancy_groups,node,nb_dcim::device_redundancy_group,Infrastructure or shared classification
+dcim.devicetype,dcim,DeviceType,device_types,node,nb_dcim::device_type,Infrastructure or shared classification
+dcim.devicetypetosoftwareimagefile,dcim,DeviceTypeToSoftwareImageFile,device_type_to_software_image_file_mappings,node,nb_dcim::device_type_to_software_image_file,Infrastructure or shared classification
+dcim.frontport,dcim,FrontPort,front_ports,node,nb_dcim::front_port,Infrastructure or shared classification
+dcim.frontporttemplate,dcim,FrontPortTemplate,front_port_templates,node,nb_dcim::front_port_template,Infrastructure or shared classification
+dcim.interface,dcim,Interface,interfaces,node,nb_dcim::interface,Infrastructure or shared classification
+dcim.interfaceredundancygroup,dcim,InterfaceRedundancyGroup,interface_redundancy_groups,node,nb_dcim::interface_redundancy_group,Infrastructure or shared classification
+dcim.interfaceredundancygroupassociation,dcim,InterfaceRedundancyGroupAssociation,interface_redundancy_group_associations,node,nb_dcim::interface_redundancy_group_association,Infrastructure or shared classification
+dcim.interfacetemplate,dcim,InterfaceTemplate,interface_templates,node,nb_dcim::interface_template,Infrastructure or shared classification
+dcim.interfacevdcassignment,dcim,InterfaceVDCAssignment,interface_vdc_assignments,node,nb_dcim::interface_vdc_assignment,Infrastructure or shared classification
+dcim.inventoryitem,dcim,InventoryItem,inventory_items,node,nb_dcim::inventory_item,Infrastructure or shared classification
+dcim.location,dcim,Location,locations,node,nb_dcim::location,Infrastructure or shared classification
+dcim.locationtype,dcim,LocationType,location_types,node,nb_dcim::location_type,Infrastructure or shared classification
+dcim.manufacturer,dcim,Manufacturer,manufacturers,node,nb_dcim::manufacturer,Infrastructure or shared classification
+dcim.module,dcim,Module,modules,node,nb_dcim::module,Infrastructure or shared classification
+dcim.modulebay,dcim,ModuleBay,module_bays,node,nb_dcim::module_bay,Infrastructure or shared classification
+dcim.modulebaytemplate,dcim,ModuleBayTemplate,module_bay_templates,node,nb_dcim::module_bay_template,Infrastructure or shared classification
+dcim.modulefamily,dcim,ModuleFamily,module_families,node,nb_dcim::module_family,Infrastructure or shared classification
+dcim.moduletype,dcim,ModuleType,module_types,node,nb_dcim::module_type,Infrastructure or shared classification
+dcim.platform,dcim,Platform,platforms,node,nb_dcim::platform,Infrastructure or shared classification
+dcim.powerfeed,dcim,PowerFeed,power_feeds,node,nb_dcim::power_feed,Infrastructure or shared classification
+dcim.poweroutlet,dcim,PowerOutlet,power_outlets,node,nb_dcim::power_outlet,Infrastructure or shared classification
+dcim.poweroutlettemplate,dcim,PowerOutletTemplate,power_outlet_templates,node,nb_dcim::power_outlet_template,Infrastructure or shared classification
+dcim.powerpanel,dcim,PowerPanel,power_panels,node,nb_dcim::power_panel,Infrastructure or shared classification
+dcim.powerport,dcim,PowerPort,power_ports,node,nb_dcim::power_port,Infrastructure or shared classification
+dcim.powerporttemplate,dcim,PowerPortTemplate,power_port_templates,node,nb_dcim::power_port_template,Infrastructure or shared classification
+dcim.rack,dcim,Rack,racks,node,nb_dcim::rack,Infrastructure or shared classification
+dcim.rackgroup,dcim,RackGroup,rack_groups,node,nb_dcim::rack_group,Infrastructure or shared classification
+dcim.rackreservation,dcim,RackReservation,rack_reservations,node,nb_dcim::rack_reservation,Infrastructure or shared classification
+dcim.rearport,dcim,RearPort,rear_ports,node,nb_dcim::rear_port,Infrastructure or shared classification
+dcim.rearporttemplate,dcim,RearPortTemplate,rear_port_templates,node,nb_dcim::rear_port_template,Infrastructure or shared classification
+dcim.softwareimagefile,dcim,SoftwareImageFile,software_image_files,node,nb_dcim::software_image_file,Infrastructure or shared classification
+dcim.softwareversion,dcim,SoftwareVersion,software_versions,node,nb_dcim::software_version,Infrastructure or shared classification
+dcim.virtualchassis,dcim,VirtualChassis,virtual_chassis,node,nb_dcim::virtual_chassis,Infrastructure or shared classification
+dcim.virtualdevicecontext,dcim,VirtualDeviceContext,virtual_device_contexts,node,nb_dcim::virtual_device_context,Infrastructure or shared classification
+extras.approvalworkflow,extras,ApprovalWorkflow,approval_workflows,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.approvalworkflowdefinition,extras,ApprovalWorkflowDefinition,approval_workflow_definitions,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.approvalworkflowstage,extras,ApprovalWorkflowStage,approval_workflow_stages,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.approvalworkflowstagedefinition,extras,ApprovalWorkflowStageDefinition,approval_workflow_stage_definitions,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.approvalworkflowstageresponse,extras,ApprovalWorkflowStageResponse,approval_workflow_stage_responses,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.computedfield,extras,ComputedField,computed_fields,adapter,,"Project selected field or association on its owning model, never bulk-copy raw data."
+extras.configcontext,extras,ConfigContext,config_contexts,exclude,,"Restricted account, integration, personal or configuration data"
+extras.configcontextschema,extras,ConfigContextSchema,config_context_schemas,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.contact,extras,Contact,contacts,exclude,,"Restricted account, integration, personal or configuration data"
+extras.contactassociation,extras,ContactAssociation,contact_associations,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.customfield,extras,CustomField,,adapter,,"Project selected field or association on its owning model, never bulk-copy raw data."
+extras.customfieldchoice,extras,CustomFieldChoice,custom_field_choices,adapter,,"Project selected field or association on its owning model, never bulk-copy raw data."
+extras.customlink,extras,CustomLink,custom_links,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.dynamicgroup,extras,DynamicGroup,dynamic_groups,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.dynamicgroupmembership,extras,DynamicGroupMembership,,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.exporttemplate,extras,ExportTemplate,export_templates,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.externalintegration,extras,ExternalIntegration,,exclude,,"Restricted account, integration, personal or configuration data"
+extras.fileattachment,extras,FileAttachment,,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.fileproxy,extras,FileProxy,,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.gitrepository,extras,GitRepository,git_repositories,exclude,,"Restricted account, integration, personal or configuration data"
+extras.graphqlquery,extras,GraphQLQuery,graphql_queries,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.healthchecktestmodel,extras,HealthCheckTestModel,,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.imageattachment,extras,ImageAttachment,,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.job,extras,Job,jobs,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.jobbutton,extras,JobButton,job_buttons,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.jobhook,extras,JobHook,job_hooks,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.joblogentry,extras,JobLogEntry,job_log_entries,exclude,,"Restricted account, integration, personal or configuration data"
+extras.jobqueue,extras,JobQueue,job_queues,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.jobqueueassignment,extras,JobQueueAssignment,job_queue_assignments,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.jobresult,extras,JobResult,job_results,exclude,,"Restricted account, integration, personal or configuration data"
+extras.metadatachoice,extras,MetadataChoice,metadata_choices,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.metadatatype,extras,MetadataType,metadata_types,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.note,extras,Note,notes,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.objectchange,extras,ObjectChange,object_changes,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.objectmetadata,extras,ObjectMetadata,object_metadata,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.relationship,extras,Relationship,,adapter,,"Project selected field or association on its owning model, never bulk-copy raw data."
+extras.relationshipassociation,extras,RelationshipAssociation,,adapter,,"Project selected field or association on its owning model, never bulk-copy raw data."
+extras.role,extras,Role,roles,node,nb_extras::role,Infrastructure or shared classification
+extras.savedview,extras,SavedView,,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.scheduledjob,extras,ScheduledJob,scheduled_jobs,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.scheduledjobs,extras,ScheduledJobs,,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.secret,extras,Secret,secrets,exclude,,"Restricted account, integration, personal or configuration data"
+extras.secretsgroup,extras,SecretsGroup,secrets_groups,exclude,,"Restricted account, integration, personal or configuration data"
+extras.secretsgroupassociation,extras,SecretsGroupAssociation,secrets_group_associations,exclude,,"Restricted account, integration, personal or configuration data"
+extras.staticgroupassociation,extras,StaticGroupAssociation,static_group_associations,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.status,extras,Status,statuses,node,nb_extras::status,Infrastructure or shared classification
+extras.tag,extras,Tag,tags,node,nb_extras::tag,Infrastructure or shared classification
+extras.taggeditem,extras,TaggedItem,,adapter,,"Project selected field or association on its owning model, never bulk-copy raw data."
+extras.team,extras,Team,teams,exclude,,"Restricted account, integration, personal or configuration data"
+extras.usersavedviewassociation,extras,UserSavedViewAssociation,user_saved_view_associations,exclude,,Outside inventory projection. Review ownership before opting in.
+extras.webhook,extras,Webhook,webhooks,exclude,,"Restricted account, integration, personal or configuration data"
+ipam.ipaddress,ipam,IPAddress,ip_addresses,node,nb_ipam::ip_address,Infrastructure or shared classification
+ipam.ipaddresstointerface,ipam,IPAddressToInterface,ip_address_assignments,node,nb_ipam::ip_address_to_interface,Infrastructure or shared classification
+ipam.namespace,ipam,Namespace,namespaces,node,nb_ipam::namespace,Infrastructure or shared classification
+ipam.prefix,ipam,Prefix,prefixes,node,nb_ipam::prefix,Infrastructure or shared classification
+ipam.prefixlocationassignment,ipam,PrefixLocationAssignment,prefix_location_assignments,node,nb_ipam::prefix_location_assignment,Infrastructure or shared classification
+ipam.rir,ipam,RIR,rirs,node,nb_ipam::rir,Infrastructure or shared classification
+ipam.routetarget,ipam,RouteTarget,route_targets,node,nb_ipam::route_target,Infrastructure or shared classification
+ipam.service,ipam,Service,services,node,nb_ipam::service,Infrastructure or shared classification
+ipam.vlan,ipam,VLAN,vlans,node,nb_ipam::vlan,Infrastructure or shared classification
+ipam.vlangroup,ipam,VLANGroup,vlan_groups,node,nb_ipam::vlan_group,Infrastructure or shared classification
+ipam.vlanlocationassignment,ipam,VLANLocationAssignment,vlan_location_assignments,node,nb_ipam::vlan_location_assignment,Infrastructure or shared classification
+ipam.vrf,ipam,VRF,vrfs,node,nb_ipam::vrf,Infrastructure or shared classification
+ipam.vrfdeviceassignment,ipam,VRFDeviceAssignment,vrf_device_assignments,node,nb_ipam::vrf_device_assignment,Infrastructure or shared classification
+ipam.vrfprefixassignment,ipam,VRFPrefixAssignment,vrf_prefix_assignments,node,nb_ipam::vrf_prefix_assignment,Infrastructure or shared classification
+load_balancers.certificateprofile,load_balancers,CertificateProfile,certificate_profiles,node,nb_load_balancers::certificate_profile,Infrastructure or shared classification
+load_balancers.healthcheckmonitor,load_balancers,HealthCheckMonitor,health_check_monitors,node,nb_load_balancers::health_check_monitor,Infrastructure or shared classification
+load_balancers.loadbalancerpool,load_balancers,LoadBalancerPool,load_balancer_pools,node,nb_load_balancers::load_balancer_pool,Infrastructure or shared classification
+load_balancers.loadbalancerpoolmember,load_balancers,LoadBalancerPoolMember,load_balancer_pool_members,node,nb_load_balancers::load_balancer_pool_member,Infrastructure or shared classification
+load_balancers.loadbalancerpoolmembercertificateprofileassignment,load_balancers,LoadBalancerPoolMemberCertificateProfileAssignment,load_balancer_pool_member_certificate_profile_assignments,node,nb_load_balancers::load_balancer_pool_member_certificate_profile_assignment,Infrastructure or shared classification
+load_balancers.virtualserver,load_balancers,VirtualServer,virtual_servers,node,nb_load_balancers::virtual_server,Infrastructure or shared classification
+load_balancers.virtualservercertificateprofileassignment,load_balancers,VirtualServerCertificateProfileAssignment,virtual_server_certificate_profile_assignments,node,nb_load_balancers::virtual_server_certificate_profile_assignment,Infrastructure or shared classification
+tenancy.tenant,tenancy,Tenant,tenants,node,nb_tenancy::tenant,Infrastructure or shared classification
+tenancy.tenantgroup,tenancy,TenantGroup,tenant_groups,node,nb_tenancy::tenant_group,Infrastructure or shared classification
+users.admingroup,users,AdminGroup,,exclude,,"Restricted account, integration, personal or configuration data"
+users.objectpermission,users,ObjectPermission,,exclude,,"Restricted account, integration, personal or configuration data"
+users.token,users,Token,,exclude,,"Restricted account, integration, personal or configuration data"
+users.user,users,User,,exclude,,"Restricted account, integration, personal or configuration data"
+virtualization.cluster,virtualization,Cluster,clusters,node,nb_virtualization::cluster,Infrastructure or shared classification
+virtualization.clustergroup,virtualization,ClusterGroup,cluster_groups,node,nb_virtualization::cluster_group,Infrastructure or shared classification
+virtualization.clustertype,virtualization,ClusterType,cluster_types,node,nb_virtualization::cluster_type,Infrastructure or shared classification
+virtualization.virtualmachine,virtualization,VirtualMachine,virtual_machines,node,nb_virtualization::virtual_machine,Infrastructure or shared classification
+virtualization.vminterface,virtualization,VMInterface,vm_interfaces,node,nb_virtualization::vm_interface,Infrastructure or shared classification
+vpn.vpn,vpn,VPN,vpns,node,nb_vpn::vpn,Infrastructure or shared classification
+vpn.vpnphase1policy,vpn,VPNPhase1Policy,vpn_phase_1_policies,node,nb_vpn::vpn_phase1_policy,Infrastructure or shared classification
+vpn.vpnphase2policy,vpn,VPNPhase2Policy,vpn_phase_2_policies,node,nb_vpn::vpn_phase2_policy,Infrastructure or shared classification
+vpn.vpnprofile,vpn,VPNProfile,vpn_profiles,node,nb_vpn::vpn_profile,Infrastructure or shared classification
+vpn.vpnprofilephase1policyassignment,vpn,VPNProfilePhase1PolicyAssignment,vpn_profile_phase1_policy_assignments,node,nb_vpn::vpn_profile_phase1_policy_assignment,Infrastructure or shared classification
+vpn.vpnprofilephase2policyassignment,vpn,VPNProfilePhase2PolicyAssignment,vpn_profile_phase2_policy_assignments,node,nb_vpn::vpn_profile_phase2_policy_assignment,Infrastructure or shared classification
+vpn.vpntunnel,vpn,VPNTunnel,vpn_tunnels,node,nb_vpn::vpn_tunnel,Infrastructure or shared classification
+vpn.vpntunnelendpoint,vpn,VPNTunnelEndpoint,vpn_tunnel_endpoints,node,nb_vpn::vpn_tunnel_endpoint,Infrastructure or shared classification
+wireless.controllermanageddevicegroupradioprofileassignment,wireless,ControllerManagedDeviceGroupRadioProfileAssignment,controller_managed_device_group_radio_profile_assignments,node,nb_wireless::controller_managed_device_group_radio_profile_assignment,Infrastructure or shared classification
+wireless.controllermanageddevicegroupwirelessnetworkassignment,wireless,ControllerManagedDeviceGroupWirelessNetworkAssignment,controller_managed_device_group_wireless_network_assignments,node,nb_wireless::controller_managed_device_group_wireless_network_assignment,Infrastructure or shared classification
+wireless.radioprofile,wireless,RadioProfile,radio_profiles,node,nb_wireless::radio_profile,Infrastructure or shared classification
+wireless.supporteddatarate,wireless,SupportedDataRate,supported_data_rates,node,nb_wireless::supported_data_rate,Infrastructure or shared classification
+wireless.wirelessnetwork,wireless,WirelessNetwork,wireless_networks,node,nb_wireless::wireless_network,Infrastructure or shared classification

@@ -1,0 +1,1551 @@
+cable:
+  dataset: cable
+  nodes:
+    entity:
+      node: cable
+      identity:
+        id:
+          path: row.id
+      properties:
+        termination_a_type:
+          path: row.termination_a_type
+        termination_a_id:
+          path: row.termination_a_id
+        termination_b_type:
+          path: row.termination_b_type
+        termination_b_id:
+          path: row.termination_b_id
+        type:
+          path: row.type
+        label:
+          path: row.label
+        color:
+          path: row.color
+        length:
+          path: row.length
+        length_unit:
+          path: row.length_unit
+  relationships: {}
+cable_path:
+  dataset: cable_path
+  nodes:
+    entity:
+      node: cable_path
+      identity:
+        id:
+          path: row.id
+      properties:
+        origin_id:
+          path: row.origin_id
+        destination_id:
+          path: row.destination_id
+        is_active:
+          path: row.is_active
+        is_split:
+          path: row.is_split
+  relationships: {}
+console_port:
+  dataset: console_port
+  nodes:
+    entity:
+      node: console_port
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        label:
+          path: row.label
+        type:
+          path: row.type
+  relationships:
+    console_port__device:
+      relationship: console_port__device
+      from:
+        node: nb_dcim::console_port
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.device.id
+      when_present:
+        path: row.device.id
+      properties: {}
+    console_port__module:
+      relationship: console_port__module
+      from:
+        node: nb_dcim::console_port
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::module
+        identity:
+          id:
+            path: row.module.id
+      when_present:
+        path: row.module.id
+      properties: {}
+    console_port__cable:
+      relationship: console_port__cable
+      from:
+        node: nb_dcim::console_port
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::cable
+        identity:
+          id:
+            path: row.cable.id
+      when_present:
+        path: row.cable.id
+      properties: {}
+console_port_template:
+  dataset: console_port_template
+  nodes:
+    entity:
+      node: console_port_template
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        label:
+          path: row.label
+        type:
+          path: row.type
+  relationships:
+    console_port_template__device_type:
+      relationship: console_port_template__device_type
+      from:
+        node: nb_dcim::console_port_template
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device_type
+        identity:
+          id:
+            path: row.device_type.id
+      when_present:
+        path: row.device_type.id
+      properties: {}
+    console_port_template__module_type:
+      relationship: console_port_template__module_type
+      from:
+        node: nb_dcim::console_port_template
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::module_type
+        identity:
+          id:
+            path: row.module_type.id
+      when_present:
+        path: row.module_type.id
+      properties: {}
+console_server_port:
+  dataset: console_server_port
+  nodes:
+    entity:
+      node: console_server_port
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        label:
+          path: row.label
+        type:
+          path: row.type
+  relationships:
+    console_server_port__device:
+      relationship: console_server_port__device
+      from:
+        node: nb_dcim::console_server_port
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.device.id
+      when_present:
+        path: row.device.id
+      properties: {}
+    console_server_port__module:
+      relationship: console_server_port__module
+      from:
+        node: nb_dcim::console_server_port
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::module
+        identity:
+          id:
+            path: row.module.id
+      when_present:
+        path: row.module.id
+      properties: {}
+    console_server_port__cable:
+      relationship: console_server_port__cable
+      from:
+        node: nb_dcim::console_server_port
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::cable
+        identity:
+          id:
+            path: row.cable.id
+      when_present:
+        path: row.cable.id
+      properties: {}
+console_server_port_template:
+  dataset: console_server_port_template
+  nodes:
+    entity:
+      node: console_server_port_template
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        label:
+          path: row.label
+        type:
+          path: row.type
+  relationships:
+    console_server_port_template__device_type:
+      relationship: console_server_port_template__device_type
+      from:
+        node: nb_dcim::console_server_port_template
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device_type
+        identity:
+          id:
+            path: row.device_type.id
+      when_present:
+        path: row.device_type.id
+      properties: {}
+    console_server_port_template__module_type:
+      relationship: console_server_port_template__module_type
+      from:
+        node: nb_dcim::console_server_port_template
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::module_type
+        identity:
+          id:
+            path: row.module_type.id
+      when_present:
+        path: row.module_type.id
+      properties: {}
+controller:
+  dataset: controller
+  nodes:
+    entity:
+      node: controller
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+  relationships:
+    controller__location:
+      relationship: controller__location
+      from:
+        node: nb_dcim::controller
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::location
+        identity:
+          id:
+            path: row.location.id
+      when_present:
+        path: row.location.id
+      properties: {}
+    controller__platform:
+      relationship: controller__platform
+      from:
+        node: nb_dcim::controller
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::platform
+        identity:
+          id:
+            path: row.platform.id
+      when_present:
+        path: row.platform.id
+      properties: {}
+    controller__controller_device:
+      relationship: controller__controller_device
+      from:
+        node: nb_dcim::controller
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.controller_device.id
+      when_present:
+        path: row.controller_device.id
+      properties: {}
+    controller__controller_device_redundancy_group:
+      relationship: controller__controller_device_redundancy_group
+      from:
+        node: nb_dcim::controller
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device_redundancy_group
+        identity:
+          id:
+            path: row.controller_device_redundancy_group.id
+      when_present:
+        path: row.controller_device_redundancy_group.id
+      properties: {}
+controller_managed_device_group:
+  dataset: controller_managed_device_group
+  nodes:
+    entity:
+      node: controller_managed_device_group
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        weight:
+          path: row.weight
+  relationships:
+    controller_managed_device_group__parent:
+      relationship: controller_managed_device_group__parent
+      from:
+        node: nb_dcim::controller_managed_device_group
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::controller_managed_device_group
+        identity:
+          id:
+            path: row.parent.id
+      when_present:
+        path: row.parent.id
+      properties: {}
+    controller_managed_device_group__controller:
+      relationship: controller_managed_device_group__controller
+      from:
+        node: nb_dcim::controller_managed_device_group
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::controller
+        identity:
+          id:
+            path: row.controller.id
+      when_present:
+        path: row.controller.id
+      properties: {}
+device:
+  dataset: device
+  nodes:
+    entity:
+      node: device
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        serial:
+          path: row.serial
+        asset_tag:
+          path: row.asset_tag
+        position:
+          path: row.position
+        face:
+          path: row.face
+        device_redundancy_group_priority:
+          path: row.device_redundancy_group_priority
+        vc_position:
+          path: row.vc_position
+        vc_priority:
+          path: row.vc_priority
+  relationships:
+    device__device_type:
+      relationship: device__device_type
+      from:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device_type
+        identity:
+          id:
+            path: row.device_type.id
+      when_present:
+        path: row.device_type.id
+      properties: {}
+    device__platform:
+      relationship: device__platform
+      from:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::platform
+        identity:
+          id:
+            path: row.platform.id
+      when_present:
+        path: row.platform.id
+      properties: {}
+    device__location:
+      relationship: device__location
+      from:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::location
+        identity:
+          id:
+            path: row.location.id
+      when_present:
+        path: row.location.id
+      properties: {}
+    device__rack:
+      relationship: device__rack
+      from:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::rack
+        identity:
+          id:
+            path: row.rack.id
+      when_present:
+        path: row.rack.id
+      properties: {}
+    device__virtual_chassis:
+      relationship: device__virtual_chassis
+      from:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::virtual_chassis
+        identity:
+          id:
+            path: row.virtual_chassis.id
+      when_present:
+        path: row.virtual_chassis.id
+      properties: {}
+    device__device_redundancy_group:
+      relationship: device__device_redundancy_group
+      from:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device_redundancy_group
+        identity:
+          id:
+            path: row.device_redundancy_group.id
+      when_present:
+        path: row.device_redundancy_group.id
+      properties: {}
+    device__software_version:
+      relationship: device__software_version
+      from:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::software_version
+        identity:
+          id:
+            path: row.software_version.id
+      when_present:
+        path: row.software_version.id
+      properties: {}
+    device__controller_managed_device_group:
+      relationship: device__controller_managed_device_group
+      from:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::controller_managed_device_group
+        identity:
+          id:
+            path: row.controller_managed_device_group.id
+      when_present:
+        path: row.controller_managed_device_group.id
+      properties: {}
+device__software_image_files:
+  dataset: nb_dcim::device
+  for_each:
+  - path: row.software_image_files
+    as: item
+  nodes: {}
+  relationships:
+    device__software_image_files:
+      relationship: device__software_image_files
+      from:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::software_image_file
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+device_bay:
+  dataset: device_bay
+  nodes:
+    entity:
+      node: device_bay
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        label:
+          path: row.label
+  relationships:
+    device_bay__device:
+      relationship: device_bay__device
+      from:
+        node: nb_dcim::device_bay
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.device.id
+      when_present:
+        path: row.device.id
+      properties: {}
+    device_bay__installed_device:
+      relationship: device_bay__installed_device
+      from:
+        node: nb_dcim::device_bay
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.installed_device.id
+      when_present:
+        path: row.installed_device.id
+      properties: {}
+device_bay_template:
+  dataset: device_bay_template
+  nodes:
+    entity:
+      node: device_bay_template
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        label:
+          path: row.label
+  relationships:
+    device_bay_template__device_type:
+      relationship: device_bay_template__device_type
+      from:
+        node: nb_dcim::device_bay_template
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device_type
+        identity:
+          id:
+            path: row.device_type.id
+      when_present:
+        path: row.device_type.id
+      properties: {}
+device_cluster_assignment:
+  dataset: device_cluster_assignment
+  nodes:
+    entity:
+      node: device_cluster_assignment
+      identity:
+        id:
+          path: row.id
+      properties: {}
+  relationships:
+    device_cluster_assignment__device:
+      relationship: device_cluster_assignment__device
+      from:
+        node: nb_dcim::device_cluster_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.device.id
+      when_present:
+        path: row.device.id
+      properties: {}
+device_family:
+  dataset: device_family
+  nodes:
+    entity:
+      node: device_family
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+  relationships: {}
+device_redundancy_group:
+  dataset: device_redundancy_group
+  nodes:
+    entity:
+      node: device_redundancy_group
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        failover_strategy:
+          path: row.failover_strategy
+  relationships: {}
+device_type:
+  dataset: device_type
+  nodes:
+    entity:
+      node: device_type
+      identity:
+        id:
+          path: row.id
+      properties:
+        model:
+          path: row.model
+        part_number:
+          path: row.part_number
+        u_height:
+          path: row.u_height
+        is_full_depth:
+          path: row.is_full_depth
+        subdevice_role:
+          path: row.subdevice_role
+        front_image:
+          path: row.front_image
+        rear_image:
+          path: row.rear_image
+  relationships:
+    device_type__manufacturer:
+      relationship: device_type__manufacturer
+      from:
+        node: nb_dcim::device_type
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::manufacturer
+        identity:
+          id:
+            path: row.manufacturer.id
+      when_present:
+        path: row.manufacturer.id
+      properties: {}
+    device_type__device_family:
+      relationship: device_type__device_family
+      from:
+        node: nb_dcim::device_type
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device_family
+        identity:
+          id:
+            path: row.device_family.id
+      when_present:
+        path: row.device_family.id
+      properties: {}
+device_type_to_software_image_file:
+  dataset: device_type_to_software_image_file
+  nodes:
+    entity:
+      node: device_type_to_software_image_file
+      identity:
+        id:
+          path: row.id
+      properties: {}
+  relationships:
+    device_type_to_software_image_file__device_type:
+      relationship: device_type_to_software_image_file__device_type
+      from:
+        node: nb_dcim::device_type_to_software_image_file
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device_type
+        identity:
+          id:
+            path: row.device_type.id
+      when_present:
+        path: row.device_type.id
+      properties: {}
+    device_type_to_software_image_file__software_image_file:
+      relationship: device_type_to_software_image_file__software_image_file
+      from:
+        node: nb_dcim::device_type_to_software_image_file
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::software_image_file
+        identity:
+          id:
+            path: row.software_image_file.id
+      when_present:
+        path: row.software_image_file.id
+      properties: {}
+front_port:
+  dataset: front_port
+  nodes:
+    entity:
+      node: front_port
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        label:
+          path: row.label
+        type:
+          path: row.type
+        rear_port_position:
+          path: row.rear_port_position
+  relationships:
+    front_port__device:
+      relationship: front_port__device
+      from:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.device.id
+      to:
+        node: nb_dcim::front_port
+        identity:
+          id:
+            path: row.id
+      when_present:
+        path: row.device.id
+      properties: {}
+    front_port__module:
+      relationship: front_port__module
+      from:
+        node: nb_dcim::front_port
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::module
+        identity:
+          id:
+            path: row.module.id
+      when_present:
+        path: row.module.id
+      properties: {}
+    front_port__cable:
+      relationship: front_port__cable
+      from:
+        node: nb_dcim::front_port
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::cable
+        identity:
+          id:
+            path: row.cable.id
+      when_present:
+        path: row.cable.id
+      properties: {}
+    front_port__rear_port:
+      relationship: front_port__rear_port
+      from:
+        node: nb_dcim::front_port
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::rear_port
+        identity:
+          id:
+            path: row.rear_port.id
+      when_present:
+        path: row.rear_port.id
+      properties: {}
+front_port_template:
+  dataset: front_port_template
+  nodes:
+    entity:
+      node: front_port_template
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        label:
+          path: row.label
+        type:
+          path: row.type
+        rear_port_position:
+          path: row.rear_port_position
+  relationships:
+    front_port_template__device_type:
+      relationship: front_port_template__device_type
+      from:
+        node: nb_dcim::front_port_template
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device_type
+        identity:
+          id:
+            path: row.device_type.id
+      when_present:
+        path: row.device_type.id
+      properties: {}
+    front_port_template__module_type:
+      relationship: front_port_template__module_type
+      from:
+        node: nb_dcim::front_port_template
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::module_type
+        identity:
+          id:
+            path: row.module_type.id
+      when_present:
+        path: row.module_type.id
+      properties: {}
+    front_port_template__rear_port_template:
+      relationship: front_port_template__rear_port_template
+      from:
+        node: nb_dcim::front_port_template
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::rear_port_template
+        identity:
+          id:
+            path: row.rear_port_template.id
+      when_present:
+        path: row.rear_port_template.id
+      properties: {}
+interface:
+  dataset: interface
+  nodes:
+    entity:
+      node: interface
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        label:
+          path: row.label
+        enabled:
+          path: row.enabled
+        mac_address:
+          path: row.mac_address
+        mtu:
+          path: row.mtu
+        mode:
+          path: row.mode
+        type:
+          path: row.type
+        mgmt_only:
+          path: row.mgmt_only
+        speed:
+          path: row.speed
+        duplex:
+          path: row.duplex
+  relationships:
+    interface__device:
+      relationship: interface__device
+      from:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.device.id
+      to:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.id
+      when_present:
+        path: row.device.id
+      properties: {}
+    interface__module:
+      relationship: interface__module
+      from:
+        node: nb_dcim::module
+        identity:
+          id:
+            path: row.module.id
+      to:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.id
+      when_present:
+        path: row.module.id
+      properties: {}
+    interface__cable:
+      relationship: interface__cable
+      from:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::cable
+        identity:
+          id:
+            path: row.cable.id
+      when_present:
+        path: row.cable.id
+      properties: {}
+    interface__parent_interface:
+      relationship: interface__parent_interface
+      from:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.parent_interface.id
+      when_present:
+        path: row.parent_interface.id
+      properties: {}
+    interface__bridge:
+      relationship: interface__bridge
+      from:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.bridge.id
+      when_present:
+        path: row.bridge.id
+      properties: {}
+    interface__lag:
+      relationship: interface__lag
+      from:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.lag.id
+      when_present:
+        path: row.lag.id
+      properties: {}
+interface_redundancy_group:
+  dataset: interface_redundancy_group
+  nodes:
+    entity:
+      node: interface_redundancy_group
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        protocol:
+          path: row.protocol
+        protocol_group_id:
+          path: row.protocol_group_id
+  relationships: {}
+interface_redundancy_group_association:
+  dataset: interface_redundancy_group_association
+  nodes:
+    entity:
+      node: interface_redundancy_group_association
+      identity:
+        id:
+          path: row.id
+      properties:
+        priority:
+          path: row.priority
+  relationships:
+    interface_redundancy_group_association__interface_redundancy_group:
+      relationship: interface_redundancy_group_association__interface_redundancy_group
+      from:
+        node: nb_dcim::interface_redundancy_group_association
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::interface_redundancy_group
+        identity:
+          id:
+            path: row.interface_redundancy_group.id
+      when_present:
+        path: row.interface_redundancy_group.id
+      properties: {}
+    interface_redundancy_group_association__interface:
+      relationship: interface_redundancy_group_association__interface
+      from:
+        node: nb_dcim::interface_redundancy_group_association
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.interface.id
+      when_present:
+        path: row.interface.id
+      properties: {}
+interface_template:
+  dataset: interface_template
+  nodes:
+    entity:
+      node: interface_template
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        label:
+          path: row.label
+        type:
+          path: row.type
+        mgmt_only:
+          path: row.mgmt_only
+        speed:
+          path: row.speed
+        duplex:
+          path: row.duplex
+  relationships:
+    interface_template__device_type:
+      relationship: interface_template__device_type
+      from:
+        node: nb_dcim::interface_template
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device_type
+        identity:
+          id:
+            path: row.device_type.id
+      when_present:
+        path: row.device_type.id
+      properties: {}
+    interface_template__module_type:
+      relationship: interface_template__module_type
+      from:
+        node: nb_dcim::interface_template
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::module_type
+        identity:
+          id:
+            path: row.module_type.id
+      when_present:
+        path: row.module_type.id
+      properties: {}
+interface_vdc_assignment:
+  dataset: interface_vdc_assignment
+  nodes:
+    entity:
+      node: interface_vdc_assignment
+      identity:
+        id:
+          path: row.id
+      properties: {}
+  relationships:
+    interface_vdc_assignment__virtual_device_context:
+      relationship: interface_vdc_assignment__virtual_device_context
+      from:
+        node: nb_dcim::interface_vdc_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::virtual_device_context
+        identity:
+          id:
+            path: row.virtual_device_context.id
+      when_present:
+        path: row.virtual_device_context.id
+      properties: {}
+    interface_vdc_assignment__interface:
+      relationship: interface_vdc_assignment__interface
+      from:
+        node: nb_dcim::interface_vdc_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.interface.id
+      when_present:
+        path: row.interface.id
+      properties: {}
+inventory_item:
+  dataset: inventory_item
+  nodes:
+    entity:
+      node: inventory_item
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        label:
+          path: row.label
+        part_id:
+          path: row.part_id
+        serial:
+          path: row.serial
+        asset_tag:
+          path: row.asset_tag
+        discovered:
+          path: row.discovered
+  relationships:
+    inventory_item__parent:
+      relationship: inventory_item__parent
+      from:
+        node: nb_dcim::inventory_item
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::inventory_item
+        identity:
+          id:
+            path: row.parent.id
+      when_present:
+        path: row.parent.id
+      properties: {}
+    inventory_item__device:
+      relationship: inventory_item__device
+      from:
+        node: nb_dcim::inventory_item
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.device.id
+      when_present:
+        path: row.device.id
+      properties: {}
+    inventory_item__manufacturer:
+      relationship: inventory_item__manufacturer
+      from:
+        node: nb_dcim::inventory_item
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::manufacturer
+        identity:
+          id:
+            path: row.manufacturer.id
+      when_present:
+        path: row.manufacturer.id
+      properties: {}
+    inventory_item__software_version:
+      relationship: inventory_item__software_version
+      from:
+        node: nb_dcim::inventory_item
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::software_version
+        identity:
+          id:
+            path: row.software_version.id
+      when_present:
+        path: row.software_version.id
+      properties: {}
+inventory_item__software_image_files:
+  dataset: nb_dcim::inventory_item
+  for_each:
+  - path: row.software_image_files
+    as: item
+  nodes: {}
+  relationships:
+    inventory_item__software_image_files:
+      relationship: inventory_item__software_image_files
+      from:
+        node: nb_dcim::inventory_item
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::software_image_file
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+location:
+  dataset: location
+  nodes:
+    entity:
+      node: location
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        facility:
+          path: row.facility
+        asn:
+          path: row.asn
+        time_zone:
+          path: row.time_zone
+  relationships:
+    location__parent:
+      relationship: location__parent
+      from:
+        node: nb_dcim::location
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::location
+        identity:
+          id:
+            path: row.parent.id
+      when_present:
+        path: row.parent.id
+      properties: {}
+    location__location_type:
+      relationship: location__location_type
+      from:
+        node: nb_dcim::location
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::location_type
+        identity:
+          id:
+            path: row.location_type.id
+      when_present:
+        path: row.location_type.id
+      properties: {}
+location_type:
+  dataset: location_type
+  nodes:
+    entity:
+      node: location_type
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        nestable:
+          path: row.nestable
+  relationships:
+    location_type__parent:
+      relationship: location_type__parent
+      from:
+        node: nb_dcim::location_type
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::location_type
+        identity:
+          id:
+            path: row.parent.id
+      when_present:
+        path: row.parent.id
+      properties: {}
+manufacturer:
+  dataset: manufacturer
+  nodes:
+    entity:
+      node: manufacturer
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+  relationships: {}
+module:
+  dataset: module
+  nodes:
+    entity:
+      node: module
+      identity:
+        id:
+          path: row.id
+      properties:
+        serial:
+          path: row.serial
+        asset_tag:
+          path: row.asset_tag
+  relationships:
+    module__module_type:
+      relationship: module__module_type
+      from:
+        node: nb_dcim::module
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::module_type
+        identity:
+          id:
+            path: row.module_type.id
+      when_present:
+        path: row.module_type.id
+      properties: {}
+    module__parent_module_bay:
+      relationship: module__parent_module_bay
+      from:
+        node: nb_dcim::module
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::module_bay
+        identity:
+          id:
+            path: row.parent_module_bay.id
+      when_present:
+        path: row.parent_module_bay.id
+      properties: {}
+    module__location:
+      relationship: module__location
+      from:
+        node: nb_dcim::module
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::location
+        identity:
+          id:
+            path: row.location.id
+      when_present:
+        path: row.location.id
+      properties: {}
+module_bay:
+  dataset: module_bay
+  nodes:
+    entity:
+      node: module_bay
+      identity:
+        id:
+          path: row.id
+      properties:
+        requires_first_party_modules:
+          path: row.requires_first_party_modules
+        name:
+          path: row.name
+        position:
+          path: row.position
+        label:
+          path: row.label
+  relationships:
+    module_bay__parent_device:
+      relationship: module_bay__parent_device
+      from:
+        node: nb_dcim::module_bay
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.parent_device.id
+      when_present:
+        path: row.parent_device.id
+      properties: {}
+    module_bay__parent_module:
+      relationship: module_bay__parent_module
+      from:
+        node: nb_dcim::module_bay
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::module
+        identity:
+          id:
+            path: row.parent_module.id
+      when_present:
+        path: row.parent_module.id
+      properties: {}
+    module_bay__module_family:
+      relationship: module_bay__module_family
+      from:
+        node: nb_dcim::module_bay
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::module_family
+        identity:
+          id:
+            path: row.module_family.id
+      when_present:
+        path: row.module_family.id
+      properties: {}
+module_bay_template:
+  dataset: module_bay_template
+  nodes:
+    entity:
+      node: module_bay_template
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        position:
+          path: row.position
+        label:
+          path: row.label
+        requires_first_party_modules:
+          path: row.requires_first_party_modules
+  relationships:
+    module_bay_template__device_type:
+      relationship: module_bay_template__device_type
+      from:
+        node: nb_dcim::module_bay_template
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device_type
+        identity:
+          id:
+            path: row.device_type.id
+      when_present:
+        path: row.device_type.id
+      properties: {}
+    module_bay_template__module_type:
+      relationship: module_bay_template__module_type
+      from:
+        node: nb_dcim::module_bay_template
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::module_type
+        identity:
+          id:
+            path: row.module_type.id
+      when_present:
+        path: row.module_type.id
+      properties: {}
+    module_bay_template__module_family:
+      relationship: module_bay_template__module_family
+      from:
+        node: nb_dcim::module_bay_template
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::module_family
+        identity:
+          id:
+            path: row.module_family.id
+      when_present:
+        path: row.module_family.id
+      properties: {}

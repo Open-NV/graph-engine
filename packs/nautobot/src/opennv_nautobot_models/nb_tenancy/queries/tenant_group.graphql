@@ -1,0 +1,7 @@
+query ReadTenantGroup($limit: Int!, $offset: Int!) {
+  tenant_groups(limit: $limit, offset: $offset) {
+    id
+    parent { id }
+    name
+  }
+}

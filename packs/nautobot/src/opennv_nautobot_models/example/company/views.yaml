@@ -1,0 +1,56 @@
+application_path:
+  title: CSI to listener and server
+  description: CSI to listener and server. Selected relationships only.
+  nodes:
+  - company::application
+  - company::deployment
+  - company::wide_ip
+  - nb_dcim::device
+  - nb_dcim::interface
+  - nb_ipam::ip_address
+  - nb_ipam::ip_address_to_interface
+  - nb_load_balancers::load_balancer_pool
+  - nb_load_balancers::load_balancer_pool_member
+  - nb_load_balancers::virtual_server
+  relationships:
+  - company::instance_of
+  - company::runs_on
+  - company::uses_member
+  - company::selects
+  - nb_links::virtual_server__vip
+  - nb_load_balancers::virtual_server__load_balancer_pool
+  - nb_load_balancers::load_balancer_pool_member__load_balancer_pool
+  - nb_links::load_balancer_pool_member__ip_address
+  - nb_dcim::interface__device
+  - nb_links::ip_address_to_interface__interface
+  - nb_ipam::ip_address_to_interface__ip_address
+  direction: LR
+  max_nodes: 40
+mac_evidence:
+  title: Configured assignments and observed neighbors
+  description: Configured assignments and observed neighbors. Selected relationships only.
+  nodes:
+  - company::binding
+  - company::mac
+  - company::neighbor
+  - nb_dcim::cable
+  - nb_dcim::device
+  - nb_dcim::interface
+  - nb_ipam::ip_address
+  - nb_ipam::ip_address_to_interface
+  - nb_ipam::namespace
+  - nb_ipam::prefix
+  relationships:
+  - company::on_nic
+  - company::binds
+  - company::observed_on
+  - company::for_ip
+  - company::resolved_to
+  - nb_dcim::interface__device
+  - nb_dcim::interface__cable
+  - nb_links::ip_address_to_interface__interface
+  - nb_ipam::ip_address_to_interface__ip_address
+  - nb_ipam::ip_address__parent
+  - nb_ipam::prefix__namespace
+  direction: LR
+  max_nodes: 40

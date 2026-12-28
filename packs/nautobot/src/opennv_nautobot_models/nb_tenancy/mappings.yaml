@@ -1,0 +1,54 @@
+tenant:
+  dataset: tenant
+  nodes:
+    entity:
+      node: tenant
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+  relationships:
+    tenant__tenant_group:
+      relationship: tenant__tenant_group
+      from:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant_group
+        identity:
+          id:
+            path: row.tenant_group.id
+      when_present:
+        path: row.tenant_group.id
+      properties: {}
+tenant_group:
+  dataset: tenant_group
+  nodes:
+    entity:
+      node: tenant_group
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+  relationships:
+    tenant_group__parent:
+      relationship: tenant_group__parent
+      from:
+        node: nb_tenancy::tenant_group
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant_group
+        identity:
+          id:
+            path: row.parent.id
+      when_present:
+        path: row.parent.id
+      properties: {}

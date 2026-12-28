@@ -1,0 +1,7 @@
+query ReadVRFPrefixAssignment($limit: Int!, $offset: Int!) {
+  vrf_prefix_assignments(limit: $limit, offset: $offset) {
+    id
+    vrf { id }
+    prefix { id }
+  }
+}

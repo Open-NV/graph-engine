@@ -1,0 +1,27 @@
+query ReadInterface($limit: Int!, $offset: Int!) {
+  interfaces(limit: $limit, offset: $offset) {
+    id
+    name
+    label
+    device { id }
+    module { id }
+    cable { id }
+    status { id }
+    enabled
+    mac_address
+    mtu
+    role { id }
+    mode
+    parent_interface { id }
+    bridge { id }
+    lag { id }
+    type
+    mgmt_only
+    untagged_vlan { id }
+    vrf { id }
+    speed
+    duplex
+    tags { id }
+    tagged_vlans { id }
+  }
+}

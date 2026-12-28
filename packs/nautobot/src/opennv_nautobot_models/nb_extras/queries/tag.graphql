@@ -1,0 +1,7 @@
+query ReadTag($limit: Int!, $offset: Int!) {
+  tags(limit: $limit, offset: $offset) {
+    id
+    name
+    color
+  }
+}

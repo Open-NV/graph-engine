@@ -1,0 +1,164 @@
+cluster:
+  dataset: cluster
+  nodes:
+    entity:
+      node: cluster
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+  relationships:
+    cluster__cluster_type:
+      relationship: cluster__cluster_type
+      from:
+        node: nb_virtualization::cluster
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_virtualization::cluster_type
+        identity:
+          id:
+            path: row.cluster_type.id
+      when_present:
+        path: row.cluster_type.id
+      properties: {}
+    cluster__cluster_group:
+      relationship: cluster__cluster_group
+      from:
+        node: nb_virtualization::cluster
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_virtualization::cluster_group
+        identity:
+          id:
+            path: row.cluster_group.id
+      when_present:
+        path: row.cluster_group.id
+      properties: {}
+cluster_group:
+  dataset: cluster_group
+  nodes:
+    entity:
+      node: cluster_group
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+  relationships: {}
+cluster_type:
+  dataset: cluster_type
+  nodes:
+    entity:
+      node: cluster_type
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+  relationships: {}
+virtual_machine:
+  dataset: virtual_machine
+  nodes:
+    entity:
+      node: virtual_machine
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        vcpus:
+          path: row.vcpus
+        memory:
+          path: row.memory
+        disk:
+          path: row.disk
+  relationships:
+    virtual_machine__cluster:
+      relationship: virtual_machine__cluster
+      from:
+        node: nb_virtualization::virtual_machine
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_virtualization::cluster
+        identity:
+          id:
+            path: row.cluster.id
+      when_present:
+        path: row.cluster.id
+      properties: {}
+vm_interface:
+  dataset: vm_interface
+  nodes:
+    entity:
+      node: vm_interface
+      identity:
+        id:
+          path: row.id
+      properties:
+        enabled:
+          path: row.enabled
+        mac_address:
+          path: row.mac_address
+        mtu:
+          path: row.mtu
+        mode:
+          path: row.mode
+        name:
+          path: row.name
+  relationships:
+    vm_interface__parent_interface:
+      relationship: vm_interface__parent_interface
+      from:
+        node: nb_virtualization::vm_interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_virtualization::vm_interface
+        identity:
+          id:
+            path: row.parent_interface.id
+      when_present:
+        path: row.parent_interface.id
+      properties: {}
+    vm_interface__bridge:
+      relationship: vm_interface__bridge
+      from:
+        node: nb_virtualization::vm_interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_virtualization::vm_interface
+        identity:
+          id:
+            path: row.bridge.id
+      when_present:
+        path: row.bridge.id
+      properties: {}
+    vm_interface__virtual_machine:
+      relationship: vm_interface__virtual_machine
+      from:
+        node: nb_virtualization::virtual_machine
+        identity:
+          id:
+            path: row.virtual_machine.id
+      to:
+        node: nb_virtualization::vm_interface
+        identity:
+          id:
+            path: row.id
+      when_present:
+        path: row.virtual_machine.id
+      properties: {}

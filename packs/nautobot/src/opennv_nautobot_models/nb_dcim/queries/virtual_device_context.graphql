@@ -1,0 +1,14 @@
+query ReadVirtualDeviceContext($limit: Int!, $offset: Int!) {
+  virtual_device_contexts(limit: $limit, offset: $offset) {
+    id
+    name
+    device { id }
+    identifier
+    status { id }
+    role { id }
+    primary_ip4 { id }
+    primary_ip6 { id }
+    tenant { id }
+    tags { id }
+  }
+}

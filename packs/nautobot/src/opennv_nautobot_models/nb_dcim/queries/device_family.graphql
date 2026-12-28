@@ -1,0 +1,7 @@
+query ReadDeviceFamily($limit: Int!, $offset: Int!) {
+  device_families(limit: $limit, offset: $offset) {
+    id
+    name
+    tags { id }
+  }
+}

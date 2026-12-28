@@ -1,0 +1,12 @@
+query ReadConsolePort($limit: Int!, $offset: Int!) {
+  console_ports(limit: $limit, offset: $offset) {
+    id
+    name
+    label
+    device { id }
+    module { id }
+    cable { id }
+    type
+    tags { id }
+  }
+}

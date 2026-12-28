@@ -1,0 +1,28 @@
+query ReadDevice($limit: Int!, $offset: Int!) {
+  devices(limit: $limit, offset: $offset) {
+    id
+    device_type { id }
+    status { id }
+    role { id }
+    tenant { id }
+    platform { id }
+    name
+    serial
+    asset_tag
+    location { id }
+    rack { id }
+    position
+    face
+    primary_ip4 { id }
+    primary_ip6 { id }
+    virtual_chassis { id }
+    device_redundancy_group { id }
+    device_redundancy_group_priority
+    software_version { id }
+    vc_position
+    vc_priority
+    controller_managed_device_group { id }
+    tags { id }
+    software_image_files { id }
+  }
+}

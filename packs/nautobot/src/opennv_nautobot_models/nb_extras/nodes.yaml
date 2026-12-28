@@ -1,0 +1,55 @@
+role:
+  labels:
+  - Role
+  domain: extras
+  description: Nautobot 3.0.11 extras.role. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: extras.role
+  properties:
+    name:
+      type: string
+      description: Role.name (String!)
+      on_null: preserve
+    color:
+      type: string
+      description: Role.color (String!)
+      on_null: preserve
+    weight:
+      type: integer
+      description: Role.weight (Int)
+      on_null: preserve
+status:
+  labels:
+  - Status
+  domain: extras
+  description: Nautobot 3.0.11 extras.status. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: extras.status
+  properties:
+    name:
+      type: string
+      description: Status.name (String!)
+      on_null: preserve
+    color:
+      type: string
+      description: Status.color (String!)
+      on_null: preserve
+tag:
+  labels:
+  - Tag
+  domain: extras
+  description: Nautobot 3.0.11 extras.tag. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: extras.tag
+  properties:
+    name:
+      type: string
+      description: Tag.name (String!)
+      on_null: preserve
+    color:
+      type: string
+      description: Tag.color (String!)
+      on_null: preserve

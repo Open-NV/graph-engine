@@ -1,0 +1,36 @@
+apiVersion: graphmodel-module/v1alpha1
+kind: GraphModule
+metadata:
+  id: nb_tenancy
+  version: 0.1.0
+  description: Nautobot 3.0.11 tenancy projection
+requires:
+  engine: '>=0.1.0a8,<0.2'
+  modules: {}
+  sources:
+  - nautobot
+exports:
+  nodes:
+  - tenant
+  - tenant_group
+  datasets:
+  - tenant
+  - tenant_group
+  relationships:
+  - tenant__tenant_group
+  - tenant_group__parent
+files:
+  nodes:
+  - nodes.yaml
+  mappings:
+  - mappings.yaml
+  relationships:
+  - relationships.yaml
+  datasets:
+  - datasets.yaml
+  views:
+  - views.yaml
+extension_points:
+  node_properties:
+  - tenant
+  - tenant_group

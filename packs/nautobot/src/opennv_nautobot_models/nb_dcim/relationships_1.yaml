@@ -1,0 +1,512 @@
+console_port__device:
+  type: HAS_DEVICE
+  from: nb_dcim::console_port
+  to: nb_dcim::device
+  description: dcim.consoleport.device references dcim.device.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+console_port__module:
+  type: HAS_MODULE
+  from: nb_dcim::console_port
+  to: nb_dcim::module
+  description: dcim.consoleport.module references dcim.module.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+console_port__cable:
+  type: TERMINATES_ON
+  from: nb_dcim::console_port
+  to: nb_dcim::cable
+  description: dcim.consoleport.cable references dcim.cable.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+console_port___path:
+  type: ON_CABLE_PATH
+  from: nb_dcim::console_port
+  to: nb_dcim::cable_path
+  description: dcim.consoleport._path references dcim.cablepath.
+  fact: derived
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+console_port_template__device_type:
+  type: HAS_DEVICE_TYPE
+  from: nb_dcim::console_port_template
+  to: nb_dcim::device_type
+  description: dcim.consoleporttemplate.device_type references dcim.devicetype.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+console_port_template__module_type:
+  type: HAS_MODULE_TYPE
+  from: nb_dcim::console_port_template
+  to: nb_dcim::module_type
+  description: dcim.consoleporttemplate.module_type references dcim.moduletype.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+console_server_port__device:
+  type: HAS_DEVICE
+  from: nb_dcim::console_server_port
+  to: nb_dcim::device
+  description: dcim.consoleserverport.device references dcim.device.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+console_server_port__module:
+  type: HAS_MODULE
+  from: nb_dcim::console_server_port
+  to: nb_dcim::module
+  description: dcim.consoleserverport.module references dcim.module.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+console_server_port__cable:
+  type: TERMINATES_ON
+  from: nb_dcim::console_server_port
+  to: nb_dcim::cable
+  description: dcim.consoleserverport.cable references dcim.cable.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+console_server_port___path:
+  type: ON_CABLE_PATH
+  from: nb_dcim::console_server_port
+  to: nb_dcim::cable_path
+  description: dcim.consoleserverport._path references dcim.cablepath.
+  fact: derived
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+console_server_port_template__device_type:
+  type: HAS_DEVICE_TYPE
+  from: nb_dcim::console_server_port_template
+  to: nb_dcim::device_type
+  description: dcim.consoleserverporttemplate.device_type references dcim.devicetype.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+console_server_port_template__module_type:
+  type: HAS_MODULE_TYPE
+  from: nb_dcim::console_server_port_template
+  to: nb_dcim::module_type
+  description: dcim.consoleserverporttemplate.module_type references dcim.moduletype.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+controller__location:
+  type: AT_LOCATION
+  from: nb_dcim::controller
+  to: nb_dcim::location
+  description: dcim.controller.location references dcim.location.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+controller__platform:
+  type: USES_PLATFORM
+  from: nb_dcim::controller
+  to: nb_dcim::platform
+  description: dcim.controller.platform references dcim.platform.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+controller__controller_device:
+  type: HAS_CONTROLLER_DEVICE
+  from: nb_dcim::controller
+  to: nb_dcim::device
+  description: dcim.controller.controller_device references dcim.device.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+controller__controller_device_redundancy_group:
+  type: HAS_CONTROLLER_DEVICE_REDUNDANCY_GROUP
+  from: nb_dcim::controller
+  to: nb_dcim::device_redundancy_group
+  description: dcim.controller.controller_device_redundancy_group references dcim.deviceredundancygroup.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+controller_managed_device_group__parent:
+  type: CHILD_OF
+  from: nb_dcim::controller_managed_device_group
+  to: nb_dcim::controller_managed_device_group
+  description: dcim.controllermanageddevicegroup.parent references dcim.controllermanageddevicegroup.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+controller_managed_device_group__controller:
+  type: HAS_CONTROLLER
+  from: nb_dcim::controller_managed_device_group
+  to: nb_dcim::controller
+  description: dcim.controllermanageddevicegroup.controller references dcim.controller.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device__device_type:
+  type: OF_TYPE
+  from: nb_dcim::device
+  to: nb_dcim::device_type
+  description: dcim.device.device_type references dcim.devicetype.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device__platform:
+  type: USES_PLATFORM
+  from: nb_dcim::device
+  to: nb_dcim::platform
+  description: dcim.device.platform references dcim.platform.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device__location:
+  type: AT_LOCATION
+  from: nb_dcim::device
+  to: nb_dcim::location
+  description: dcim.device.location references dcim.location.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device__rack:
+  type: MOUNTED_IN
+  from: nb_dcim::device
+  to: nb_dcim::rack
+  description: dcim.device.rack references dcim.rack.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device__virtual_chassis:
+  type: HAS_VIRTUAL_CHASSIS
+  from: nb_dcim::device
+  to: nb_dcim::virtual_chassis
+  description: dcim.device.virtual_chassis references dcim.virtualchassis.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device__device_redundancy_group:
+  type: HAS_DEVICE_REDUNDANCY_GROUP
+  from: nb_dcim::device
+  to: nb_dcim::device_redundancy_group
+  description: dcim.device.device_redundancy_group references dcim.deviceredundancygroup.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device__software_version:
+  type: USES_SOFTWARE
+  from: nb_dcim::device
+  to: nb_dcim::software_version
+  description: dcim.device.software_version references dcim.softwareversion.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device__controller_managed_device_group:
+  type: HAS_CONTROLLER_MANAGED_DEVICE_GROUP
+  from: nb_dcim::device
+  to: nb_dcim::controller_managed_device_group
+  description: dcim.device.controller_managed_device_group references dcim.controllermanageddevicegroup.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device__software_image_files:
+  type: HAS_SOFTWARE_IMAGE_FILES
+  from: nb_dcim::device
+  to: nb_dcim::software_image_file
+  description: dcim.device.software_image_files references dcim.softwareimagefile.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device_bay__device:
+  type: HAS_DEVICE
+  from: nb_dcim::device_bay
+  to: nb_dcim::device
+  description: dcim.devicebay.device references dcim.device.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device_bay__installed_device:
+  type: HAS_INSTALLED_DEVICE
+  from: nb_dcim::device_bay
+  to: nb_dcim::device
+  description: dcim.devicebay.installed_device references dcim.device.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device_bay_template__device_type:
+  type: HAS_DEVICE_TYPE
+  from: nb_dcim::device_bay_template
+  to: nb_dcim::device_type
+  description: dcim.devicebaytemplate.device_type references dcim.devicetype.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device_cluster_assignment__device:
+  type: HAS_DEVICE
+  from: nb_dcim::device_cluster_assignment
+  to: nb_dcim::device
+  description: dcim.deviceclusterassignment.device references dcim.device.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device_type__manufacturer:
+  type: MADE_BY
+  from: nb_dcim::device_type
+  to: nb_dcim::manufacturer
+  description: dcim.devicetype.manufacturer references dcim.manufacturer.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}

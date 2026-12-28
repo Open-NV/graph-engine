@@ -1,0 +1,96 @@
+addresses:
+  source: nautobot
+  query: queries/addresses.graphql
+  operation: ExampleAddresses
+  variables: {}
+  records: data.mac_addresses
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+application:
+  source: nautobot
+  query: queries/application.graphql
+  operation: ExampleApplication
+  variables: {}
+  records: data.applications
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+deployment:
+  source: nautobot
+  query: queries/deployment.graphql
+  operation: ExampleDeployment
+  variables: {}
+  records: data.deployments
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+wide_ip:
+  source: nautobot
+  query: queries/wide_ip.graphql
+  operation: ExampleWide_Ip
+  variables: {}
+  records: data.wide_ips
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+binding:
+  source: nautobot
+  query: queries/binding.graphql
+  operation: ExampleBinding
+  variables: {}
+  records: data.interface_mac_assignments
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+neighbor:
+  source: nautobot
+  query: queries/neighbor.graphql
+  operation: ExampleNeighbor
+  variables: {}
+  records: data.neighbor_observations
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.

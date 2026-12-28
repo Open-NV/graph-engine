@@ -1,0 +1,7 @@
+query ReadDeviceClusterAssignment($limit: Int!, $offset: Int!) {
+  device_cluster_assignments(limit: $limit, offset: $offset) {
+    id
+    device { id }
+    cluster { id }
+  }
+}

@@ -1,0 +1,11 @@
+tenancy_internal:
+  title: Tenancy internal references
+  description: Tenancy internal references. Selected relationships only.
+  nodes:
+  - nb_tenancy::tenant
+  - nb_tenancy::tenant_group
+  relationships:
+  - nb_tenancy::tenant__tenant_group
+  - nb_tenancy::tenant_group__parent
+  direction: LR
+  max_nodes: 40

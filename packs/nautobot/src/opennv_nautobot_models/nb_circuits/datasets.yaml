@@ -1,0 +1,80 @@
+circuit:
+  source: nautobot
+  query: queries/circuit.graphql
+  operation: ReadCircuit
+  variables: {}
+  records: data.circuits
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+circuit_termination:
+  source: nautobot
+  query: queries/circuit_termination.graphql
+  operation: ReadCircuitTermination
+  variables: {}
+  records: data.circuit_terminations
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+circuit_type:
+  source: nautobot
+  query: queries/circuit_type.graphql
+  operation: ReadCircuitType
+  variables: {}
+  records: data.circuit_types
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+provider:
+  source: nautobot
+  query: queries/provider.graphql
+  operation: ReadProvider
+  variables: {}
+  records: data.providers
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+provider_network:
+  source: nautobot
+  query: queries/provider_network.graphql
+  operation: ReadProviderNetwork
+  variables: {}
+  records: data.provider_networks
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.

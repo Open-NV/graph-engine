@@ -1,0 +1,12 @@
+query ReadModuleBayTemplate($limit: Int!, $offset: Int!) {
+  module_bay_templates(limit: $limit, offset: $offset) {
+    id
+    name
+    device_type { id }
+    module_type { id }
+    position
+    label
+    module_family { id }
+    requires_first_party_modules
+  }
+}

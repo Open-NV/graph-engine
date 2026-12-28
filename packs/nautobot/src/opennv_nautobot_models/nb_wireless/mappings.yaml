@@ -1,0 +1,132 @@
+controller_managed_device_group_radio_profile_assignment:
+  dataset: controller_managed_device_group_radio_profile_assignment
+  nodes:
+    entity:
+      node: controller_managed_device_group_radio_profile_assignment
+      identity:
+        id:
+          path: row.id
+      properties: {}
+  relationships:
+    controller_managed_device_group_radio_profile_assignment__radio_profile:
+      relationship: controller_managed_device_group_radio_profile_assignment__radio_profile
+      from:
+        node: nb_wireless::controller_managed_device_group_radio_profile_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_wireless::radio_profile
+        identity:
+          id:
+            path: row.radio_profile.id
+      when_present:
+        path: row.radio_profile.id
+      properties: {}
+controller_managed_device_group_wireless_network_assignment:
+  dataset: controller_managed_device_group_wireless_network_assignment
+  nodes:
+    entity:
+      node: controller_managed_device_group_wireless_network_assignment
+      identity:
+        id:
+          path: row.id
+      properties: {}
+  relationships:
+    controller_managed_device_group_wireless_network_assignment__wireless_network:
+      relationship: controller_managed_device_group_wireless_network_assignment__wireless_network
+      from:
+        node: nb_wireless::controller_managed_device_group_wireless_network_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_wireless::wireless_network
+        identity:
+          id:
+            path: row.wireless_network.id
+      when_present:
+        path: row.wireless_network.id
+      properties: {}
+radio_profile:
+  dataset: radio_profile
+  nodes:
+    entity:
+      node: radio_profile
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        frequency:
+          path: row.frequency
+        tx_power_min:
+          path: row.tx_power_min
+        tx_power_max:
+          path: row.tx_power_max
+        regulatory_domain:
+          path: row.regulatory_domain
+        rx_power_min:
+          path: row.rx_power_min
+  relationships: {}
+radio_profile__supported_data_rates:
+  dataset: nb_wireless::radio_profile
+  for_each:
+  - path: row.supported_data_rates
+    as: item
+  nodes: {}
+  relationships:
+    radio_profile__supported_data_rates:
+      relationship: radio_profile__supported_data_rates
+      from:
+        node: nb_wireless::radio_profile
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_wireless::supported_data_rate
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+supported_data_rate:
+  dataset: supported_data_rate
+  nodes:
+    entity:
+      node: supported_data_rate
+      identity:
+        id:
+          path: row.id
+      properties:
+        standard:
+          path: row.standard
+        rate:
+          path: row.rate
+        mcs_index:
+          path: row.mcs_index
+  relationships: {}
+wireless_network:
+  dataset: wireless_network
+  nodes:
+    entity:
+      node: wireless_network
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        ssid:
+          path: row.ssid
+        mode:
+          path: row.mode
+        enabled:
+          path: row.enabled
+        authentication:
+          path: row.authentication
+        hidden:
+          path: row.hidden
+  relationships: {}

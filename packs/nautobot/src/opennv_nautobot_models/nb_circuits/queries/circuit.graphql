@@ -1,0 +1,15 @@
+query ReadCircuit($limit: Int!, $offset: Int!) {
+  circuits(limit: $limit, offset: $offset) {
+    id
+    cid
+    status { id }
+    provider { id }
+    circuit_type { id }
+    tenant { id }
+    install_date
+    commit_rate
+    circuit_termination_a { id }
+    circuit_termination_z { id }
+    tags { id }
+  }
+}

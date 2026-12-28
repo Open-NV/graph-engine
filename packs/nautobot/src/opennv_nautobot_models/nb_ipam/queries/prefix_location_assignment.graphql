@@ -1,0 +1,7 @@
+query ReadPrefixLocationAssignment($limit: Int!, $offset: Int!) {
+  prefix_location_assignments(limit: $limit, offset: $offset) {
+    id
+    prefix { id }
+    location { id }
+  }
+}

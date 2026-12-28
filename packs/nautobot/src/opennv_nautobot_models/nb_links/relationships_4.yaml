@@ -1,0 +1,512 @@
+prefix_location_assignment__location:
+  type: AT_LOCATION
+  from: nb_ipam::prefix_location_assignment
+  to: nb_dcim::location
+  description: ipam.prefixlocationassignment.location references dcim.location.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+route_target__tenant:
+  type: BELONGS_TO
+  from: nb_ipam::route_target
+  to: nb_tenancy::tenant
+  description: ipam.routetarget.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+route_target__tags:
+  type: TAGGED_WITH
+  from: nb_ipam::route_target
+  to: nb_extras::tag
+  description: ipam.routetarget.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+service__device:
+  type: OFFERS_SERVICE
+  from: nb_dcim::device
+  to: nb_ipam::service
+  description: ipam.service.device references dcim.device.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: 1
+  properties: {}
+service__virtual_machine:
+  type: OFFERS_SERVICE
+  from: nb_virtualization::virtual_machine
+  to: nb_ipam::service
+  description: ipam.service.virtual_machine references virtualization.virtualmachine.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: 1
+  properties: {}
+service__tags:
+  type: TAGGED_WITH
+  from: nb_ipam::service
+  to: nb_extras::tag
+  description: ipam.service.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vlan__status:
+  type: HAS_STATUS
+  from: nb_ipam::vlan
+  to: nb_extras::status
+  description: ipam.vlan.status references extras.status.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vlan__role:
+  type: HAS_ROLE
+  from: nb_ipam::vlan
+  to: nb_extras::role
+  description: ipam.vlan.role references extras.role.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vlan__tenant:
+  type: BELONGS_TO
+  from: nb_ipam::vlan
+  to: nb_tenancy::tenant
+  description: ipam.vlan.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vlan__tags:
+  type: TAGGED_WITH
+  from: nb_ipam::vlan
+  to: nb_extras::tag
+  description: ipam.vlan.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vlan_group__location:
+  type: AT_LOCATION
+  from: nb_ipam::vlan_group
+  to: nb_dcim::location
+  description: ipam.vlangroup.location references dcim.location.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vlan_group__tags:
+  type: TAGGED_WITH
+  from: nb_ipam::vlan_group
+  to: nb_extras::tag
+  description: ipam.vlangroup.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vlan_location_assignment__location:
+  type: AT_LOCATION
+  from: nb_ipam::vlan_location_assignment
+  to: nb_dcim::location
+  description: ipam.vlanlocationassignment.location references dcim.location.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vrf__status:
+  type: HAS_STATUS
+  from: nb_ipam::vrf
+  to: nb_extras::status
+  description: ipam.vrf.status references extras.status.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vrf__tenant:
+  type: BELONGS_TO
+  from: nb_ipam::vrf
+  to: nb_tenancy::tenant
+  description: ipam.vrf.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vrf__tags:
+  type: TAGGED_WITH
+  from: nb_ipam::vrf
+  to: nb_extras::tag
+  description: ipam.vrf.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vrf_device_assignment__device:
+  type: HAS_DEVICE
+  from: nb_ipam::vrf_device_assignment
+  to: nb_dcim::device
+  description: ipam.vrfdeviceassignment.device references dcim.device.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vrf_device_assignment__virtual_machine:
+  type: HAS_VIRTUAL_MACHINE
+  from: nb_ipam::vrf_device_assignment
+  to: nb_virtualization::virtual_machine
+  description: ipam.vrfdeviceassignment.virtual_machine references virtualization.virtualmachine.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vrf_device_assignment__virtual_device_context:
+  type: HAS_VIRTUAL_DEVICE_CONTEXT
+  from: nb_ipam::vrf_device_assignment
+  to: nb_dcim::virtual_device_context
+  description: ipam.vrfdeviceassignment.virtual_device_context references dcim.virtualdevicecontext.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+certificate_profile__tenant:
+  type: BELONGS_TO
+  from: nb_load_balancers::certificate_profile
+  to: nb_tenancy::tenant
+  description: load_balancers.certificateprofile.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+certificate_profile__tags:
+  type: TAGGED_WITH
+  from: nb_load_balancers::certificate_profile
+  to: nb_extras::tag
+  description: load_balancers.certificateprofile.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+health_check_monitor__tenant:
+  type: BELONGS_TO
+  from: nb_load_balancers::health_check_monitor
+  to: nb_tenancy::tenant
+  description: load_balancers.healthcheckmonitor.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+health_check_monitor__tags:
+  type: TAGGED_WITH
+  from: nb_load_balancers::health_check_monitor
+  to: nb_extras::tag
+  description: load_balancers.healthcheckmonitor.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+load_balancer_pool__tenant:
+  type: BELONGS_TO
+  from: nb_load_balancers::load_balancer_pool
+  to: nb_tenancy::tenant
+  description: load_balancers.loadbalancerpool.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+load_balancer_pool__tags:
+  type: TAGGED_WITH
+  from: nb_load_balancers::load_balancer_pool
+  to: nb_extras::tag
+  description: load_balancers.loadbalancerpool.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+load_balancer_pool_member__ip_address:
+  type: TARGETS_IP
+  from: nb_load_balancers::load_balancer_pool_member
+  to: nb_ipam::ip_address
+  description: load_balancers.loadbalancerpoolmember.ip_address references ipam.ipaddress.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+load_balancer_pool_member__tenant:
+  type: BELONGS_TO
+  from: nb_load_balancers::load_balancer_pool_member
+  to: nb_tenancy::tenant
+  description: load_balancers.loadbalancerpoolmember.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+load_balancer_pool_member__status:
+  type: HAS_STATUS
+  from: nb_load_balancers::load_balancer_pool_member
+  to: nb_extras::status
+  description: load_balancers.loadbalancerpoolmember.status references extras.status.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+load_balancer_pool_member__tags:
+  type: TAGGED_WITH
+  from: nb_load_balancers::load_balancer_pool_member
+  to: nb_extras::tag
+  description: load_balancers.loadbalancerpoolmember.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_server__vip:
+  type: LISTENS_ON
+  from: nb_load_balancers::virtual_server
+  to: nb_ipam::ip_address
+  description: load_balancers.virtualserver.vip references ipam.ipaddress.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_server__source_nat_pool:
+  type: HAS_SOURCE_NAT_POOL
+  from: nb_load_balancers::virtual_server
+  to: nb_ipam::prefix
+  description: load_balancers.virtualserver.source_nat_pool references ipam.prefix.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_server__device:
+  type: HOSTS
+  from: nb_dcim::device
+  to: nb_load_balancers::virtual_server
+  description: load_balancers.virtualserver.device references dcim.device.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: 1
+  properties: {}

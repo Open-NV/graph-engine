@@ -1,0 +1,440 @@
+platform:
+  labels:
+  - Platform
+  domain: dcim
+  description: Nautobot 3.0.11 dcim.platform. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: dcim.platform
+  properties:
+    name:
+      type: string
+      description: Platform.name (String!)
+      on_null: preserve
+    network_driver:
+      type: string
+      description: Platform.network_driver (String!)
+      on_null: preserve
+    napalm_driver:
+      type: string
+      description: Platform.napalm_driver (String!)
+      on_null: preserve
+power_feed:
+  labels:
+  - PowerFeed
+  domain: dcim
+  description: Nautobot 3.0.11 dcim.powerfeed. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: dcim.powerfeed
+  properties:
+    name:
+      type: string
+      description: PowerFeed.name (String!)
+      on_null: preserve
+    type:
+      type: string
+      description: PowerFeed.type (DcimPowerFeedTypeChoices!)
+      on_null: preserve
+    power_path:
+      type: string
+      description: PowerFeed.power_path (DcimPowerFeedPowerPathChoices)
+      on_null: preserve
+    supply:
+      type: string
+      description: PowerFeed.supply (DcimPowerFeedSupplyChoices!)
+      on_null: preserve
+    phase:
+      type: string
+      description: PowerFeed.phase (DcimPowerFeedPhaseChoices!)
+      on_null: preserve
+    voltage:
+      type: integer
+      description: PowerFeed.voltage (Int!)
+      on_null: preserve
+    amperage:
+      type: integer
+      description: PowerFeed.amperage (Int!)
+      on_null: preserve
+    max_utilization:
+      type: integer
+      description: PowerFeed.max_utilization (Int!)
+      on_null: preserve
+    breaker_position:
+      type: integer
+      description: PowerFeed.breaker_position (Int)
+      on_null: preserve
+    breaker_pole_count:
+      type: string
+      description: PowerFeed.breaker_pole_count (DcimPowerFeedBreakerPoleCountChoices)
+      on_null: preserve
+    available_power:
+      type: integer
+      description: PowerFeed.available_power (Int!)
+      on_null: preserve
+power_outlet:
+  labels:
+  - PowerOutlet
+  domain: dcim
+  description: Nautobot 3.0.11 dcim.poweroutlet. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: dcim.poweroutlet
+  properties:
+    name:
+      type: string
+      description: PowerOutlet.name (String!)
+      on_null: preserve
+    label:
+      type: string
+      description: PowerOutlet.label (String!)
+      on_null: preserve
+    type:
+      type: string
+      description: PowerOutlet.type (DcimPowerOutletTypeChoices)
+      on_null: preserve
+    feed_leg:
+      type: string
+      description: PowerOutlet.feed_leg (DcimPowerOutletFeedLegChoices)
+      on_null: preserve
+power_outlet_template:
+  labels:
+  - PowerOutletTemplate
+  domain: dcim
+  description: Nautobot 3.0.11 dcim.poweroutlettemplate. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: dcim.poweroutlettemplate
+  properties:
+    name:
+      type: string
+      description: PowerOutletTemplate.name (String!)
+      on_null: preserve
+    label:
+      type: string
+      description: PowerOutletTemplate.label (String!)
+      on_null: preserve
+    type:
+      type: string
+      description: PowerOutletTemplate.type (DcimPowerOutletTemplateTypeChoices)
+      on_null: preserve
+    feed_leg:
+      type: string
+      description: PowerOutletTemplate.feed_leg (DcimPowerOutletTemplateFeedLegChoices)
+      on_null: preserve
+power_panel:
+  labels:
+  - PowerPanel
+  domain: dcim
+  description: Nautobot 3.0.11 dcim.powerpanel. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: dcim.powerpanel
+  properties:
+    name:
+      type: string
+      description: PowerPanel.name (String!)
+      on_null: preserve
+    panel_type:
+      type: string
+      description: PowerPanel.panel_type (DcimPowerPanelPanelTypeChoices)
+      on_null: preserve
+    breaker_position_count:
+      type: integer
+      description: PowerPanel.breaker_position_count (Int)
+      on_null: preserve
+    power_path:
+      type: string
+      description: PowerPanel.power_path (DcimPowerPanelPowerPathChoices)
+      on_null: preserve
+power_port:
+  labels:
+  - PowerPort
+  domain: dcim
+  description: Nautobot 3.0.11 dcim.powerport. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: dcim.powerport
+  properties:
+    name:
+      type: string
+      description: PowerPort.name (String!)
+      on_null: preserve
+    label:
+      type: string
+      description: PowerPort.label (String!)
+      on_null: preserve
+    type:
+      type: string
+      description: PowerPort.type (DcimPowerPortTypeChoices)
+      on_null: preserve
+    maximum_draw:
+      type: integer
+      description: PowerPort.maximum_draw (Int)
+      on_null: preserve
+    allocated_draw:
+      type: integer
+      description: PowerPort.allocated_draw (Int)
+      on_null: preserve
+    power_factor:
+      type: string
+      description: PowerPort.power_factor (Decimal!)
+      on_null: preserve
+power_port_template:
+  labels:
+  - PowerPortTemplate
+  domain: dcim
+  description: Nautobot 3.0.11 dcim.powerporttemplate. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: dcim.powerporttemplate
+  properties:
+    name:
+      type: string
+      description: PowerPortTemplate.name (String!)
+      on_null: preserve
+    label:
+      type: string
+      description: PowerPortTemplate.label (String!)
+      on_null: preserve
+    type:
+      type: string
+      description: PowerPortTemplate.type (DcimPowerPortTemplateTypeChoices)
+      on_null: preserve
+    maximum_draw:
+      type: integer
+      description: PowerPortTemplate.maximum_draw (Int)
+      on_null: preserve
+    allocated_draw:
+      type: integer
+      description: PowerPortTemplate.allocated_draw (Int)
+      on_null: preserve
+    power_factor:
+      type: string
+      description: PowerPortTemplate.power_factor (Decimal!)
+      on_null: preserve
+rack:
+  labels:
+  - Rack
+  domain: dcim
+  description: Nautobot 3.0.11 dcim.rack. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: dcim.rack
+  properties:
+    name:
+      type: string
+      description: Rack.name (String!)
+      on_null: preserve
+    facility_id:
+      type: string
+      description: Rack.facility_id (String)
+      on_null: preserve
+    serial:
+      type: string
+      description: Rack.serial (String!)
+      on_null: preserve
+    asset_tag:
+      type: string
+      description: Rack.asset_tag (String)
+      on_null: preserve
+    type:
+      type: string
+      description: Rack.type (DcimRackTypeChoices)
+      on_null: preserve
+    width:
+      type: string
+      description: Rack.width (DcimRackWidthChoices!)
+      on_null: preserve
+    u_height:
+      type: integer
+      description: Rack.u_height (Int!)
+      on_null: preserve
+    desc_units:
+      type: boolean
+      description: Rack.desc_units (Boolean!)
+      on_null: preserve
+    outer_width:
+      type: integer
+      description: Rack.outer_width (Int)
+      on_null: preserve
+    outer_depth:
+      type: integer
+      description: Rack.outer_depth (Int)
+      on_null: preserve
+    outer_unit:
+      type: string
+      description: Rack.outer_unit (DcimRackOuterUnitChoices)
+      on_null: preserve
+rack_group:
+  labels:
+  - RackGroup
+  domain: dcim
+  description: Nautobot 3.0.11 dcim.rackgroup. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: dcim.rackgroup
+  properties:
+    name:
+      type: string
+      description: RackGroup.name (String!)
+      on_null: preserve
+rack_reservation:
+  labels:
+  - RackReservation
+  domain: dcim
+  description: Nautobot 3.0.11 dcim.rackreservation. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: dcim.rackreservation
+  properties: {}
+rear_port:
+  labels:
+  - RearPort
+  domain: dcim
+  description: Nautobot 3.0.11 dcim.rearport. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: dcim.rearport
+  properties:
+    name:
+      type: string
+      description: RearPort.name (String!)
+      on_null: preserve
+    label:
+      type: string
+      description: RearPort.label (String!)
+      on_null: preserve
+    type:
+      type: string
+      description: RearPort.type (DcimRearPortTypeChoices!)
+      on_null: preserve
+    positions:
+      type: integer
+      description: RearPort.positions (Int!)
+      on_null: preserve
+rear_port_template:
+  labels:
+  - RearPortTemplate
+  domain: dcim
+  description: Nautobot 3.0.11 dcim.rearporttemplate. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: dcim.rearporttemplate
+  properties:
+    name:
+      type: string
+      description: RearPortTemplate.name (String!)
+      on_null: preserve
+    label:
+      type: string
+      description: RearPortTemplate.label (String!)
+      on_null: preserve
+    type:
+      type: string
+      description: RearPortTemplate.type (DcimRearPortTemplateTypeChoices!)
+      on_null: preserve
+    positions:
+      type: integer
+      description: RearPortTemplate.positions (Int!)
+      on_null: preserve
+software_image_file:
+  labels:
+  - SoftwareImageFile
+  domain: dcim
+  description: Nautobot 3.0.11 dcim.softwareimagefile. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: dcim.softwareimagefile
+  properties:
+    image_file_name:
+      type: string
+      description: SoftwareImageFile.image_file_name (String!)
+      on_null: preserve
+    image_file_checksum:
+      type: string
+      description: SoftwareImageFile.image_file_checksum (String!)
+      on_null: preserve
+    hashing_algorithm:
+      type: string
+      description: SoftwareImageFile.hashing_algorithm (DcimSoftwareImageFileHashingAlgorithmChoices)
+      on_null: preserve
+    image_file_size:
+      type: integer
+      description: SoftwareImageFile.image_file_size (BigInt)
+      on_null: preserve
+    default_image:
+      type: boolean
+      description: SoftwareImageFile.default_image (Boolean!)
+      on_null: preserve
+software_version:
+  labels:
+  - SoftwareVersion
+  domain: dcim
+  description: Nautobot 3.0.11 dcim.softwareversion. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: dcim.softwareversion
+  properties:
+    version:
+      type: string
+      description: SoftwareVersion.version (String!)
+      on_null: preserve
+    alias:
+      type: string
+      description: SoftwareVersion.alias (String!)
+      on_null: preserve
+    release_date:
+      type: date
+      description: SoftwareVersion.release_date (Date)
+      on_null: preserve
+    end_of_support_date:
+      type: date
+      description: SoftwareVersion.end_of_support_date (Date)
+      on_null: preserve
+    documentation_url:
+      type: string
+      description: SoftwareVersion.documentation_url (String!)
+      on_null: preserve
+    long_term_support:
+      type: boolean
+      description: SoftwareVersion.long_term_support (Boolean!)
+      on_null: preserve
+    pre_release:
+      type: boolean
+      description: SoftwareVersion.pre_release (Boolean!)
+      on_null: preserve
+virtual_chassis:
+  labels:
+  - VirtualChassis
+  domain: dcim
+  description: Nautobot 3.0.11 dcim.virtualchassis. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: dcim.virtualchassis
+  properties:
+    name:
+      type: string
+      description: VirtualChassis.name (String!)
+      on_null: preserve
+    domain:
+      type: string
+      description: VirtualChassis.domain (String!)
+      on_null: preserve
+virtual_device_context:
+  labels:
+  - VirtualDeviceContext
+  domain: dcim
+  description: Nautobot 3.0.11 dcim.virtualdevicecontext. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: dcim.virtualdevicecontext
+  properties:
+    name:
+      type: string
+      description: VirtualDeviceContext.name (String!)
+      on_null: preserve
+    identifier:
+      type: integer
+      description: VirtualDeviceContext.identifier (Int)
+      on_null: preserve

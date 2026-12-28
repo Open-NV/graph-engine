@@ -1,0 +1,7 @@
+query ReadVLANLocationAssignment($limit: Int!, $offset: Int!) {
+  vlan_location_assignments(limit: $limit, offset: $offset) {
+    id
+    vlan { id }
+    location { id }
+  }
+}

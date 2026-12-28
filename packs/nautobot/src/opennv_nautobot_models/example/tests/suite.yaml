@@ -1,0 +1,94 @@
+apiVersion: graphmodel-tests/v1alpha1
+kind: GraphTestSuite
+metadata:
+  name: paths
+  description: Cross-domain path checks for synthetic data.
+model: project.yaml
+datasets:
+  full: tests/dataset.yaml
+cases:
+- id: service
+  dataset: full
+  profiles:
+  - offline
+  expect:
+    outcome: success
+    graph:
+      path: tests/expected.json
+      match: exact
+    model_conformance: required
+    assertions:
+    - kind: path_exists
+      from:
+        node: nb_dcim::interface
+        source: nautobot
+        identity:
+          id: 00000000-0000-4000-8000-000000000004
+      to:
+        node: nb_dcim::interface
+        source: nautobot
+        identity:
+          id: 00000000-0000-4000-8000-000000000003
+      via:
+      - relationship: nb_dcim::interface__cable
+        direction: out
+      - relationship: nb_dcim::interface__cable
+        direction: in
+      exists: true
+    - kind: path_exists
+      from:
+        node: company::wide_ip
+        source: nautobot
+        identity:
+          id: 00000000-0000-4000-8000-000000000013
+      to:
+        node: company::application
+        source: nautobot
+        identity:
+          id: 00000000-0000-4000-8000-000000000011
+      via:
+      - relationship: company::selects
+        direction: out
+      - relationship: nb_load_balancers::virtual_server__load_balancer_pool
+        direction: out
+      - relationship: nb_load_balancers::load_balancer_pool_member__load_balancer_pool
+        direction: out
+      - relationship: company::uses_member
+        direction: in
+      - relationship: company::instance_of
+        direction: out
+      exists: true
+    - kind: path_exists
+      from:
+        node: nb_load_balancers::load_balancer_pool_member
+        source: nautobot
+        identity:
+          id: 00000000-0000-4000-8000-000000000010
+      to:
+        node: nb_ipam::ip_address
+        source: nautobot
+        identity:
+          id: 00000000-0000-4000-8000-00000000000b
+      via:
+      - relationship: nb_links::load_balancer_pool_member__ip_address
+        direction: out
+      exists: false
+    - kind: path_exists
+      from:
+        node: company::neighbor
+        source: nautobot
+        identity:
+          id: 00000000-0000-4000-8000-000000000015
+      to:
+        node: nb_dcim::interface
+        source: nautobot
+        identity:
+          id: 00000000-0000-4000-8000-000000000003
+      via:
+      - relationship: company::resolved_to
+        direction: out
+      - relationship: company::binds
+        direction: in
+      - relationship: company::on_nic
+        direction: out
+      exists: true

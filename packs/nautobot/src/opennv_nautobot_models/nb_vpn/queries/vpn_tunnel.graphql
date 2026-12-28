@@ -1,0 +1,16 @@
+query ReadVPNTunnel($limit: Int!, $offset: Int!) {
+  vpn_tunnels(limit: $limit, offset: $offset) {
+    id
+    name
+    tunnel_id
+    vpn_profile { id }
+    vpn { id }
+    role { id }
+    status { id }
+    encapsulation
+    endpoint_a { id }
+    endpoint_z { id }
+    tenant { id }
+    tags { id }
+  }
+}

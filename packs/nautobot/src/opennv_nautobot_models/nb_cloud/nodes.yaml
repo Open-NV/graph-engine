@@ -1,0 +1,70 @@
+cloud_account:
+  labels:
+  - CloudAccount
+  domain: cloud
+  description: Nautobot 3.0.11 cloud.cloudaccount. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: cloud.cloudaccount
+  properties:
+    name:
+      type: string
+      description: CloudAccount.name (String!)
+      on_null: preserve
+cloud_network:
+  labels:
+  - CloudNetwork
+  domain: cloud
+  description: Nautobot 3.0.11 cloud.cloudnetwork. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: cloud.cloudnetwork
+  properties:
+    name:
+      type: string
+      description: CloudNetwork.name (String!)
+      on_null: preserve
+cloud_network_prefix_assignment:
+  labels:
+  - CloudNetworkPrefixAssignment
+  domain: cloud
+  description: Nautobot 3.0.11 cloud.cloudnetworkprefixassignment. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: cloud.cloudnetworkprefixassignment
+  properties: {}
+cloud_resource_type:
+  labels:
+  - CloudResourceType
+  domain: cloud
+  description: Nautobot 3.0.11 cloud.cloudresourcetype. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: cloud.cloudresourcetype
+  properties:
+    name:
+      type: string
+      description: CloudResourceType.name (String!)
+      on_null: preserve
+cloud_service:
+  labels:
+  - CloudService
+  domain: cloud
+  description: Nautobot 3.0.11 cloud.cloudservice. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: cloud.cloudservice
+  properties:
+    name:
+      type: string
+      description: CloudService.name (String!)
+      on_null: preserve
+cloud_service_network_assignment:
+  labels:
+  - CloudServiceNetworkAssignment
+  domain: cloud
+  description: Nautobot 3.0.11 cloud.cloudservicenetworkassignment. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: cloud.cloudservicenetworkassignment
+  properties: {}

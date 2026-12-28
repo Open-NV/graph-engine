@@ -1,0 +1,62 @@
+apiVersion: graphmodel-module/v1alpha1
+kind: GraphModule
+metadata:
+  id: nb_vpn
+  version: 0.1.0
+  description: Nautobot 3.0.11 vpn projection
+requires:
+  engine: '>=0.1.0a8,<0.2'
+  modules: {}
+  sources:
+  - nautobot
+exports:
+  nodes:
+  - vpn
+  - vpn_phase1_policy
+  - vpn_phase2_policy
+  - vpn_profile
+  - vpn_profile_phase1_policy_assignment
+  - vpn_profile_phase2_policy_assignment
+  - vpn_tunnel
+  - vpn_tunnel_endpoint
+  datasets:
+  - vpn
+  - vpn_phase1_policy
+  - vpn_phase2_policy
+  - vpn_profile
+  - vpn_profile_phase1_policy_assignment
+  - vpn_profile_phase2_policy_assignment
+  - vpn_tunnel
+  - vpn_tunnel_endpoint
+  relationships:
+  - vpn__vpn_profile
+  - vpn_profile_phase1_policy_assignment__vpn_phase1_policy
+  - vpn_profile_phase1_policy_assignment__vpn_profile
+  - vpn_profile_phase2_policy_assignment__vpn_phase2_policy
+  - vpn_profile_phase2_policy_assignment__vpn_profile
+  - vpn_tunnel__endpoint_a
+  - vpn_tunnel__endpoint_z
+  - vpn_tunnel__vpn
+  - vpn_tunnel__vpn_profile
+  - vpn_tunnel_endpoint__vpn_profile
+files:
+  nodes:
+  - nodes.yaml
+  mappings:
+  - mappings.yaml
+  relationships:
+  - relationships.yaml
+  datasets:
+  - datasets.yaml
+  views:
+  - views.yaml
+extension_points:
+  node_properties:
+  - vpn
+  - vpn_phase1_policy
+  - vpn_phase2_policy
+  - vpn_profile
+  - vpn_profile_phase1_policy_assignment
+  - vpn_profile_phase2_policy_assignment
+  - vpn_tunnel
+  - vpn_tunnel_endpoint

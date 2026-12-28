@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0a8 and opennv-nautobot-models 0.1.0a1
+
+- Ship a separate data wheel for Nautobot 3.0.11 with synthetic app and outcome tests.
+- Initialize stock or example projects and plan or apply offline pack upgrades.
+- Test both distributions in CI and publish independently from reviewed main.
+
 ## 0.1.0a7 (first public alpha candidate)
 
 - Prepare a pip-installable evaluation release with verified GitHub assets and

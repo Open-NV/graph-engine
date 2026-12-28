@@ -1,0 +1,49 @@
+apiVersion: graphmodel-module/v1alpha1
+kind: GraphModule
+metadata:
+  id: nb_virtualization
+  version: 0.1.0
+  description: Nautobot 3.0.11 virtualization projection
+requires:
+  engine: '>=0.1.0a8,<0.2'
+  modules: {}
+  sources:
+  - nautobot
+exports:
+  nodes:
+  - cluster
+  - cluster_group
+  - cluster_type
+  - virtual_machine
+  - vm_interface
+  datasets:
+  - cluster
+  - cluster_group
+  - cluster_type
+  - virtual_machine
+  - vm_interface
+  relationships:
+  - cluster__cluster_group
+  - cluster__cluster_type
+  - virtual_machine__cluster
+  - vm_interface__bridge
+  - vm_interface__parent_interface
+  - vm_interface__virtual_machine
+files:
+  nodes:
+  - nodes.yaml
+  mappings:
+  - mappings.yaml
+  relationships:
+  - relationships.yaml
+  datasets:
+  - datasets.yaml
+  views:
+  - views.yaml
+extension_points:
+  node_properties:
+  - cluster
+  - cluster_group
+  - cluster_type
+  - virtual_machine
+  - vm_interface

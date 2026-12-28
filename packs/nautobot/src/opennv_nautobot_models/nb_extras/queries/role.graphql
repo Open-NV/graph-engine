@@ -1,0 +1,8 @@
+query ReadRole($limit: Int!, $offset: Int!) {
+  roles(limit: $limit, offset: $offset) {
+    id
+    name
+    color
+    weight
+  }
+}

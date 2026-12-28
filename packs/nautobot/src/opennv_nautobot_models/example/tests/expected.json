@@ -1,0 +1,485 @@
+{
+  "apiVersion": "graphmodel-tests/v1alpha1",
+  "kind": "ExpectedGraph",
+  "nodes": [
+    {
+      "ref": "server",
+      "node": "nb_dcim::device",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000001"
+      },
+      "labels": [
+        "Device"
+      ],
+      "properties": {
+        "name": "server01"
+      }
+    },
+    {
+      "ref": "switch",
+      "node": "nb_dcim::device",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000002"
+      },
+      "labels": [
+        "Device"
+      ],
+      "properties": {
+        "name": "switch01"
+      }
+    },
+    {
+      "ref": "nic",
+      "node": "nb_dcim::interface",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000003"
+      },
+      "labels": [
+        "Interface"
+      ],
+      "properties": {
+        "name": "eth0",
+        "company_nic_id": "NIC1"
+      }
+    },
+    {
+      "ref": "port",
+      "node": "nb_dcim::interface",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000004"
+      },
+      "labels": [
+        "Interface"
+      ],
+      "properties": {
+        "name": "Ethernet1"
+      }
+    },
+    {
+      "ref": "wire",
+      "node": "nb_dcim::cable",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000005"
+      },
+      "labels": [
+        "Cable"
+      ],
+      "properties": {
+        "label": "C01"
+      }
+    },
+    {
+      "ref": "prod",
+      "node": "nb_ipam::namespace",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000006"
+      },
+      "labels": [
+        "Namespace"
+      ],
+      "properties": {
+        "name": "prod"
+      }
+    },
+    {
+      "ref": "prod_range",
+      "node": "nb_ipam::prefix",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000008"
+      },
+      "labels": [
+        "Prefix"
+      ],
+      "properties": {
+        "prefix": "192.0.2.0/24"
+      }
+    },
+    {
+      "ref": "prod_addr",
+      "node": "nb_ipam::ip_address",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-00000000000a"
+      },
+      "labels": [
+        "IPAddress"
+      ],
+      "properties": {
+        "address": "192.0.2.1/24"
+      }
+    },
+    {
+      "ref": "uat",
+      "node": "nb_ipam::namespace",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000007"
+      },
+      "labels": [
+        "Namespace"
+      ],
+      "properties": {
+        "name": "uat"
+      }
+    },
+    {
+      "ref": "uat_range",
+      "node": "nb_ipam::prefix",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000009"
+      },
+      "labels": [
+        "Prefix"
+      ],
+      "properties": {
+        "prefix": "192.0.2.0/24"
+      }
+    },
+    {
+      "ref": "uat_addr",
+      "node": "nb_ipam::ip_address",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-00000000000b"
+      },
+      "labels": [
+        "IPAddress"
+      ],
+      "properties": {
+        "address": "192.0.2.1/24"
+      }
+    },
+    {
+      "ref": "vip",
+      "node": "nb_ipam::ip_address",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-00000000000c"
+      },
+      "labels": [
+        "IPAddress"
+      ],
+      "properties": {
+        "address": "192.0.2.254/24"
+      }
+    },
+    {
+      "ref": "assign",
+      "node": "nb_ipam::ip_address_to_interface",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-00000000000d"
+      },
+      "labels": [
+        "IPAddressToInterface"
+      ],
+      "properties": {
+        "is_primary": true
+      }
+    },
+    {
+      "ref": "listener",
+      "node": "nb_load_balancers::virtual_server",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-00000000000e"
+      },
+      "labels": [
+        "VirtualServer"
+      ],
+      "properties": {
+        "name": "web",
+        "port": 443,
+        "protocol": "HTTPS"
+      }
+    },
+    {
+      "ref": "pool",
+      "node": "nb_load_balancers::load_balancer_pool",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-00000000000f"
+      },
+      "labels": [
+        "LoadBalancerPool"
+      ],
+      "properties": {
+        "name": "backend"
+      }
+    },
+    {
+      "ref": "member",
+      "node": "nb_load_balancers::load_balancer_pool_member",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000010"
+      },
+      "labels": [
+        "LoadBalancerPoolMember"
+      ],
+      "properties": {
+        "port": 8443
+      }
+    },
+    {
+      "ref": "app",
+      "node": "company::application",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000011"
+      },
+      "labels": [
+        "Application"
+      ],
+      "properties": {
+        "csi": "CSI-101",
+        "name": "Orders"
+      }
+    },
+    {
+      "ref": "deploy",
+      "node": "company::deployment",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000012"
+      },
+      "labels": [
+        "ApplicationDeployment"
+      ],
+      "properties": {
+        "environment": "prod"
+      }
+    },
+    {
+      "ref": "dns",
+      "node": "company::wide_ip",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000013"
+      },
+      "labels": [
+        "WideIP"
+      ],
+      "properties": {
+        "fqdn": "orders.example.org"
+      }
+    },
+    {
+      "ref": "binding",
+      "node": "company::binding",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000014"
+      },
+      "labels": [
+        "InterfaceMACAssignment"
+      ],
+      "properties": {}
+    },
+    {
+      "ref": "obs",
+      "node": "company::neighbor",
+      "source": "nautobot",
+      "identity": {
+        "id": "00000000-0000-4000-8000-000000000015"
+      },
+      "labels": [
+        "NeighborObservation"
+      ],
+      "properties": {
+        "seen_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "ref": "mac",
+      "node": "company::mac",
+      "identity": {
+        "address": "02:00:00:00:00:ab"
+      },
+      "labels": [
+        "MACAddress"
+      ],
+      "properties": {
+        "address": "02:00:00:00:00:ab"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "relationship": "nb_dcim::interface__device",
+      "from": "server",
+      "to": "nic",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "nb_dcim::interface__cable",
+      "from": "nic",
+      "to": "wire",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "nb_dcim::interface__device",
+      "from": "switch",
+      "to": "port",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "nb_dcim::interface__cable",
+      "from": "port",
+      "to": "wire",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "nb_ipam::ip_address__parent",
+      "from": "prod_addr",
+      "to": "prod_range",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "nb_ipam::prefix__namespace",
+      "from": "prod_range",
+      "to": "prod",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "nb_ipam::ip_address__parent",
+      "from": "uat_addr",
+      "to": "uat_range",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "nb_ipam::prefix__namespace",
+      "from": "uat_range",
+      "to": "uat",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "nb_ipam::ip_address__parent",
+      "from": "vip",
+      "to": "prod_range",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "nb_links::ip_address_to_interface__interface",
+      "from": "nic",
+      "to": "assign",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "nb_ipam::ip_address_to_interface__ip_address",
+      "from": "assign",
+      "to": "prod_addr",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "nb_links::virtual_server__vip",
+      "from": "listener",
+      "to": "vip",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "nb_load_balancers::virtual_server__load_balancer_pool",
+      "from": "listener",
+      "to": "pool",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "nb_load_balancers::load_balancer_pool_member__load_balancer_pool",
+      "from": "pool",
+      "to": "member",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "nb_links::load_balancer_pool_member__ip_address",
+      "from": "member",
+      "to": "prod_addr",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "company::instance_of",
+      "from": "deploy",
+      "to": "app",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "company::runs_on",
+      "from": "deploy",
+      "to": "server",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "company::uses_member",
+      "from": "deploy",
+      "to": "member",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "company::selects",
+      "from": "dns",
+      "to": "listener",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "company::binds",
+      "from": "binding",
+      "to": "mac",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "company::on_nic",
+      "from": "binding",
+      "to": "nic",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "company::resolved_to",
+      "from": "obs",
+      "to": "mac",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "company::observed_on",
+      "from": "obs",
+      "to": "port",
+      "identity": {},
+      "properties": {}
+    },
+    {
+      "relationship": "company::for_ip",
+      "from": "obs",
+      "to": "prod_addr",
+      "identity": {},
+      "properties": {}
+    }
+  ]
+}

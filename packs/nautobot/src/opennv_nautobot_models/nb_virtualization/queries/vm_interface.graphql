@@ -1,0 +1,19 @@
+query ReadVMInterface($limit: Int!, $offset: Int!) {
+  vm_interfaces(limit: $limit, offset: $offset) {
+    id
+    status { id }
+    enabled
+    mac_address
+    mtu
+    role { id }
+    mode
+    parent_interface { id }
+    bridge { id }
+    virtual_machine { id }
+    name
+    untagged_vlan { id }
+    vrf { id }
+    tags { id }
+    tagged_vlans { id }
+  }
+}

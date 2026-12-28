@@ -15,19 +15,33 @@ Live Nautobot access and production deployment remain planned. See [compiler and
 
 Use Python 3.11 or newer in a fresh virtual environment. Check the
 [release notes](https://github.com/Open-NV/graph-engine/releases) for the
-published files. To install version `0.1.0a7` from PyPI once available, run
+published files. To install version `0.1.0a8` from PyPI once available, run
 
 ```sh
-python -m pip install "opennv-graph-engine==0.1.0a7"
+python -m pip install "opennv-graph-engine==0.1.0a8"
 graph-engine doctor
 graph-engine demo-check
 ```
 
 For the desktop prototype, documentation builder and disposable database tests,
-install `"opennv-graph-engine[ui,docs,neo4j]==0.1.0a7"` instead. Run
+install `"opennv-graph-engine[ui,docs,neo4j]==0.1.0a8"` instead. Run
 `graph-engine ui --target dev` on a desktop. The database tests require
 a local Docker engine on Linux or macOS. Keep workplace data in a separate
 private workspace. Use only synthetic data for public issues and examples.
+
+## Nautobot 3.0.11 model
+
+Install the separately versioned data pack to explore 103 standard node
+definitions, then create an offline workspace. Use a new directory each time.
+
+```sh
+python -m pip install "opennv-nautobot-models==0.1.0a1"
+graph-engine init --pack nautobot --output inventory
+graph-engine init --pack nautobot --example --output sandbox
+graph-engine test --model sandbox/project.yaml --suite tests/suite.yaml --locked
+```
+
+See [private extensions, diagrams and upgrades](https://github.com/Open-NV/graph-engine/blob/main/docs/nautobot-pack.md).
 
 ## Local installation
 

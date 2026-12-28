@@ -1,0 +1,8 @@
+query ReadInterfaceRedundancyGroupAssociation($limit: Int!, $offset: Int!) {
+  interface_redundancy_group_associations(limit: $limit, offset: $offset) {
+    id
+    interface_redundancy_group { id }
+    interface { id }
+    priority
+  }
+}

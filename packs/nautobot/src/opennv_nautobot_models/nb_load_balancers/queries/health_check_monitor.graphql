@@ -1,0 +1,13 @@
+query ReadHealthCheckMonitor($limit: Int!, $offset: Int!) {
+  health_check_monitors(limit: $limit, offset: $offset) {
+    id
+    name
+    interval
+    retry
+    timeout
+    port
+    health_check_type
+    tenant { id }
+    tags { id }
+  }
+}

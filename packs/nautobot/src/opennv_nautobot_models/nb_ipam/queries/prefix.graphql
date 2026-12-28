@@ -1,0 +1,20 @@
+query ReadPrefix($limit: Int!, $offset: Int!) {
+  prefixes(limit: $limit, offset: $offset) {
+    id
+    network
+    broadcast
+    prefix_length
+    type
+    status { id }
+    role { id }
+    parent { id }
+    ip_version
+    namespace { id }
+    tenant { id }
+    vlan { id }
+    rir { id }
+    date_allocated
+    tags { id }
+    prefix
+  }
+}

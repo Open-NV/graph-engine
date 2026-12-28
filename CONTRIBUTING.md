@@ -26,6 +26,10 @@ outside the source checkout and `graph-engine doctor` / `graph-engine demo-check
 The CI packaging job exercises this boundary. Live systems are not required for
 the scaffold tests. Do not substitute production data for synthetic fixtures.
 
+To exercise the pack, build the engine and pack separately with `python -m build`
+and `python -m build packs/nautobot`. Install both wheels together in a clean
+environment and run tools/smoke_pack.py from outside the checkout.
+
 ## Changes and decisions
 
 Use focused branches and pull requests against `main`. Describe the trigger,
@@ -46,8 +50,8 @@ inspect the same commit independently using the files in `.agents/`. The writer
 records the disposition of findings and reruns relevant checks after fixes.
 Reviews of stale commits cannot stand in for review of modified code.
 
-The human maintainer merges after CI and both advisory reviews are satisfactory,
-or records a justified exception. These review reports are not automatically
+The maintainer can delegate merge and release in the original task after CI
+and both advisory reviews pass. No separate comment or approval is needed. These review reports are not automatically
 enforced GitHub approvals. Automatic reviewer providers are not configured yet.
 See [AI review operation](docs/contributing/ai-review.md) for account choices.
 

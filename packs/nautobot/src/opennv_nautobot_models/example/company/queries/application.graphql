@@ -1,0 +1,7 @@
+query ExampleApplication($limit: Int!, $offset: Int!) {
+  applications(limit: $limit, offset: $offset) {
+    id
+    csi
+    name
+  }
+}

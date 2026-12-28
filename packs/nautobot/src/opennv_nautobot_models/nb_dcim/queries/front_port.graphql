@@ -1,0 +1,14 @@
+query ReadFrontPort($limit: Int!, $offset: Int!) {
+  front_ports(limit: $limit, offset: $offset) {
+    id
+    name
+    label
+    device { id }
+    module { id }
+    cable { id }
+    type
+    rear_port { id }
+    rear_port_position
+    tags { id }
+  }
+}

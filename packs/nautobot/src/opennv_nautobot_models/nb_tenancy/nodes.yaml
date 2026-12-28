@@ -1,0 +1,26 @@
+tenant:
+  labels:
+  - Tenant
+  domain: tenancy
+  description: Nautobot 3.0.11 tenancy.tenant. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: tenancy.tenant
+  properties:
+    name:
+      type: string
+      description: Tenant.name (String!)
+      on_null: preserve
+tenant_group:
+  labels:
+  - TenantGroup
+  domain: tenancy
+  description: Nautobot 3.0.11 tenancy.tenantgroup. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: tenancy.tenantgroup
+  properties:
+    name:
+      type: string
+      description: TenantGroup.name (String!)
+      on_null: preserve

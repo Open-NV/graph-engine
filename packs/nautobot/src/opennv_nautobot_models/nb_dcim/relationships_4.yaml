@@ -1,0 +1,224 @@
+rack__location:
+  type: AT_LOCATION
+  from: nb_dcim::rack
+  to: nb_dcim::location
+  description: dcim.rack.location references dcim.location.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+rack__rack_group:
+  type: HAS_RACK_GROUP
+  from: nb_dcim::rack
+  to: nb_dcim::rack_group
+  description: dcim.rack.rack_group references dcim.rackgroup.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+rack_group__parent:
+  type: CHILD_OF
+  from: nb_dcim::rack_group
+  to: nb_dcim::rack_group
+  description: dcim.rackgroup.parent references dcim.rackgroup.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+rack_group__location:
+  type: AT_LOCATION
+  from: nb_dcim::rack_group
+  to: nb_dcim::location
+  description: dcim.rackgroup.location references dcim.location.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+rack_reservation__rack:
+  type: HAS_RACK
+  from: nb_dcim::rack_reservation
+  to: nb_dcim::rack
+  description: dcim.rackreservation.rack references dcim.rack.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+rear_port__device:
+  type: HAS_REAR_PORT
+  from: nb_dcim::device
+  to: nb_dcim::rear_port
+  description: dcim.rearport.device references dcim.device.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: 1
+  properties: {}
+rear_port__module:
+  type: HAS_MODULE
+  from: nb_dcim::rear_port
+  to: nb_dcim::module
+  description: dcim.rearport.module references dcim.module.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+rear_port__cable:
+  type: TERMINATES_ON
+  from: nb_dcim::rear_port
+  to: nb_dcim::cable
+  description: dcim.rearport.cable references dcim.cable.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+rear_port_template__device_type:
+  type: HAS_DEVICE_TYPE
+  from: nb_dcim::rear_port_template
+  to: nb_dcim::device_type
+  description: dcim.rearporttemplate.device_type references dcim.devicetype.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+rear_port_template__module_type:
+  type: HAS_MODULE_TYPE
+  from: nb_dcim::rear_port_template
+  to: nb_dcim::module_type
+  description: dcim.rearporttemplate.module_type references dcim.moduletype.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+software_image_file__software_version:
+  type: USES_SOFTWARE
+  from: nb_dcim::software_image_file
+  to: nb_dcim::software_version
+  description: dcim.softwareimagefile.software_version references dcim.softwareversion.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+software_version__platform:
+  type: USES_PLATFORM
+  from: nb_dcim::software_version
+  to: nb_dcim::platform
+  description: dcim.softwareversion.platform references dcim.platform.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_chassis__master:
+  type: HAS_MASTER
+  from: nb_dcim::virtual_chassis
+  to: nb_dcim::device
+  description: dcim.virtualchassis.master references dcim.device.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_device_context__device:
+  type: HAS_DEVICE
+  from: nb_dcim::virtual_device_context
+  to: nb_dcim::device
+  description: dcim.virtualdevicecontext.device references dcim.device.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}

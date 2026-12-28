@@ -1,0 +1,17 @@
+query ReadIPAddress($limit: Int!, $offset: Int!) {
+  ip_addresses(limit: $limit, offset: $offset) {
+    id
+    host
+    mask_length
+    type
+    status { id }
+    role { id }
+    parent { id }
+    ip_version
+    tenant { id }
+    nat_inside { id }
+    dns_name
+    tags { id }
+    address
+  }
+}

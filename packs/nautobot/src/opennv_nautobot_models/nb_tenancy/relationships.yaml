@@ -1,0 +1,32 @@
+tenant__tenant_group:
+  type: IN_TENANT_GROUP
+  from: nb_tenancy::tenant
+  to: nb_tenancy::tenant_group
+  description: tenancy.tenant.tenant_group references tenancy.tenantgroup.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+tenant_group__parent:
+  type: CHILD_OF
+  from: nb_tenancy::tenant_group
+  to: nb_tenancy::tenant_group
+  description: tenancy.tenantgroup.parent references tenancy.tenantgroup.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}

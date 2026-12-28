@@ -1,0 +1,14 @@
+query ReadController($limit: Int!, $offset: Int!) {
+  controllers(limit: $limit, offset: $offset) {
+    id
+    name
+    status { id }
+    location { id }
+    platform { id }
+    role { id }
+    tenant { id }
+    controller_device { id }
+    controller_device_redundancy_group { id }
+    tags { id }
+  }
+}

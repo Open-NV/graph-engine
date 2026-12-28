@@ -1,0 +1,44 @@
+role:
+  dataset: role
+  nodes:
+    entity:
+      node: role
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        color:
+          path: row.color
+        weight:
+          path: row.weight
+  relationships: {}
+status:
+  dataset: status
+  nodes:
+    entity:
+      node: status
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        color:
+          path: row.color
+  relationships: {}
+tag:
+  dataset: tag
+  nodes:
+    entity:
+      node: tag
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        color:
+          path: row.color
+  relationships: {}

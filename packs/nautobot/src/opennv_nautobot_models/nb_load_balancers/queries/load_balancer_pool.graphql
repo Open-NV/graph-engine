@@ -1,0 +1,10 @@
+query ReadLoadBalancerPool($limit: Int!, $offset: Int!) {
+  load_balancer_pools(limit: $limit, offset: $offset) {
+    id
+    name
+    load_balancing_algorithm
+    health_check_monitor { id }
+    tenant { id }
+    tags { id }
+  }
+}

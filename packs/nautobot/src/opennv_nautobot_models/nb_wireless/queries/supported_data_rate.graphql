@@ -1,0 +1,9 @@
+query ReadSupportedDataRate($limit: Int!, $offset: Int!) {
+  supported_data_rates(limit: $limit, offset: $offset) {
+    id
+    standard
+    rate
+    mcs_index
+    tags { id }
+  }
+}

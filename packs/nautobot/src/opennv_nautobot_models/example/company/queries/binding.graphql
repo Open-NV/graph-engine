@@ -1,0 +1,8 @@
+query ExampleBinding($limit: Int!, $offset: Int!) {
+  interface_mac_assignments(limit: $limit, offset: $offset) {
+    id
+    nic_id
+    address
+    interface { id }
+  }
+}

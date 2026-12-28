@@ -1,0 +1,11 @@
+query ReadCluster($limit: Int!, $offset: Int!) {
+  clusters(limit: $limit, offset: $offset) {
+    id
+    name
+    cluster_type { id }
+    cluster_group { id }
+    tenant { id }
+    location { id }
+    tags { id }
+  }
+}

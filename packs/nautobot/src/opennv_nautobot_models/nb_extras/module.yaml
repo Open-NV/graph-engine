@@ -1,0 +1,32 @@
+apiVersion: graphmodel-module/v1alpha1
+kind: GraphModule
+metadata:
+  id: nb_extras
+  version: 0.1.0
+  description: Nautobot 3.0.11 extras projection
+requires:
+  engine: '>=0.1.0a8,<0.2'
+  modules: {}
+  sources:
+  - nautobot
+exports:
+  nodes:
+  - role
+  - status
+  - tag
+  datasets:
+  - role
+  - status
+  - tag
+files:
+  nodes:
+  - nodes.yaml
+  mappings:
+  - mappings.yaml
+  datasets:
+  - datasets.yaml
+extension_points:
+  node_properties:
+  - role
+  - status
+  - tag

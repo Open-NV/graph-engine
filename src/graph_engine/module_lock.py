@@ -145,14 +145,14 @@ class CachedReader(Reader):
         return read_blob(self.blobs, self.cache, self.entries[name], self.origin)
 
 
-def locked_loader(project, cache, lockfile=None):
+def locked_loader(project, cache, lockfile=None, *, upgrade=False):
     loader = Loader(project)
     lock_reader = Reader()
     selected = lockfile or loader.document.data.get("lockfile", "model-lock.yaml")
     document = lock_reader.document(loader.root, str(selected), loader.document, ("lockfile",))
     structural(document, validator("GraphModelLock"))
     lock = document.data
-    if lock["resolver_version"] != __version__:
+    if not upgrade and lock["resolver_version"] != __version__:
         document.fail(
             "LOCK_ENGINE_MISMATCH",
             ("resolver_version",),

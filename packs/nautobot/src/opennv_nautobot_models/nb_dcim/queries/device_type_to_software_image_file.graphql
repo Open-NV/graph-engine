@@ -1,0 +1,7 @@
+query ReadDeviceTypeToSoftwareImageFile($limit: Int!, $offset: Int!) {
+  device_type_to_software_image_file_mappings(limit: $limit, offset: $offset) {
+    id
+    device_type { id }
+    software_image_file { id }
+  }
+}

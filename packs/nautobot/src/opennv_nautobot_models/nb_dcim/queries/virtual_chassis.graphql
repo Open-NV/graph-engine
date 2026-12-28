@@ -1,0 +1,9 @@
+query ReadVirtualChassis($limit: Int!, $offset: Int!) {
+  virtual_chassis(limit: $limit, offset: $offset) {
+    id
+    master { id }
+    name
+    domain
+    tags { id }
+  }
+}

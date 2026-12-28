@@ -1,0 +1,25 @@
+vpn_internal:
+  title: Vpn internal references
+  description: Vpn internal references. Selected relationships only.
+  nodes:
+  - nb_vpn::vpn
+  - nb_vpn::vpn_phase1_policy
+  - nb_vpn::vpn_phase2_policy
+  - nb_vpn::vpn_profile
+  - nb_vpn::vpn_profile_phase1_policy_assignment
+  - nb_vpn::vpn_profile_phase2_policy_assignment
+  - nb_vpn::vpn_tunnel
+  - nb_vpn::vpn_tunnel_endpoint
+  relationships:
+  - nb_vpn::vpn__vpn_profile
+  - nb_vpn::vpn_profile_phase1_policy_assignment__vpn_profile
+  - nb_vpn::vpn_profile_phase1_policy_assignment__vpn_phase1_policy
+  - nb_vpn::vpn_profile_phase2_policy_assignment__vpn_profile
+  - nb_vpn::vpn_profile_phase2_policy_assignment__vpn_phase2_policy
+  - nb_vpn::vpn_tunnel__vpn_profile
+  - nb_vpn::vpn_tunnel__vpn
+  - nb_vpn::vpn_tunnel__endpoint_a
+  - nb_vpn::vpn_tunnel__endpoint_z
+  - nb_vpn::vpn_tunnel_endpoint__vpn_profile
+  direction: LR
+  max_nodes: 40

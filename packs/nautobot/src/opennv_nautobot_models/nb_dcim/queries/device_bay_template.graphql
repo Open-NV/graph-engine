@@ -1,0 +1,8 @@
+query ReadDeviceBayTemplate($limit: Int!, $offset: Int!) {
+  device_bay_templates(limit: $limit, offset: $offset) {
+    id
+    device_type { id }
+    name
+    label
+  }
+}

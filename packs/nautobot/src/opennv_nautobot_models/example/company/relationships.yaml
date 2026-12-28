@@ -1,0 +1,144 @@
+instance_of:
+  type: INSTANCE_OF
+  from: company::deployment
+  to: company::application
+  description: Deployment to business identifier owner
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 1
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+runs_on:
+  type: RUNS_ON
+  from: company::deployment
+  to: nb_dcim::device
+  description: Explicit deployment host by UUID
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 1
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+uses_member:
+  type: USES_MEMBER
+  from: company::deployment
+  to: nb_load_balancers::load_balancer_pool_member
+  description: Authoritative service assignment, never inferred by matching addresses
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 1
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+selects:
+  type: SELECTS
+  from: company::wide_ip
+  to: nb_load_balancers::virtual_server
+  description: Simplified direct global DNS policy selection
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+on_nic:
+  type: ON_NIC
+  from: company::binding
+  to: nb_dcim::interface
+  description: The device interface is the physical NIC
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 1
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+binds:
+  type: BINDS
+  from: company::binding
+  to: company::mac
+  description: Configured MAC value
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 1
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+observed_on:
+  type: OBSERVED_ON
+  from: company::neighbor
+  to: nb_dcim::interface
+  description: Observer, not necessarily endpoint
+  fact: observed
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 1
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+for_ip:
+  type: FOR_IP
+  from: company::neighbor
+  to: nb_ipam::ip_address
+  description: Neighbor IP by scoped source UUID
+  fact: observed
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 1
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+resolved_to:
+  type: RESOLVED_TO
+  from: company::neighbor
+  to: company::mac
+  description: Neighbor MAC observation
+  fact: observed
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 1
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}

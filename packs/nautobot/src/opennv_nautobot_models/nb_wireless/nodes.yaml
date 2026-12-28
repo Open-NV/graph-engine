@@ -1,0 +1,107 @@
+controller_managed_device_group_radio_profile_assignment:
+  labels:
+  - ControllerManagedDeviceGroupRadioProfileAssignment
+  domain: wireless
+  description: Nautobot 3.0.11 wireless.controllermanageddevicegroupradioprofileassignment. Source UUID in
+    instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: wireless.controllermanageddevicegroupradioprofileassignment
+  properties: {}
+controller_managed_device_group_wireless_network_assignment:
+  labels:
+  - ControllerManagedDeviceGroupWirelessNetworkAssignment
+  domain: wireless
+  description: Nautobot 3.0.11 wireless.controllermanageddevicegroupwirelessnetworkassignment. Source UUID
+    in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: wireless.controllermanageddevicegroupwirelessnetworkassignment
+  properties: {}
+radio_profile:
+  labels:
+  - RadioProfile
+  domain: wireless
+  description: Nautobot 3.0.11 wireless.radioprofile. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: wireless.radioprofile
+  properties:
+    name:
+      type: string
+      description: RadioProfile.name (String!)
+      on_null: preserve
+    frequency:
+      type: string
+      description: RadioProfile.frequency (WirelessRadioProfileFrequencyChoices)
+      on_null: preserve
+    tx_power_min:
+      type: integer
+      description: RadioProfile.tx_power_min (Int)
+      on_null: preserve
+    tx_power_max:
+      type: integer
+      description: RadioProfile.tx_power_max (Int)
+      on_null: preserve
+    regulatory_domain:
+      type: string
+      description: RadioProfile.regulatory_domain (WirelessRadioProfileRegulatoryDomainChoices!)
+      on_null: preserve
+    rx_power_min:
+      type: integer
+      description: RadioProfile.rx_power_min (Int)
+      on_null: preserve
+supported_data_rate:
+  labels:
+  - SupportedDataRate
+  domain: wireless
+  description: Nautobot 3.0.11 wireless.supporteddatarate. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: wireless.supporteddatarate
+  properties:
+    standard:
+      type: string
+      description: SupportedDataRate.standard (WirelessSupportedDataRateStandardChoices!)
+      on_null: preserve
+    rate:
+      type: integer
+      description: SupportedDataRate.rate (Int!)
+      on_null: preserve
+    mcs_index:
+      type: integer
+      description: SupportedDataRate.mcs_index (Int)
+      on_null: preserve
+wireless_network:
+  labels:
+  - WirelessNetwork
+  domain: wireless
+  description: Nautobot 3.0.11 wireless.wirelessnetwork. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: wireless.wirelessnetwork
+  properties:
+    name:
+      type: string
+      description: WirelessNetwork.name (String!)
+      on_null: preserve
+    ssid:
+      type: string
+      description: WirelessNetwork.ssid (String!)
+      on_null: preserve
+    mode:
+      type: string
+      description: WirelessNetwork.mode (WirelessWirelessNetworkModeChoices!)
+      on_null: preserve
+    enabled:
+      type: boolean
+      description: WirelessNetwork.enabled (Boolean!)
+      on_null: preserve
+    authentication:
+      type: string
+      description: WirelessNetwork.authentication (WirelessWirelessNetworkAuthenticationChoices!)
+      on_null: preserve
+    hidden:
+      type: boolean
+      description: WirelessNetwork.hidden (Boolean!)
+      on_null: preserve

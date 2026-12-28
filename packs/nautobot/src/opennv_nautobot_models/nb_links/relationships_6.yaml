@@ -1,0 +1,338 @@
+vpn_profile__tenant:
+  type: BELONGS_TO
+  from: nb_vpn::vpn_profile
+  to: nb_tenancy::tenant
+  description: vpn.vpnprofile.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_profile__tags:
+  type: TAGGED_WITH
+  from: nb_vpn::vpn_profile
+  to: nb_extras::tag
+  description: vpn.vpnprofile.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_tunnel__role:
+  type: HAS_ROLE
+  from: nb_vpn::vpn_tunnel
+  to: nb_extras::role
+  description: vpn.vpntunnel.role references extras.role.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_tunnel__status:
+  type: HAS_STATUS
+  from: nb_vpn::vpn_tunnel
+  to: nb_extras::status
+  description: vpn.vpntunnel.status references extras.status.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_tunnel__tenant:
+  type: BELONGS_TO
+  from: nb_vpn::vpn_tunnel
+  to: nb_tenancy::tenant
+  description: vpn.vpntunnel.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_tunnel__tags:
+  type: TAGGED_WITH
+  from: nb_vpn::vpn_tunnel
+  to: nb_extras::tag
+  description: vpn.vpntunnel.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_tunnel_endpoint__device:
+  type: HAS_DEVICE
+  from: nb_vpn::vpn_tunnel_endpoint
+  to: nb_dcim::device
+  description: vpn.vpntunnelendpoint.device references dcim.device.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_tunnel_endpoint__source_interface:
+  type: HAS_SOURCE_INTERFACE
+  from: nb_vpn::vpn_tunnel_endpoint
+  to: nb_dcim::interface
+  description: vpn.vpntunnelendpoint.source_interface references dcim.interface.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_tunnel_endpoint__source_ipaddress:
+  type: HAS_SOURCE_IPADDRESS
+  from: nb_vpn::vpn_tunnel_endpoint
+  to: nb_ipam::ip_address
+  description: vpn.vpntunnelendpoint.source_ipaddress references ipam.ipaddress.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_tunnel_endpoint__tunnel_interface:
+  type: HAS_TUNNEL_INTERFACE
+  from: nb_vpn::vpn_tunnel_endpoint
+  to: nb_dcim::interface
+  description: vpn.vpntunnelendpoint.tunnel_interface references dcim.interface.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_tunnel_endpoint__role:
+  type: HAS_ROLE
+  from: nb_vpn::vpn_tunnel_endpoint
+  to: nb_extras::role
+  description: vpn.vpntunnelendpoint.role references extras.role.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_tunnel_endpoint__tenant:
+  type: BELONGS_TO
+  from: nb_vpn::vpn_tunnel_endpoint
+  to: nb_tenancy::tenant
+  description: vpn.vpntunnelendpoint.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_tunnel_endpoint__tags:
+  type: TAGGED_WITH
+  from: nb_vpn::vpn_tunnel_endpoint
+  to: nb_extras::tag
+  description: vpn.vpntunnelendpoint.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_tunnel_endpoint__protected_prefixes:
+  type: HAS_PROTECTED_PREFIXES
+  from: nb_vpn::vpn_tunnel_endpoint
+  to: nb_ipam::prefix
+  description: vpn.vpntunnelendpoint.protected_prefixes references ipam.prefix.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+controller_managed_device_group_radio_profile_assignment__controller_managed_device_group:
+  type: HAS_CONTROLLER_MANAGED_DEVICE_GROUP
+  from: nb_wireless::controller_managed_device_group_radio_profile_assignment
+  to: nb_dcim::controller_managed_device_group
+  description: wireless.controllermanageddevicegroupradioprofileassignment.controller_managed_device_group
+    references dcim.controllermanageddevicegroup.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+controller_managed_device_group_wireless_network_assignment__controller_managed_device_group:
+  type: HAS_CONTROLLER_MANAGED_DEVICE_GROUP
+  from: nb_wireless::controller_managed_device_group_wireless_network_assignment
+  to: nb_dcim::controller_managed_device_group
+  description: wireless.controllermanageddevicegroupwirelessnetworkassignment.controller_managed_device_group
+    references dcim.controllermanageddevicegroup.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+controller_managed_device_group_wireless_network_assignment__vlan:
+  type: HAS_VLAN
+  from: nb_wireless::controller_managed_device_group_wireless_network_assignment
+  to: nb_ipam::vlan
+  description: wireless.controllermanageddevicegroupwirelessnetworkassignment.vlan references ipam.vlan.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+radio_profile__tags:
+  type: TAGGED_WITH
+  from: nb_wireless::radio_profile
+  to: nb_extras::tag
+  description: wireless.radioprofile.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+supported_data_rate__tags:
+  type: TAGGED_WITH
+  from: nb_wireless::supported_data_rate
+  to: nb_extras::tag
+  description: wireless.supporteddatarate.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+wireless_network__tenant:
+  type: BELONGS_TO
+  from: nb_wireless::wireless_network
+  to: nb_tenancy::tenant
+  description: wireless.wirelessnetwork.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+wireless_network__tags:
+  type: TAGGED_WITH
+  from: nb_wireless::wireless_network
+  to: nb_extras::tag
+  description: wireless.wirelessnetwork.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}

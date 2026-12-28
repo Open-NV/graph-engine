@@ -1,0 +1,224 @@
+ip_address:
+  source: nautobot
+  query: queries/ip_address.graphql
+  operation: ReadIPAddress
+  variables: {}
+  records: data.ip_addresses
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+ip_address_to_interface:
+  source: nautobot
+  query: queries/ip_address_to_interface.graphql
+  operation: ReadIPAddressToInterface
+  variables: {}
+  records: data.ip_address_assignments
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+namespace:
+  source: nautobot
+  query: queries/namespace.graphql
+  operation: ReadNamespace
+  variables: {}
+  records: data.namespaces
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+prefix:
+  source: nautobot
+  query: queries/prefix.graphql
+  operation: ReadPrefix
+  variables: {}
+  records: data.prefixes
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+prefix_location_assignment:
+  source: nautobot
+  query: queries/prefix_location_assignment.graphql
+  operation: ReadPrefixLocationAssignment
+  variables: {}
+  records: data.prefix_location_assignments
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+rir:
+  source: nautobot
+  query: queries/rir.graphql
+  operation: ReadRIR
+  variables: {}
+  records: data.rirs
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+route_target:
+  source: nautobot
+  query: queries/route_target.graphql
+  operation: ReadRouteTarget
+  variables: {}
+  records: data.route_targets
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+service:
+  source: nautobot
+  query: queries/service.graphql
+  operation: ReadService
+  variables: {}
+  records: data.services
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+vlan:
+  source: nautobot
+  query: queries/vlan.graphql
+  operation: ReadVLAN
+  variables: {}
+  records: data.vlans
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+vlan_group:
+  source: nautobot
+  query: queries/vlan_group.graphql
+  operation: ReadVLANGroup
+  variables: {}
+  records: data.vlan_groups
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+vlan_location_assignment:
+  source: nautobot
+  query: queries/vlan_location_assignment.graphql
+  operation: ReadVLANLocationAssignment
+  variables: {}
+  records: data.vlan_location_assignments
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+vrf:
+  source: nautobot
+  query: queries/vrf.graphql
+  operation: ReadVRF
+  variables: {}
+  records: data.vrfs
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+vrf_device_assignment:
+  source: nautobot
+  query: queries/vrf_device_assignment.graphql
+  operation: ReadVRFDeviceAssignment
+  variables: {}
+  records: data.vrf_device_assignments
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+vrf_prefix_assignment:
+  source: nautobot
+  query: queries/vrf_prefix_assignment.graphql
+  operation: ReadVRFPrefixAssignment
+  variables: {}
+  records: data.vrf_prefix_assignments
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.

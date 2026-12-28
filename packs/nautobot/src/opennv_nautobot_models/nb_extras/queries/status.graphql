@@ -1,0 +1,7 @@
+query ReadStatus($limit: Int!, $offset: Int!) {
+  statuses(limit: $limit, offset: $offset) {
+    id
+    name
+    color
+  }
+}

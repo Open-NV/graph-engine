@@ -1,0 +1,6 @@
+query ReadCircuitType($limit: Int!, $offset: Int!) {
+  circuit_types(limit: $limit, offset: $offset) {
+    id
+    name
+  }
+}

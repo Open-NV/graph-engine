@@ -1,0 +1,512 @@
+virtual_server__device_redundancy_group:
+  type: HOSTS
+  from: nb_dcim::device_redundancy_group
+  to: nb_load_balancers::virtual_server
+  description: load_balancers.virtualserver.device_redundancy_group references dcim.deviceredundancygroup.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: 1
+  properties: {}
+virtual_server__cloud_service:
+  type: HOSTS
+  from: nb_cloud::cloud_service
+  to: nb_load_balancers::virtual_server
+  description: load_balancers.virtualserver.cloud_service references cloud.cloudservice.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: 1
+  properties: {}
+virtual_server__virtual_chassis:
+  type: HOSTS
+  from: nb_dcim::virtual_chassis
+  to: nb_load_balancers::virtual_server
+  description: load_balancers.virtualserver.virtual_chassis references dcim.virtualchassis.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: 1
+  properties: {}
+virtual_server__tenant:
+  type: BELONGS_TO
+  from: nb_load_balancers::virtual_server
+  to: nb_tenancy::tenant
+  description: load_balancers.virtualserver.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_server__tags:
+  type: TAGGED_WITH
+  from: nb_load_balancers::virtual_server
+  to: nb_extras::tag
+  description: load_balancers.virtualserver.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+tenant__tags:
+  type: TAGGED_WITH
+  from: nb_tenancy::tenant
+  to: nb_extras::tag
+  description: tenancy.tenant.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cluster__tenant:
+  type: BELONGS_TO
+  from: nb_virtualization::cluster
+  to: nb_tenancy::tenant
+  description: virtualization.cluster.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cluster__location:
+  type: AT_LOCATION
+  from: nb_virtualization::cluster
+  to: nb_dcim::location
+  description: virtualization.cluster.location references dcim.location.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cluster__tags:
+  type: TAGGED_WITH
+  from: nb_virtualization::cluster
+  to: nb_extras::tag
+  description: virtualization.cluster.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_machine__tenant:
+  type: BELONGS_TO
+  from: nb_virtualization::virtual_machine
+  to: nb_tenancy::tenant
+  description: virtualization.virtualmachine.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_machine__platform:
+  type: USES_PLATFORM
+  from: nb_virtualization::virtual_machine
+  to: nb_dcim::platform
+  description: virtualization.virtualmachine.platform references dcim.platform.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_machine__status:
+  type: HAS_STATUS
+  from: nb_virtualization::virtual_machine
+  to: nb_extras::status
+  description: virtualization.virtualmachine.status references extras.status.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_machine__role:
+  type: HAS_ROLE
+  from: nb_virtualization::virtual_machine
+  to: nb_extras::role
+  description: virtualization.virtualmachine.role references extras.role.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_machine__primary_ip4:
+  type: PRIMARY_IPV4
+  from: nb_virtualization::virtual_machine
+  to: nb_ipam::ip_address
+  description: virtualization.virtualmachine.primary_ip4 references ipam.ipaddress.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_machine__primary_ip6:
+  type: PRIMARY_IPV6
+  from: nb_virtualization::virtual_machine
+  to: nb_ipam::ip_address
+  description: virtualization.virtualmachine.primary_ip6 references ipam.ipaddress.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_machine__software_version:
+  type: USES_SOFTWARE
+  from: nb_virtualization::virtual_machine
+  to: nb_dcim::software_version
+  description: virtualization.virtualmachine.software_version references dcim.softwareversion.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_machine__tags:
+  type: TAGGED_WITH
+  from: nb_virtualization::virtual_machine
+  to: nb_extras::tag
+  description: virtualization.virtualmachine.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_machine__software_image_files:
+  type: HAS_SOFTWARE_IMAGE_FILES
+  from: nb_virtualization::virtual_machine
+  to: nb_dcim::software_image_file
+  description: virtualization.virtualmachine.software_image_files references dcim.softwareimagefile.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vm_interface__status:
+  type: HAS_STATUS
+  from: nb_virtualization::vm_interface
+  to: nb_extras::status
+  description: virtualization.vminterface.status references extras.status.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vm_interface__role:
+  type: HAS_ROLE
+  from: nb_virtualization::vm_interface
+  to: nb_extras::role
+  description: virtualization.vminterface.role references extras.role.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vm_interface__untagged_vlan:
+  type: UNTAGGED_IN
+  from: nb_virtualization::vm_interface
+  to: nb_ipam::vlan
+  description: virtualization.vminterface.untagged_vlan references ipam.vlan.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vm_interface__vrf:
+  type: IN_VRF
+  from: nb_virtualization::vm_interface
+  to: nb_ipam::vrf
+  description: virtualization.vminterface.vrf references ipam.vrf.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vm_interface__tags:
+  type: TAGGED_WITH
+  from: nb_virtualization::vm_interface
+  to: nb_extras::tag
+  description: virtualization.vminterface.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vm_interface__tagged_vlans:
+  type: TAGGED_IN
+  from: nb_virtualization::vm_interface
+  to: nb_ipam::vlan
+  description: virtualization.vminterface.tagged_vlans references ipam.vlan.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn__role:
+  type: HAS_ROLE
+  from: nb_vpn::vpn
+  to: nb_extras::role
+  description: vpn.vpn.role references extras.role.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn__tenant:
+  type: BELONGS_TO
+  from: nb_vpn::vpn
+  to: nb_tenancy::tenant
+  description: vpn.vpn.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn__tags:
+  type: TAGGED_WITH
+  from: nb_vpn::vpn
+  to: nb_extras::tag
+  description: vpn.vpn.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_phase1_policy__tenant:
+  type: BELONGS_TO
+  from: nb_vpn::vpn_phase1_policy
+  to: nb_tenancy::tenant
+  description: vpn.vpnphase1policy.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_phase1_policy__tags:
+  type: TAGGED_WITH
+  from: nb_vpn::vpn_phase1_policy
+  to: nb_extras::tag
+  description: vpn.vpnphase1policy.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_phase2_policy__tenant:
+  type: BELONGS_TO
+  from: nb_vpn::vpn_phase2_policy
+  to: nb_tenancy::tenant
+  description: vpn.vpnphase2policy.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_phase2_policy__tags:
+  type: TAGGED_WITH
+  from: nb_vpn::vpn_phase2_policy
+  to: nb_extras::tag
+  description: vpn.vpnphase2policy.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_profile__role:
+  type: HAS_ROLE
+  from: nb_vpn::vpn_profile
+  to: nb_extras::role
+  description: vpn.vpnprofile.role references extras.role.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}

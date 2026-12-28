@@ -1,0 +1,14 @@
+query ReadPowerOutlet($limit: Int!, $offset: Int!) {
+  power_outlets(limit: $limit, offset: $offset) {
+    id
+    name
+    label
+    device { id }
+    module { id }
+    cable { id }
+    type
+    power_port { id }
+    feed_leg
+    tags { id }
+  }
+}

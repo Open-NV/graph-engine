@@ -1,0 +1,146 @@
+load_balancer_pool__health_check_monitor:
+  type: MONITORED_BY
+  from: nb_load_balancers::load_balancer_pool
+  to: nb_load_balancers::health_check_monitor
+  description: load_balancers.loadbalancerpool.health_check_monitor references load_balancers.healthcheckmonitor.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+load_balancer_pool_member__load_balancer_pool:
+  type: HAS_MEMBER
+  from: nb_load_balancers::load_balancer_pool
+  to: nb_load_balancers::load_balancer_pool_member
+  description: load_balancers.loadbalancerpoolmember.load_balancer_pool references load_balancers.loadbalancerpool.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: 1
+  properties: {}
+load_balancer_pool_member__health_check_monitor:
+  type: MONITORED_BY
+  from: nb_load_balancers::load_balancer_pool_member
+  to: nb_load_balancers::health_check_monitor
+  description: load_balancers.loadbalancerpoolmember.health_check_monitor references load_balancers.healthcheckmonitor.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+load_balancer_pool_member_certificate_profile_assignment__load_balancer_pool_member:
+  type: HAS_LOAD_BALANCER_POOL_MEMBER
+  from: nb_load_balancers::load_balancer_pool_member_certificate_profile_assignment
+  to: nb_load_balancers::load_balancer_pool_member
+  description: load_balancers.loadbalancerpoolmembercertificateprofileassignment.load_balancer_pool_member
+    references load_balancers.loadbalancerpoolmember.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+load_balancer_pool_member_certificate_profile_assignment__certificate_profile:
+  type: HAS_CERTIFICATE_PROFILE
+  from: nb_load_balancers::load_balancer_pool_member_certificate_profile_assignment
+  to: nb_load_balancers::certificate_profile
+  description: load_balancers.loadbalancerpoolmembercertificateprofileassignment.certificate_profile references
+    load_balancers.certificateprofile.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_server__load_balancer_pool:
+  type: ROUTES_TO
+  from: nb_load_balancers::virtual_server
+  to: nb_load_balancers::load_balancer_pool
+  description: load_balancers.virtualserver.load_balancer_pool references load_balancers.loadbalancerpool.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_server__health_check_monitor:
+  type: MONITORED_BY
+  from: nb_load_balancers::virtual_server
+  to: nb_load_balancers::health_check_monitor
+  description: load_balancers.virtualserver.health_check_monitor references load_balancers.healthcheckmonitor.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_server_certificate_profile_assignment__virtual_server:
+  type: HAS_VIRTUAL_SERVER
+  from: nb_load_balancers::virtual_server_certificate_profile_assignment
+  to: nb_load_balancers::virtual_server
+  description: load_balancers.virtualservercertificateprofileassignment.virtual_server references load_balancers.virtualserver.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_server_certificate_profile_assignment__certificate_profile:
+  type: HAS_CERTIFICATE_PROFILE
+  from: nb_load_balancers::virtual_server_certificate_profile_assignment
+  to: nb_load_balancers::certificate_profile
+  description: load_balancers.virtualservercertificateprofileassignment.certificate_profile references load_balancers.certificateprofile.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}

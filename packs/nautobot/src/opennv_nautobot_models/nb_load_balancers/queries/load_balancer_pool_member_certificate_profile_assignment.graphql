@@ -1,0 +1,7 @@
+query ReadLoadBalancerPoolMemberCertificateProfileAssignment($limit: Int!, $offset: Int!) {
+  load_balancer_pool_member_certificate_profile_assignments(limit: $limit, offset: $offset) {
+    id
+    load_balancer_pool_member { id }
+    certificate_profile { id }
+  }
+}

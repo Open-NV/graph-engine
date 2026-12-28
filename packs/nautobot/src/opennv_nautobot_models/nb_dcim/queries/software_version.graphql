@@ -1,0 +1,15 @@
+query ReadSoftwareVersion($limit: Int!, $offset: Int!) {
+  software_versions(limit: $limit, offset: $offset) {
+    id
+    platform { id }
+    version
+    alias
+    release_date
+    end_of_support_date
+    documentation_url
+    long_term_support
+    pre_release
+    status { id }
+    tags { id }
+  }
+}

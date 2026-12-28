@@ -1,0 +1,6 @@
+query ReadManufacturer($limit: Int!, $offset: Int!) {
+  manufacturers(limit: $limit, offset: $offset) {
+    id
+    name
+  }
+}

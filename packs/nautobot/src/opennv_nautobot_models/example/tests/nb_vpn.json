@@ -1,0 +1,12 @@
+{
+  "data": {
+    "vpns": [],
+    "vpn_phase_1_policies": [],
+    "vpn_phase_2_policies": [],
+    "vpn_profiles": [],
+    "vpn_profile_phase1_policy_assignments": [],
+    "vpn_profile_phase2_policy_assignments": [],
+    "vpn_tunnels": [],
+    "vpn_tunnel_endpoints": []
+  }
+}

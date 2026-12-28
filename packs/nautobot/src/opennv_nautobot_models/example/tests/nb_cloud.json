@@ -1,0 +1,10 @@
+{
+  "data": {
+    "cloud_accounts": [],
+    "cloud_networks": [],
+    "cloud_network_prefix_assignments": [],
+    "cloud_resource_types": [],
+    "cloud_services": [],
+    "cloud_service_network_assignments": []
+  }
+}

@@ -1,0 +1,8 @@
+query ReadControllerManagedDeviceGroupWirelessNetworkAssignment($limit: Int!, $offset: Int!) {
+  controller_managed_device_group_wireless_network_assignments(limit: $limit, offset: $offset) {
+    id
+    controller_managed_device_group { id }
+    wireless_network { id }
+    vlan { id }
+  }
+}

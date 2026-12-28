@@ -1,0 +1,306 @@
+vpn_tunnel__tags:
+  dataset: nb_vpn::vpn_tunnel
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    vpn_tunnel__tags:
+      relationship: vpn_tunnel__tags
+      from:
+        node: nb_vpn::vpn_tunnel
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+vpn_tunnel_endpoint:
+  dataset: nb_vpn::vpn_tunnel_endpoint
+  nodes: {}
+  relationships:
+    vpn_tunnel_endpoint__device:
+      relationship: vpn_tunnel_endpoint__device
+      from:
+        node: nb_vpn::vpn_tunnel_endpoint
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.device.id
+      when_present:
+        path: row.device.id
+      properties: {}
+    vpn_tunnel_endpoint__source_interface:
+      relationship: vpn_tunnel_endpoint__source_interface
+      from:
+        node: nb_vpn::vpn_tunnel_endpoint
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.source_interface.id
+      when_present:
+        path: row.source_interface.id
+      properties: {}
+    vpn_tunnel_endpoint__source_ipaddress:
+      relationship: vpn_tunnel_endpoint__source_ipaddress
+      from:
+        node: nb_vpn::vpn_tunnel_endpoint
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::ip_address
+        identity:
+          id:
+            path: row.source_ipaddress.id
+      when_present:
+        path: row.source_ipaddress.id
+      properties: {}
+    vpn_tunnel_endpoint__tunnel_interface:
+      relationship: vpn_tunnel_endpoint__tunnel_interface
+      from:
+        node: nb_vpn::vpn_tunnel_endpoint
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.tunnel_interface.id
+      when_present:
+        path: row.tunnel_interface.id
+      properties: {}
+    vpn_tunnel_endpoint__role:
+      relationship: vpn_tunnel_endpoint__role
+      from:
+        node: nb_vpn::vpn_tunnel_endpoint
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::role
+        identity:
+          id:
+            path: row.role.id
+      when_present:
+        path: row.role.id
+      properties: {}
+    vpn_tunnel_endpoint__tenant:
+      relationship: vpn_tunnel_endpoint__tenant
+      from:
+        node: nb_vpn::vpn_tunnel_endpoint
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.tenant.id
+      when_present:
+        path: row.tenant.id
+      properties: {}
+vpn_tunnel_endpoint__tags:
+  dataset: nb_vpn::vpn_tunnel_endpoint
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    vpn_tunnel_endpoint__tags:
+      relationship: vpn_tunnel_endpoint__tags
+      from:
+        node: nb_vpn::vpn_tunnel_endpoint
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+vpn_tunnel_endpoint__protected_prefixes:
+  dataset: nb_vpn::vpn_tunnel_endpoint
+  for_each:
+  - path: row.protected_prefixes
+    as: item
+  nodes: {}
+  relationships:
+    vpn_tunnel_endpoint__protected_prefixes:
+      relationship: vpn_tunnel_endpoint__protected_prefixes
+      from:
+        node: nb_vpn::vpn_tunnel_endpoint
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::prefix
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+controller_managed_device_group_radio_profile_assignment:
+  dataset: nb_wireless::controller_managed_device_group_radio_profile_assignment
+  nodes: {}
+  relationships:
+    controller_managed_device_group_radio_profile_assignment__controller_managed_device_group:
+      relationship: controller_managed_device_group_radio_profile_assignment__controller_managed_device_group
+      from:
+        node: nb_wireless::controller_managed_device_group_radio_profile_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::controller_managed_device_group
+        identity:
+          id:
+            path: row.controller_managed_device_group.id
+      when_present:
+        path: row.controller_managed_device_group.id
+      properties: {}
+controller_managed_device_group_wireless_network_assignment:
+  dataset: nb_wireless::controller_managed_device_group_wireless_network_assignment
+  nodes: {}
+  relationships:
+    controller_managed_device_group_wireless_network_assignment__controller_managed_device_group:
+      relationship: controller_managed_device_group_wireless_network_assignment__controller_managed_device_group
+      from:
+        node: nb_wireless::controller_managed_device_group_wireless_network_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::controller_managed_device_group
+        identity:
+          id:
+            path: row.controller_managed_device_group.id
+      when_present:
+        path: row.controller_managed_device_group.id
+      properties: {}
+    controller_managed_device_group_wireless_network_assignment__vlan:
+      relationship: controller_managed_device_group_wireless_network_assignment__vlan
+      from:
+        node: nb_wireless::controller_managed_device_group_wireless_network_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::vlan
+        identity:
+          id:
+            path: row.vlan.id
+      when_present:
+        path: row.vlan.id
+      properties: {}
+radio_profile:
+  dataset: nb_wireless::radio_profile
+  nodes: {}
+  relationships: {}
+radio_profile__tags:
+  dataset: nb_wireless::radio_profile
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    radio_profile__tags:
+      relationship: radio_profile__tags
+      from:
+        node: nb_wireless::radio_profile
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+supported_data_rate:
+  dataset: nb_wireless::supported_data_rate
+  nodes: {}
+  relationships: {}
+supported_data_rate__tags:
+  dataset: nb_wireless::supported_data_rate
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    supported_data_rate__tags:
+      relationship: supported_data_rate__tags
+      from:
+        node: nb_wireless::supported_data_rate
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+wireless_network:
+  dataset: nb_wireless::wireless_network
+  nodes: {}
+  relationships:
+    wireless_network__tenant:
+      relationship: wireless_network__tenant
+      from:
+        node: nb_wireless::wireless_network
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.tenant.id
+      when_present:
+        path: row.tenant.id
+      properties: {}
+wireless_network__tags:
+  dataset: nb_wireless::wireless_network
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    wireless_network__tags:
+      relationship: wireless_network__tags
+      from:
+        node: nb_wireless::wireless_network
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}

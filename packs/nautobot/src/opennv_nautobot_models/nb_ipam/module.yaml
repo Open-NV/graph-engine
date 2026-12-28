@@ -1,0 +1,87 @@
+apiVersion: graphmodel-module/v1alpha1
+kind: GraphModule
+metadata:
+  id: nb_ipam
+  version: 0.1.0
+  description: Nautobot 3.0.11 ipam projection
+requires:
+  engine: '>=0.1.0a8,<0.2'
+  modules: {}
+  sources:
+  - nautobot
+exports:
+  nodes:
+  - ip_address
+  - ip_address_to_interface
+  - namespace
+  - prefix
+  - prefix_location_assignment
+  - rir
+  - route_target
+  - service
+  - vlan
+  - vlan_group
+  - vlan_location_assignment
+  - vrf
+  - vrf_device_assignment
+  - vrf_prefix_assignment
+  datasets:
+  - ip_address
+  - ip_address_to_interface
+  - namespace
+  - prefix
+  - prefix_location_assignment
+  - rir
+  - route_target
+  - service
+  - vlan
+  - vlan_group
+  - vlan_location_assignment
+  - vrf
+  - vrf_device_assignment
+  - vrf_prefix_assignment
+  relationships:
+  - ip_address__nat_inside
+  - ip_address__parent
+  - ip_address_to_interface__ip_address
+  - prefix__namespace
+  - prefix__parent
+  - prefix__rir
+  - prefix__vlan
+  - prefix_location_assignment__prefix
+  - service__ip_addresses
+  - vlan__vlan_group
+  - vlan_location_assignment__vlan
+  - vrf__export_targets
+  - vrf__import_targets
+  - vrf__namespace
+  - vrf_device_assignment__vrf
+  - vrf_prefix_assignment__prefix
+  - vrf_prefix_assignment__vrf
+files:
+  nodes:
+  - nodes.yaml
+  mappings:
+  - mappings.yaml
+  relationships:
+  - relationships.yaml
+  datasets:
+  - datasets.yaml
+  views:
+  - views.yaml
+extension_points:
+  node_properties:
+  - ip_address
+  - ip_address_to_interface
+  - namespace
+  - prefix
+  - prefix_location_assignment
+  - rir
+  - route_target
+  - service
+  - vlan
+  - vlan_group
+  - vlan_location_assignment
+  - vrf
+  - vrf_device_assignment
+  - vrf_prefix_assignment

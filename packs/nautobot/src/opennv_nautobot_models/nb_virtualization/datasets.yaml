@@ -1,0 +1,80 @@
+cluster:
+  source: nautobot
+  query: queries/cluster.graphql
+  operation: ReadCluster
+  variables: {}
+  records: data.clusters
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+cluster_group:
+  source: nautobot
+  query: queries/cluster_group.graphql
+  operation: ReadClusterGroup
+  variables: {}
+  records: data.cluster_groups
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+cluster_type:
+  source: nautobot
+  query: queries/cluster_type.graphql
+  operation: ReadClusterType
+  variables: {}
+  records: data.cluster_types
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+virtual_machine:
+  source: nautobot
+  query: queries/virtual_machine.graphql
+  operation: ReadVirtualMachine
+  variables: {}
+  records: data.virtual_machines
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+vm_interface:
+  source: nautobot
+  query: queries/vm_interface.graphql
+  operation: ReadVMInterface
+  variables: {}
+  records: data.vm_interfaces
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.

@@ -1,0 +1,9 @@
+query ExampleNeighbor($limit: Int!, $offset: Int!) {
+  neighbor_observations(limit: $limit, offset: $offset) {
+    id
+    seen_at
+    address
+    observer { id }
+    ip { id }
+  }
+}

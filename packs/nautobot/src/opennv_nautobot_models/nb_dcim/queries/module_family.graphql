@@ -1,0 +1,7 @@
+query ReadModuleFamily($limit: Int!, $offset: Int!) {
+  module_families(limit: $limit, offset: $offset) {
+    id
+    name
+    tags { id }
+  }
+}

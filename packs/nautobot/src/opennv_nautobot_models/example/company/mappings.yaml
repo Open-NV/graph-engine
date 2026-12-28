@@ -1,0 +1,178 @@
+addresses:
+  dataset: addresses
+  nodes:
+    value:
+      node: mac
+      identity:
+        address:
+          path: row.address
+          transforms:
+          - op: mac
+      properties:
+        address:
+          path: row.address
+          transforms:
+          - op: mac
+  relationships: {}
+application:
+  dataset: application
+  nodes:
+    item:
+      node: application
+      identity:
+        id:
+          path: row.id
+      properties:
+        csi:
+          path: row.csi
+        name:
+          path: row.name
+  relationships: {}
+deployment:
+  dataset: deployment
+  nodes:
+    item:
+      node: deployment
+      identity:
+        id:
+          path: row.id
+      properties:
+        environment:
+          path: row.environment
+  relationships:
+    instance_of:
+      relationship: instance_of
+      from:
+        local: item
+      to:
+        node: company::application
+        identity:
+          id:
+            path: row.application.id
+      properties: {}
+    runs_on:
+      relationship: runs_on
+      from:
+        local: item
+      to:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.server.id
+      properties: {}
+    uses_member:
+      relationship: uses_member
+      from:
+        local: item
+      to:
+        node: nb_load_balancers::load_balancer_pool_member
+        identity:
+          id:
+            path: row.member.id
+      properties: {}
+wide_ip:
+  dataset: wide_ip
+  nodes:
+    item:
+      node: wide_ip
+      identity:
+        id:
+          path: row.id
+      properties:
+        fqdn:
+          path: row.fqdn
+  relationships:
+    selects:
+      relationship: selects
+      from:
+        local: item
+      to:
+        node: nb_load_balancers::virtual_server
+        identity:
+          id:
+            path: row.listener.id
+      properties: {}
+binding:
+  dataset: binding
+  nodes:
+    item:
+      node: binding
+      identity:
+        id:
+          path: row.id
+      properties: {}
+    nic:
+      node: nb_dcim::interface
+      identity:
+        id:
+          path: row.interface.id
+      properties:
+        company_nic_id:
+          path: row.nic_id
+  relationships:
+    on_nic:
+      relationship: on_nic
+      from:
+        local: item
+      to:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.interface.id
+      properties: {}
+    binds:
+      relationship: binds
+      from:
+        local: item
+      to:
+        node: mac
+        identity:
+          address:
+            path: row.address
+            transforms:
+            - op: mac
+      properties: {}
+neighbor:
+  dataset: neighbor
+  nodes:
+    item:
+      node: neighbor
+      identity:
+        id:
+          path: row.id
+      properties:
+        seen_at:
+          path: row.seen_at
+  relationships:
+    observed_on:
+      relationship: observed_on
+      from:
+        local: item
+      to:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.observer.id
+      properties: {}
+    for_ip:
+      relationship: for_ip
+      from:
+        local: item
+      to:
+        node: nb_ipam::ip_address
+        identity:
+          id:
+            path: row.ip.id
+      properties: {}
+    resolved_to:
+      relationship: resolved_to
+      from:
+        local: item
+      to:
+        node: mac
+        identity:
+          address:
+            path: row.address
+            transforms:
+            - op: mac
+      properties: {}

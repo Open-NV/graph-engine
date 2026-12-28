@@ -1,0 +1,13 @@
+query ReadRadioProfile($limit: Int!, $offset: Int!) {
+  radio_profiles(limit: $limit, offset: $offset) {
+    id
+    name
+    frequency
+    tx_power_min
+    tx_power_max
+    regulatory_domain
+    rx_power_min
+    tags { id }
+    supported_data_rates { id }
+  }
+}

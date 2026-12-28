@@ -1,0 +1,9 @@
+query ReadCloudService($limit: Int!, $offset: Int!) {
+  cloud_services(limit: $limit, offset: $offset) {
+    id
+    cloud_resource_type { id }
+    name
+    cloud_account { id }
+    tags { id }
+  }
+}

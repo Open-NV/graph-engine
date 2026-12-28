@@ -1,0 +1,93 @@
+circuit:
+  labels:
+  - Circuit
+  domain: circuits
+  description: Nautobot 3.0.11 circuits.circuit. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: circuits.circuit
+  properties:
+    cid:
+      type: string
+      description: Circuit.cid (String!)
+      on_null: preserve
+    install_date:
+      type: date
+      description: Circuit.install_date (Date)
+      on_null: preserve
+    commit_rate:
+      type: integer
+      description: Circuit.commit_rate (Int)
+      on_null: preserve
+circuit_termination:
+  labels:
+  - CircuitTermination
+  domain: circuits
+  description: Nautobot 3.0.11 circuits.circuittermination. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: circuits.circuittermination
+  properties:
+    term_side:
+      type: string
+      description: CircuitTermination.term_side (CircuitsCircuitTerminationTermSideChoices!)
+      on_null: preserve
+    port_speed:
+      type: integer
+      description: CircuitTermination.port_speed (Int)
+      on_null: preserve
+    upstream_speed:
+      type: integer
+      description: CircuitTermination.upstream_speed (Int)
+      on_null: preserve
+    xconnect_id:
+      type: string
+      description: CircuitTermination.xconnect_id (String!)
+      on_null: preserve
+    pp_info:
+      type: string
+      description: CircuitTermination.pp_info (String!)
+      on_null: preserve
+circuit_type:
+  labels:
+  - CircuitType
+  domain: circuits
+  description: Nautobot 3.0.11 circuits.circuittype. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: circuits.circuittype
+  properties:
+    name:
+      type: string
+      description: CircuitType.name (String!)
+      on_null: preserve
+provider:
+  labels:
+  - Provider
+  domain: circuits
+  description: Nautobot 3.0.11 circuits.provider. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: circuits.provider
+  properties:
+    name:
+      type: string
+      description: Provider.name (String!)
+      on_null: preserve
+    asn:
+      type: integer
+      description: Provider.asn (BigInt)
+      on_null: preserve
+provider_network:
+  labels:
+  - ProviderNetwork
+  domain: circuits
+  description: Nautobot 3.0.11 circuits.providernetwork. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: circuits.providernetwork
+  properties:
+    name:
+      type: string
+      description: ProviderNetwork.name (String!)
+      on_null: preserve

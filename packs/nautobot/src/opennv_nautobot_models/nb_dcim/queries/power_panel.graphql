@@ -1,0 +1,12 @@
+query ReadPowerPanel($limit: Int!, $offset: Int!) {
+  power_panels(limit: $limit, offset: $offset) {
+    id
+    location { id }
+    rack_group { id }
+    name
+    panel_type
+    breaker_position_count
+    power_path
+    tags { id }
+  }
+}

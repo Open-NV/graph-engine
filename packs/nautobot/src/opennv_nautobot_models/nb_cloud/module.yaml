@@ -1,0 +1,54 @@
+apiVersion: graphmodel-module/v1alpha1
+kind: GraphModule
+metadata:
+  id: nb_cloud
+  version: 0.1.0
+  description: Nautobot 3.0.11 cloud projection
+requires:
+  engine: '>=0.1.0a8,<0.2'
+  modules: {}
+  sources:
+  - nautobot
+exports:
+  nodes:
+  - cloud_account
+  - cloud_network
+  - cloud_network_prefix_assignment
+  - cloud_resource_type
+  - cloud_service
+  - cloud_service_network_assignment
+  datasets:
+  - cloud_account
+  - cloud_network
+  - cloud_network_prefix_assignment
+  - cloud_resource_type
+  - cloud_service
+  - cloud_service_network_assignment
+  relationships:
+  - cloud_network__cloud_account
+  - cloud_network__cloud_resource_type
+  - cloud_network__parent
+  - cloud_network_prefix_assignment__cloud_network
+  - cloud_service__cloud_account
+  - cloud_service__cloud_resource_type
+  - cloud_service_network_assignment__cloud_network
+  - cloud_service_network_assignment__cloud_service
+files:
+  nodes:
+  - nodes.yaml
+  mappings:
+  - mappings.yaml
+  datasets:
+  - datasets.yaml
+  relationships:
+  - relationships.yaml
+  views:
+  - views.yaml
+extension_points:
+  node_properties:
+  - cloud_account
+  - cloud_network
+  - cloud_network_prefix_assignment
+  - cloud_resource_type
+  - cloud_service
+  - cloud_service_network_assignment

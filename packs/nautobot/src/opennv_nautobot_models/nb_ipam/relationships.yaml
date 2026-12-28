@@ -1,0 +1,272 @@
+ip_address__parent:
+  type: IN_PREFIX
+  from: nb_ipam::ip_address
+  to: nb_ipam::prefix
+  description: ipam.ipaddress.parent references ipam.prefix.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+ip_address__nat_inside:
+  type: NAT_INSIDE
+  from: nb_ipam::ip_address
+  to: nb_ipam::ip_address
+  description: ipam.ipaddress.nat_inside references ipam.ipaddress.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+ip_address_to_interface__ip_address:
+  type: ASSIGNS_IP
+  from: nb_ipam::ip_address_to_interface
+  to: nb_ipam::ip_address
+  description: ipam.ipaddresstointerface.ip_address references ipam.ipaddress.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+prefix__parent:
+  type: WITHIN_PREFIX
+  from: nb_ipam::prefix
+  to: nb_ipam::prefix
+  description: ipam.prefix.parent references ipam.prefix.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+prefix__namespace:
+  type: IN_NAMESPACE
+  from: nb_ipam::prefix
+  to: nb_ipam::namespace
+  description: ipam.prefix.namespace references ipam.namespace.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+prefix__vlan:
+  type: USES_VLAN
+  from: nb_ipam::prefix
+  to: nb_ipam::vlan
+  description: ipam.prefix.vlan references ipam.vlan.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+prefix__rir:
+  type: HAS_RIR
+  from: nb_ipam::prefix
+  to: nb_ipam::rir
+  description: ipam.prefix.rir references ipam.rir.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+prefix_location_assignment__prefix:
+  type: HAS_PREFIX
+  from: nb_ipam::prefix_location_assignment
+  to: nb_ipam::prefix
+  description: ipam.prefixlocationassignment.prefix references ipam.prefix.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+service__ip_addresses:
+  type: HAS_IP_ADDRESSES
+  from: nb_ipam::service
+  to: nb_ipam::ip_address
+  description: ipam.service.ip_addresses references ipam.ipaddress.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vlan__vlan_group:
+  type: IN_VLAN_GROUP
+  from: nb_ipam::vlan
+  to: nb_ipam::vlan_group
+  description: ipam.vlan.vlan_group references ipam.vlangroup.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vlan_location_assignment__vlan:
+  type: HAS_VLAN
+  from: nb_ipam::vlan_location_assignment
+  to: nb_ipam::vlan
+  description: ipam.vlanlocationassignment.vlan references ipam.vlan.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vrf__namespace:
+  type: IN_NAMESPACE
+  from: nb_ipam::vrf
+  to: nb_ipam::namespace
+  description: ipam.vrf.namespace references ipam.namespace.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vrf__import_targets:
+  type: IMPORTS
+  from: nb_ipam::vrf
+  to: nb_ipam::route_target
+  description: ipam.vrf.import_targets references ipam.routetarget.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vrf__export_targets:
+  type: EXPORTS
+  from: nb_ipam::vrf
+  to: nb_ipam::route_target
+  description: ipam.vrf.export_targets references ipam.routetarget.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vrf_device_assignment__vrf:
+  type: IN_VRF
+  from: nb_ipam::vrf_device_assignment
+  to: nb_ipam::vrf
+  description: ipam.vrfdeviceassignment.vrf references ipam.vrf.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vrf_prefix_assignment__vrf:
+  type: IN_VRF
+  from: nb_ipam::vrf_prefix_assignment
+  to: nb_ipam::vrf
+  description: ipam.vrfprefixassignment.vrf references ipam.vrf.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vrf_prefix_assignment__prefix:
+  type: HAS_PREFIX
+  from: nb_ipam::vrf_prefix_assignment
+  to: nb_ipam::prefix
+  description: ipam.vrfprefixassignment.prefix references ipam.prefix.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}

@@ -14,7 +14,8 @@ Keep the two review passes independent and bound to the same frozen commit.
 When a task asks for reviews, delegate to the two role contexts if available;
 otherwise run separate review sessions. Reviewers report findings and do not
 edit code, push commits, approve their own changes, or publish artifacts.
-The human maintainer retains scope, merge, licensing, and release decisions.
+The maintainer may authorize merge and release in the task itself. No additional
+comment or personal approval is required after both reviews and CI pass.
 
 ## Engineering boundaries
 

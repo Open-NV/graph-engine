@@ -1,0 +1,10 @@
+query ReadModuleType($limit: Int!, $offset: Int!) {
+  module_types(limit: $limit, offset: $offset) {
+    id
+    manufacturer { id }
+    module_family { id }
+    model
+    part_number
+    tags { id }
+  }
+}

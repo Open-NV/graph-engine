@@ -1,0 +1,112 @@
+circuit__provider:
+  type: PROVIDED_BY
+  from: nb_circuits::circuit
+  to: nb_circuits::provider
+  description: circuits.circuit.provider references circuits.provider.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+circuit__circuit_type:
+  type: HAS_CIRCUIT_TYPE
+  from: nb_circuits::circuit
+  to: nb_circuits::circuit_type
+  description: circuits.circuit.circuit_type references circuits.circuittype.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+circuit__circuit_termination_a:
+  type: HAS_CIRCUIT_TERMINATION_A
+  from: nb_circuits::circuit
+  to: nb_circuits::circuit_termination
+  description: circuits.circuit.circuit_termination_a references circuits.circuittermination.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+circuit__circuit_termination_z:
+  type: HAS_CIRCUIT_TERMINATION_Z
+  from: nb_circuits::circuit
+  to: nb_circuits::circuit_termination
+  description: circuits.circuit.circuit_termination_z references circuits.circuittermination.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+circuit_termination__circuit:
+  type: HAS_TERMINATION
+  from: nb_circuits::circuit
+  to: nb_circuits::circuit_termination
+  description: circuits.circuittermination.circuit references circuits.circuit.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: 1
+  properties: {}
+circuit_termination__provider_network:
+  type: ON_PROVIDER_NETWORK
+  from: nb_circuits::circuit_termination
+  to: nb_circuits::provider_network
+  description: circuits.circuittermination.provider_network references circuits.providernetwork.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+provider_network__provider:
+  type: HAS_PROVIDER
+  from: nb_circuits::provider_network
+  to: nb_circuits::provider
+  description: circuits.providernetwork.provider references circuits.provider.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}

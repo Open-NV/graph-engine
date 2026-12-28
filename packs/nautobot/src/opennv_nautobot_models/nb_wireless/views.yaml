@@ -1,0 +1,15 @@
+wireless_internal:
+  title: Wireless internal references
+  description: Wireless internal references. Selected relationships only.
+  nodes:
+  - nb_wireless::controller_managed_device_group_radio_profile_assignment
+  - nb_wireless::controller_managed_device_group_wireless_network_assignment
+  - nb_wireless::radio_profile
+  - nb_wireless::supported_data_rate
+  - nb_wireless::wireless_network
+  relationships:
+  - nb_wireless::controller_managed_device_group_radio_profile_assignment__radio_profile
+  - nb_wireless::controller_managed_device_group_wireless_network_assignment__wireless_network
+  - nb_wireless::radio_profile__supported_data_rates
+  direction: LR
+  max_nodes: 40

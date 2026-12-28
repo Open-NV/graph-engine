@@ -2,6 +2,12 @@ name: Alpha release
 on:
   workflow_dispatch:
     inputs:
+      package:
+        type: choice
+        description: Distribution to build or publish
+        required: true
+        default: engine
+        options: [engine, models]
       version:
         description: Exact alpha version without v
         required: true
@@ -13,7 +19,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: graph-engine-alpha
+  group: graph-engine-alpha-${{ inputs.package }}
   cancel-in-progress: false
 jobs:
   candidate:
@@ -26,6 +32,7 @@ jobs:
     outputs:
       artifact: ${{ steps.upload.outputs.artifact-id }}
     env:
+      PACKAGE: ${{ inputs.package }}
       VERSION: ${{ inputs.version }}
       EXPECTED: ${{ inputs.publish_sha256 }}
     steps:
@@ -38,11 +45,19 @@ jobs:
       - name: Match alpha version to source
         run: |
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+a[0-9]+$ ]]
+          case "$PACKAGE" in
+            engine) source_dir=.; name=opennv-graph-engine; tag="v$VERSION" ;;
+            models) source_dir=packs/nautobot; name=opennv-nautobot-models; tag="models-v$VERSION" ;;
+            *) exit 1 ;;
+          esac
+          echo "SOURCE_DIR=$source_dir" >> "$GITHUB_ENV"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          export source_dir name
           python - <<'PY'
           import os, tomllib
           from pathlib import Path
-          project = tomllib.loads(Path("pyproject.toml").read_text())["project"]
-          assert project["name"] == "opennv-graph-engine"
+          project = tomllib.loads((Path(os.environ["source_dir"]) / "pyproject.toml").read_text())["project"]
+          assert project["name"] == os.environ["name"]
           assert project["version"] == os.environ["VERSION"]
           PY
       - name: Build once
@@ -53,7 +68,7 @@ jobs:
           ruff format --check .
           python -m pytest
           python -m mkdocs build --strict
-          python -m build
+          python -m build --outdir "$PWD/dist" "$SOURCE_DIR"
           cd dist
           sha256sum *.whl *.tar.gz > SHA256SUMS
           sha256sum SHA256SUMS
@@ -64,24 +79,36 @@ jobs:
         run: |
           [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
           test "$(gh run list --workflow ci.yml --event push --branch main --commit "$GITHUB_SHA" --limit 1 --json conclusion --jq '.[0].conclusion')" = success
-          for ref in heads/main "tags/v$VERSION"; do
+          for ref in heads/main "tags/$TAG"; do
             test "$(gh api "repos/$GITHUB_REPOSITORY/commits/refs/$ref" --jq .sha)" = "$GITHUB_SHA"
           done
-          gh release download "v$VERSION" --dir dist -p SHA256SUMS -p '*.whl' -p '*.tar.gz'
+          gh release download "$TAG" --dir dist -p SHA256SUMS -p '*.whl' -p '*.tar.gz'
           echo "$EXPECTED  dist/SHA256SUMS" | sha256sum --check
       - name: Verify artifact set and metadata
         working-directory: dist
         run: |
           base="opennv_graph_engine-$VERSION"
+          if [[ "$PACKAGE" == models ]]; then base="opennv_nautobot_models-$VERSION"; fi
           test "$(find . -mindepth 1 | wc -l)" -eq 3
           sha256sum "$base-py3-none-any.whl" "$base.tar.gz" | diff - SHA256SUMS
           python -m pip install 'twine>=6,<7'
           python -m twine check --strict *.whl *.tar.gz
+      - name: Test model archives with the published engine
+        if: inputs.package == 'models'
+        run: |
+          for model in dist/*.whl dist/*.tar.gz; do
+            env="$RUNNER_TEMP/${model##*/}"
+            python -m venv "$env"
+            "$env/bin/python" -m pip install "$model"
+            (cd "$RUNNER_TEMP" && "$env/bin/python" "$GITHUB_WORKSPACE/tools/smoke_pack.py")
+          done
       - name: Install native graphics runtime
+        if: inputs.package == 'engine'
         run: |
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends libegl1
       - name: Install and exercise each distribution outside the checkout
+        if: inputs.package == 'engine'
         run: |
           for package in dist/*.whl dist/*.tar.gz; do
             venv="$RUNNER_TEMP/${package##*/}"
@@ -122,11 +149,13 @@ jobs:
         working-directory: dist
         env:
           EXPECTED: ${{ inputs.publish_sha256 }}
+          PACKAGE: ${{ inputs.package }}
           VERSION: ${{ inputs.version }}
         run: |
           [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
           echo "$EXPECTED  SHA256SUMS" | sha256sum --check
           base="opennv_graph_engine-$VERSION"
+          if [[ "$PACKAGE" == models ]]; then base="opennv_nautobot_models-$VERSION"; fi
           test "$(find . -mindepth 1 | wc -l)" -eq 3
           sha256sum "$base-py3-none-any.whl" "$base.tar.gz" | diff - SHA256SUMS
           rm SHA256SUMS

@@ -1,0 +1,10 @@
+query ReadDeviceBay($limit: Int!, $offset: Int!) {
+  device_bays(limit: $limit, offset: $offset) {
+    id
+    device { id }
+    name
+    label
+    installed_device { id }
+    tags { id }
+  }
+}

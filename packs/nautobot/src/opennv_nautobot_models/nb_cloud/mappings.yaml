@@ -1,0 +1,188 @@
+cloud_account:
+  dataset: cloud_account
+  nodes:
+    entity:
+      node: cloud_account
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+  relationships: {}
+cloud_network:
+  dataset: cloud_network
+  nodes:
+    entity:
+      node: cloud_network
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+  relationships:
+    cloud_network__cloud_resource_type:
+      relationship: cloud_network__cloud_resource_type
+      from:
+        node: nb_cloud::cloud_network
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_cloud::cloud_resource_type
+        identity:
+          id:
+            path: row.cloud_resource_type.id
+      when_present:
+        path: row.cloud_resource_type.id
+      properties: {}
+    cloud_network__cloud_account:
+      relationship: cloud_network__cloud_account
+      from:
+        node: nb_cloud::cloud_network
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_cloud::cloud_account
+        identity:
+          id:
+            path: row.cloud_account.id
+      when_present:
+        path: row.cloud_account.id
+      properties: {}
+    cloud_network__parent:
+      relationship: cloud_network__parent
+      from:
+        node: nb_cloud::cloud_network
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_cloud::cloud_network
+        identity:
+          id:
+            path: row.parent.id
+      when_present:
+        path: row.parent.id
+      properties: {}
+cloud_network_prefix_assignment:
+  dataset: cloud_network_prefix_assignment
+  nodes:
+    entity:
+      node: cloud_network_prefix_assignment
+      identity:
+        id:
+          path: row.id
+      properties: {}
+  relationships:
+    cloud_network_prefix_assignment__cloud_network:
+      relationship: cloud_network_prefix_assignment__cloud_network
+      from:
+        node: nb_cloud::cloud_network_prefix_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_cloud::cloud_network
+        identity:
+          id:
+            path: row.cloud_network.id
+      when_present:
+        path: row.cloud_network.id
+      properties: {}
+cloud_resource_type:
+  dataset: cloud_resource_type
+  nodes:
+    entity:
+      node: cloud_resource_type
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+  relationships: {}
+cloud_service:
+  dataset: cloud_service
+  nodes:
+    entity:
+      node: cloud_service
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+  relationships:
+    cloud_service__cloud_resource_type:
+      relationship: cloud_service__cloud_resource_type
+      from:
+        node: nb_cloud::cloud_service
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_cloud::cloud_resource_type
+        identity:
+          id:
+            path: row.cloud_resource_type.id
+      when_present:
+        path: row.cloud_resource_type.id
+      properties: {}
+    cloud_service__cloud_account:
+      relationship: cloud_service__cloud_account
+      from:
+        node: nb_cloud::cloud_service
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_cloud::cloud_account
+        identity:
+          id:
+            path: row.cloud_account.id
+      when_present:
+        path: row.cloud_account.id
+      properties: {}
+cloud_service_network_assignment:
+  dataset: cloud_service_network_assignment
+  nodes:
+    entity:
+      node: cloud_service_network_assignment
+      identity:
+        id:
+          path: row.id
+      properties: {}
+  relationships:
+    cloud_service_network_assignment__cloud_network:
+      relationship: cloud_service_network_assignment__cloud_network
+      from:
+        node: nb_cloud::cloud_service_network_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_cloud::cloud_network
+        identity:
+          id:
+            path: row.cloud_network.id
+      when_present:
+        path: row.cloud_network.id
+      properties: {}
+    cloud_service_network_assignment__cloud_service:
+      relationship: cloud_service_network_assignment__cloud_service
+      from:
+        node: nb_cloud::cloud_service_network_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_cloud::cloud_service
+        identity:
+          id:
+            path: row.cloud_service.id
+      when_present:
+        path: row.cloud_service.id
+      properties: {}

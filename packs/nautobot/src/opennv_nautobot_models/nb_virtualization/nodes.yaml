@@ -1,0 +1,93 @@
+cluster:
+  labels:
+  - Cluster
+  domain: virtualization
+  description: Nautobot 3.0.11 virtualization.cluster. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: virtualization.cluster
+  properties:
+    name:
+      type: string
+      description: Cluster.name (String!)
+      on_null: preserve
+cluster_group:
+  labels:
+  - ClusterGroup
+  domain: virtualization
+  description: Nautobot 3.0.11 virtualization.clustergroup. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: virtualization.clustergroup
+  properties:
+    name:
+      type: string
+      description: ClusterGroup.name (String!)
+      on_null: preserve
+cluster_type:
+  labels:
+  - ClusterType
+  domain: virtualization
+  description: Nautobot 3.0.11 virtualization.clustertype. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: virtualization.clustertype
+  properties:
+    name:
+      type: string
+      description: ClusterType.name (String!)
+      on_null: preserve
+virtual_machine:
+  labels:
+  - VirtualMachine
+  domain: virtualization
+  description: Nautobot 3.0.11 virtualization.virtualmachine. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: virtualization.virtualmachine
+  properties:
+    name:
+      type: string
+      description: VirtualMachine.name (String!)
+      on_null: preserve
+    vcpus:
+      type: integer
+      description: VirtualMachine.vcpus (Int)
+      on_null: preserve
+    memory:
+      type: integer
+      description: VirtualMachine.memory (Int)
+      on_null: preserve
+    disk:
+      type: integer
+      description: VirtualMachine.disk (Int)
+      on_null: preserve
+vm_interface:
+  labels:
+  - VMInterface
+  domain: virtualization
+  description: Nautobot 3.0.11 virtualization.vminterface. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: virtualization.vminterface
+  properties:
+    enabled:
+      type: boolean
+      description: VMInterface.enabled (Boolean!)
+      on_null: preserve
+    mac_address:
+      type: string
+      description: VMInterface.mac_address (String)
+      on_null: preserve
+    mtu:
+      type: integer
+      description: VMInterface.mtu (Int)
+      on_null: preserve
+    mode:
+      type: string
+      description: VMInterface.mode (VirtualizationVMInterfaceModeChoices)
+      on_null: preserve
+    name:
+      type: string
+      description: VMInterface.name (String!)
+      on_null: preserve

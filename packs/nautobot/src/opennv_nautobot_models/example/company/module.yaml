@@ -1,0 +1,61 @@
+apiVersion: graphmodel-module/v1alpha1
+kind: GraphModule
+metadata:
+  id: company
+  version: 0.1.0
+  description: Illustrative private app extension
+requires:
+  engine: '>=0.1.0a8,<0.2'
+  modules:
+    nb_dcim: '>=0.1,<0.2'
+    nb_ipam: '>=0.1,<0.2'
+    nb_links: '>=0.1,<0.2'
+    nb_load_balancers: '>=0.1,<0.2'
+  sources:
+  - nautobot
+exports:
+  nodes:
+  - application
+  - binding
+  - deployment
+  - mac
+  - neighbor
+  - wide_ip
+  datasets:
+  - addresses
+  - application
+  - binding
+  - deployment
+  - neighbor
+  - wide_ip
+  relationships:
+  - binds
+  - for_ip
+  - instance_of
+  - observed_on
+  - on_nic
+  - resolved_to
+  - runs_on
+  - selects
+  - uses_member
+files:
+  nodes:
+  - nodes.yaml
+  property_extensions:
+  - property_extensions.yaml
+  relationships:
+  - relationships.yaml
+  datasets:
+  - datasets.yaml
+  mappings:
+  - mappings.yaml
+  views:
+  - views.yaml
+extension_points:
+  node_properties:
+  - application
+  - binding
+  - deployment
+  - mac
+  - neighbor
+  - wide_ip

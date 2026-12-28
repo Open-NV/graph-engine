@@ -1,0 +1,9 @@
+query ReadNamespace($limit: Int!, $offset: Int!) {
+  namespaces(limit: $limit, offset: $offset) {
+    id
+    name
+    location { id }
+    tenant { id }
+    tags { id }
+  }
+}

@@ -1,0 +1,9 @@
+query ReadCablePath($limit: Int!, $offset: Int!) {
+  cable_paths(limit: $limit, offset: $offset) {
+    id
+    origin_id
+    destination_id
+    is_active
+    is_split
+  }
+}

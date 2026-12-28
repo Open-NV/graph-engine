@@ -1,0 +1,15 @@
+query ReadDeviceType($limit: Int!, $offset: Int!) {
+  device_types(limit: $limit, offset: $offset) {
+    id
+    manufacturer { id }
+    device_family { id }
+    model
+    part_number
+    u_height
+    is_full_depth
+    subdevice_role
+    front_image
+    rear_image
+    tags { id }
+  }
+}

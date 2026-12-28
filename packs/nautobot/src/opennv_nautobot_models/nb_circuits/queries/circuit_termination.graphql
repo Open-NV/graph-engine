@@ -1,0 +1,16 @@
+query ReadCircuitTermination($limit: Int!, $offset: Int!) {
+  circuit_terminations(limit: $limit, offset: $offset) {
+    id
+    cable { id }
+    circuit { id }
+    term_side
+    location { id }
+    provider_network { id }
+    cloud_network { id }
+    port_speed
+    upstream_speed
+    xconnect_id
+    pp_info
+    tags { id }
+  }
+}

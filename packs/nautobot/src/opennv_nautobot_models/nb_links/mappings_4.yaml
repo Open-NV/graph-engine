@@ -1,0 +1,1016 @@
+vrf:
+  dataset: nb_ipam::vrf
+  nodes: {}
+  relationships:
+    vrf__status:
+      relationship: vrf__status
+      from:
+        node: nb_ipam::vrf
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::status
+        identity:
+          id:
+            path: row.status.id
+      when_present:
+        path: row.status.id
+      properties: {}
+    vrf__tenant:
+      relationship: vrf__tenant
+      from:
+        node: nb_ipam::vrf
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.tenant.id
+      when_present:
+        path: row.tenant.id
+      properties: {}
+vrf__tags:
+  dataset: nb_ipam::vrf
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    vrf__tags:
+      relationship: vrf__tags
+      from:
+        node: nb_ipam::vrf
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+vrf_device_assignment:
+  dataset: nb_ipam::vrf_device_assignment
+  nodes: {}
+  relationships:
+    vrf_device_assignment__device:
+      relationship: vrf_device_assignment__device
+      from:
+        node: nb_ipam::vrf_device_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.device.id
+      when_present:
+        path: row.device.id
+      properties: {}
+    vrf_device_assignment__virtual_machine:
+      relationship: vrf_device_assignment__virtual_machine
+      from:
+        node: nb_ipam::vrf_device_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_virtualization::virtual_machine
+        identity:
+          id:
+            path: row.virtual_machine.id
+      when_present:
+        path: row.virtual_machine.id
+      properties: {}
+    vrf_device_assignment__virtual_device_context:
+      relationship: vrf_device_assignment__virtual_device_context
+      from:
+        node: nb_ipam::vrf_device_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::virtual_device_context
+        identity:
+          id:
+            path: row.virtual_device_context.id
+      when_present:
+        path: row.virtual_device_context.id
+      properties: {}
+certificate_profile:
+  dataset: nb_load_balancers::certificate_profile
+  nodes: {}
+  relationships:
+    certificate_profile__tenant:
+      relationship: certificate_profile__tenant
+      from:
+        node: nb_load_balancers::certificate_profile
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.tenant.id
+      when_present:
+        path: row.tenant.id
+      properties: {}
+certificate_profile__tags:
+  dataset: nb_load_balancers::certificate_profile
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    certificate_profile__tags:
+      relationship: certificate_profile__tags
+      from:
+        node: nb_load_balancers::certificate_profile
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+health_check_monitor:
+  dataset: nb_load_balancers::health_check_monitor
+  nodes: {}
+  relationships:
+    health_check_monitor__tenant:
+      relationship: health_check_monitor__tenant
+      from:
+        node: nb_load_balancers::health_check_monitor
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.tenant.id
+      when_present:
+        path: row.tenant.id
+      properties: {}
+health_check_monitor__tags:
+  dataset: nb_load_balancers::health_check_monitor
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    health_check_monitor__tags:
+      relationship: health_check_monitor__tags
+      from:
+        node: nb_load_balancers::health_check_monitor
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+load_balancer_pool:
+  dataset: nb_load_balancers::load_balancer_pool
+  nodes: {}
+  relationships:
+    load_balancer_pool__tenant:
+      relationship: load_balancer_pool__tenant
+      from:
+        node: nb_load_balancers::load_balancer_pool
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.tenant.id
+      when_present:
+        path: row.tenant.id
+      properties: {}
+load_balancer_pool__tags:
+  dataset: nb_load_balancers::load_balancer_pool
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    load_balancer_pool__tags:
+      relationship: load_balancer_pool__tags
+      from:
+        node: nb_load_balancers::load_balancer_pool
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+load_balancer_pool_member:
+  dataset: nb_load_balancers::load_balancer_pool_member
+  nodes: {}
+  relationships:
+    load_balancer_pool_member__ip_address:
+      relationship: load_balancer_pool_member__ip_address
+      from:
+        node: nb_load_balancers::load_balancer_pool_member
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::ip_address
+        identity:
+          id:
+            path: row.ip_address.id
+      when_present:
+        path: row.ip_address.id
+      properties: {}
+    load_balancer_pool_member__tenant:
+      relationship: load_balancer_pool_member__tenant
+      from:
+        node: nb_load_balancers::load_balancer_pool_member
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.tenant.id
+      when_present:
+        path: row.tenant.id
+      properties: {}
+    load_balancer_pool_member__status:
+      relationship: load_balancer_pool_member__status
+      from:
+        node: nb_load_balancers::load_balancer_pool_member
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::status
+        identity:
+          id:
+            path: row.status.id
+      when_present:
+        path: row.status.id
+      properties: {}
+load_balancer_pool_member__tags:
+  dataset: nb_load_balancers::load_balancer_pool_member
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    load_balancer_pool_member__tags:
+      relationship: load_balancer_pool_member__tags
+      from:
+        node: nb_load_balancers::load_balancer_pool_member
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+virtual_server:
+  dataset: nb_load_balancers::virtual_server
+  nodes: {}
+  relationships:
+    virtual_server__vip:
+      relationship: virtual_server__vip
+      from:
+        node: nb_load_balancers::virtual_server
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::ip_address
+        identity:
+          id:
+            path: row.vip.id
+      when_present:
+        path: row.vip.id
+      properties: {}
+    virtual_server__source_nat_pool:
+      relationship: virtual_server__source_nat_pool
+      from:
+        node: nb_load_balancers::virtual_server
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::prefix
+        identity:
+          id:
+            path: row.source_nat_pool.id
+      when_present:
+        path: row.source_nat_pool.id
+      properties: {}
+    virtual_server__device:
+      relationship: virtual_server__device
+      from:
+        node: nb_dcim::device
+        identity:
+          id:
+            path: row.device.id
+      to:
+        node: nb_load_balancers::virtual_server
+        identity:
+          id:
+            path: row.id
+      when_present:
+        path: row.device.id
+      properties: {}
+    virtual_server__device_redundancy_group:
+      relationship: virtual_server__device_redundancy_group
+      from:
+        node: nb_dcim::device_redundancy_group
+        identity:
+          id:
+            path: row.device_redundancy_group.id
+      to:
+        node: nb_load_balancers::virtual_server
+        identity:
+          id:
+            path: row.id
+      when_present:
+        path: row.device_redundancy_group.id
+      properties: {}
+    virtual_server__cloud_service:
+      relationship: virtual_server__cloud_service
+      from:
+        node: nb_cloud::cloud_service
+        identity:
+          id:
+            path: row.cloud_service.id
+      to:
+        node: nb_load_balancers::virtual_server
+        identity:
+          id:
+            path: row.id
+      when_present:
+        path: row.cloud_service.id
+      properties: {}
+    virtual_server__virtual_chassis:
+      relationship: virtual_server__virtual_chassis
+      from:
+        node: nb_dcim::virtual_chassis
+        identity:
+          id:
+            path: row.virtual_chassis.id
+      to:
+        node: nb_load_balancers::virtual_server
+        identity:
+          id:
+            path: row.id
+      when_present:
+        path: row.virtual_chassis.id
+      properties: {}
+    virtual_server__tenant:
+      relationship: virtual_server__tenant
+      from:
+        node: nb_load_balancers::virtual_server
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.tenant.id
+      when_present:
+        path: row.tenant.id
+      properties: {}
+virtual_server__tags:
+  dataset: nb_load_balancers::virtual_server
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    virtual_server__tags:
+      relationship: virtual_server__tags
+      from:
+        node: nb_load_balancers::virtual_server
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+tenant:
+  dataset: nb_tenancy::tenant
+  nodes: {}
+  relationships: {}
+tenant__tags:
+  dataset: nb_tenancy::tenant
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    tenant__tags:
+      relationship: tenant__tags
+      from:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+cluster:
+  dataset: nb_virtualization::cluster
+  nodes: {}
+  relationships:
+    cluster__tenant:
+      relationship: cluster__tenant
+      from:
+        node: nb_virtualization::cluster
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.tenant.id
+      when_present:
+        path: row.tenant.id
+      properties: {}
+    cluster__location:
+      relationship: cluster__location
+      from:
+        node: nb_virtualization::cluster
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::location
+        identity:
+          id:
+            path: row.location.id
+      when_present:
+        path: row.location.id
+      properties: {}
+cluster__tags:
+  dataset: nb_virtualization::cluster
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    cluster__tags:
+      relationship: cluster__tags
+      from:
+        node: nb_virtualization::cluster
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+virtual_machine:
+  dataset: nb_virtualization::virtual_machine
+  nodes: {}
+  relationships:
+    virtual_machine__tenant:
+      relationship: virtual_machine__tenant
+      from:
+        node: nb_virtualization::virtual_machine
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.tenant.id
+      when_present:
+        path: row.tenant.id
+      properties: {}
+    virtual_machine__platform:
+      relationship: virtual_machine__platform
+      from:
+        node: nb_virtualization::virtual_machine
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::platform
+        identity:
+          id:
+            path: row.platform.id
+      when_present:
+        path: row.platform.id
+      properties: {}
+    virtual_machine__status:
+      relationship: virtual_machine__status
+      from:
+        node: nb_virtualization::virtual_machine
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::status
+        identity:
+          id:
+            path: row.status.id
+      when_present:
+        path: row.status.id
+      properties: {}
+    virtual_machine__role:
+      relationship: virtual_machine__role
+      from:
+        node: nb_virtualization::virtual_machine
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::role
+        identity:
+          id:
+            path: row.role.id
+      when_present:
+        path: row.role.id
+      properties: {}
+    virtual_machine__primary_ip4:
+      relationship: virtual_machine__primary_ip4
+      from:
+        node: nb_virtualization::virtual_machine
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::ip_address
+        identity:
+          id:
+            path: row.primary_ip4.id
+      when_present:
+        path: row.primary_ip4.id
+      properties: {}
+    virtual_machine__primary_ip6:
+      relationship: virtual_machine__primary_ip6
+      from:
+        node: nb_virtualization::virtual_machine
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::ip_address
+        identity:
+          id:
+            path: row.primary_ip6.id
+      when_present:
+        path: row.primary_ip6.id
+      properties: {}
+    virtual_machine__software_version:
+      relationship: virtual_machine__software_version
+      from:
+        node: nb_virtualization::virtual_machine
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::software_version
+        identity:
+          id:
+            path: row.software_version.id
+      when_present:
+        path: row.software_version.id
+      properties: {}
+virtual_machine__tags:
+  dataset: nb_virtualization::virtual_machine
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    virtual_machine__tags:
+      relationship: virtual_machine__tags
+      from:
+        node: nb_virtualization::virtual_machine
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+virtual_machine__software_image_files:
+  dataset: nb_virtualization::virtual_machine
+  for_each:
+  - path: row.software_image_files
+    as: item
+  nodes: {}
+  relationships:
+    virtual_machine__software_image_files:
+      relationship: virtual_machine__software_image_files
+      from:
+        node: nb_virtualization::virtual_machine
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_dcim::software_image_file
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+vm_interface:
+  dataset: nb_virtualization::vm_interface
+  nodes: {}
+  relationships:
+    vm_interface__status:
+      relationship: vm_interface__status
+      from:
+        node: nb_virtualization::vm_interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::status
+        identity:
+          id:
+            path: row.status.id
+      when_present:
+        path: row.status.id
+      properties: {}
+    vm_interface__role:
+      relationship: vm_interface__role
+      from:
+        node: nb_virtualization::vm_interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::role
+        identity:
+          id:
+            path: row.role.id
+      when_present:
+        path: row.role.id
+      properties: {}
+    vm_interface__untagged_vlan:
+      relationship: vm_interface__untagged_vlan
+      from:
+        node: nb_virtualization::vm_interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::vlan
+        identity:
+          id:
+            path: row.untagged_vlan.id
+      when_present:
+        path: row.untagged_vlan.id
+      properties: {}
+    vm_interface__vrf:
+      relationship: vm_interface__vrf
+      from:
+        node: nb_virtualization::vm_interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::vrf
+        identity:
+          id:
+            path: row.vrf.id
+      when_present:
+        path: row.vrf.id
+      properties: {}
+vm_interface__tags:
+  dataset: nb_virtualization::vm_interface
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    vm_interface__tags:
+      relationship: vm_interface__tags
+      from:
+        node: nb_virtualization::vm_interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+vm_interface__tagged_vlans:
+  dataset: nb_virtualization::vm_interface
+  for_each:
+  - path: row.tagged_vlans
+    as: item
+  nodes: {}
+  relationships:
+    vm_interface__tagged_vlans:
+      relationship: vm_interface__tagged_vlans
+      from:
+        node: nb_virtualization::vm_interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::vlan
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+vpn:
+  dataset: nb_vpn::vpn
+  nodes: {}
+  relationships:
+    vpn__role:
+      relationship: vpn__role
+      from:
+        node: nb_vpn::vpn
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::role
+        identity:
+          id:
+            path: row.role.id
+      when_present:
+        path: row.role.id
+      properties: {}
+    vpn__tenant:
+      relationship: vpn__tenant
+      from:
+        node: nb_vpn::vpn
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.tenant.id
+      when_present:
+        path: row.tenant.id
+      properties: {}
+vpn__tags:
+  dataset: nb_vpn::vpn
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    vpn__tags:
+      relationship: vpn__tags
+      from:
+        node: nb_vpn::vpn
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+vpn_phase1_policy:
+  dataset: nb_vpn::vpn_phase1_policy
+  nodes: {}
+  relationships:
+    vpn_phase1_policy__tenant:
+      relationship: vpn_phase1_policy__tenant
+      from:
+        node: nb_vpn::vpn_phase1_policy
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.tenant.id
+      when_present:
+        path: row.tenant.id
+      properties: {}
+vpn_phase1_policy__tags:
+  dataset: nb_vpn::vpn_phase1_policy
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    vpn_phase1_policy__tags:
+      relationship: vpn_phase1_policy__tags
+      from:
+        node: nb_vpn::vpn_phase1_policy
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+vpn_phase2_policy:
+  dataset: nb_vpn::vpn_phase2_policy
+  nodes: {}
+  relationships:
+    vpn_phase2_policy__tenant:
+      relationship: vpn_phase2_policy__tenant
+      from:
+        node: nb_vpn::vpn_phase2_policy
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.tenant.id
+      when_present:
+        path: row.tenant.id
+      properties: {}
+vpn_phase2_policy__tags:
+  dataset: nb_vpn::vpn_phase2_policy
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    vpn_phase2_policy__tags:
+      relationship: vpn_phase2_policy__tags
+      from:
+        node: nb_vpn::vpn_phase2_policy
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+vpn_profile:
+  dataset: nb_vpn::vpn_profile
+  nodes: {}
+  relationships:
+    vpn_profile__role:
+      relationship: vpn_profile__role
+      from:
+        node: nb_vpn::vpn_profile
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::role
+        identity:
+          id:
+            path: row.role.id
+      when_present:
+        path: row.role.id
+      properties: {}
+    vpn_profile__tenant:
+      relationship: vpn_profile__tenant
+      from:
+        node: nb_vpn::vpn_profile
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.tenant.id
+      when_present:
+        path: row.tenant.id
+      properties: {}
+vpn_profile__tags:
+  dataset: nb_vpn::vpn_profile
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    vpn_profile__tags:
+      relationship: vpn_profile__tags
+      from:
+        node: nb_vpn::vpn_profile
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+vpn_tunnel:
+  dataset: nb_vpn::vpn_tunnel
+  nodes: {}
+  relationships:
+    vpn_tunnel__role:
+      relationship: vpn_tunnel__role
+      from:
+        node: nb_vpn::vpn_tunnel
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::role
+        identity:
+          id:
+            path: row.role.id
+      when_present:
+        path: row.role.id
+      properties: {}
+    vpn_tunnel__status:
+      relationship: vpn_tunnel__status
+      from:
+        node: nb_vpn::vpn_tunnel
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::status
+        identity:
+          id:
+            path: row.status.id
+      when_present:
+        path: row.status.id
+      properties: {}
+    vpn_tunnel__tenant:
+      relationship: vpn_tunnel__tenant
+      from:
+        node: nb_vpn::vpn_tunnel
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.tenant.id
+      when_present:
+        path: row.tenant.id
+      properties: {}

@@ -1,0 +1,13 @@
+query ReadSoftwareImageFile($limit: Int!, $offset: Int!) {
+  software_image_files(limit: $limit, offset: $offset) {
+    id
+    software_version { id }
+    image_file_name
+    image_file_checksum
+    hashing_algorithm
+    image_file_size
+    default_image
+    status { id }
+    tags { id }
+  }
+}

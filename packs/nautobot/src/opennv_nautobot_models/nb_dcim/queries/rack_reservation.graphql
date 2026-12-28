@@ -1,0 +1,8 @@
+query ReadRackReservation($limit: Int!, $offset: Int!) {
+  rack_reservations(limit: $limit, offset: $offset) {
+    id
+    rack { id }
+    tenant { id }
+    tags { id }
+  }
+}

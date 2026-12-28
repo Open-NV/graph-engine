@@ -1,0 +1,13 @@
+query ReadVPNPhase1Policy($limit: Int!, $offset: Int!) {
+  vpn_phase_1_policies(limit: $limit, offset: $offset) {
+    id
+    name
+    ike_version
+    aggressive_mode
+    lifetime_seconds
+    lifetime_kb
+    authentication_method
+    tenant { id }
+    tags { id }
+  }
+}

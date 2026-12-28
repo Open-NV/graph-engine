@@ -1,0 +1,7 @@
+nic:
+  target: nb_dcim::interface
+  properties:
+    company_nic_id:
+      type: string
+      description: Synthetic NIC catalog identifier
+      required: false

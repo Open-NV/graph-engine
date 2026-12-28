@@ -1,0 +1,9 @@
+query ReadPlatform($limit: Int!, $offset: Int!) {
+  platforms(limit: $limit, offset: $offset) {
+    id
+    name
+    manufacturer { id }
+    network_driver
+    napalm_driver
+  }
+}

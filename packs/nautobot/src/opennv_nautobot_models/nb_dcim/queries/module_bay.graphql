@@ -1,0 +1,13 @@
+query ReadModuleBay($limit: Int!, $offset: Int!) {
+  module_bays(limit: $limit, offset: $offset) {
+    id
+    parent_device { id }
+    parent_module { id }
+    module_family { id }
+    requires_first_party_modules
+    name
+    position
+    label
+    tags { id }
+  }
+}

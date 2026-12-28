@@ -1,0 +1,22 @@
+query ReadRack($limit: Int!, $offset: Int!) {
+  racks(limit: $limit, offset: $offset) {
+    id
+    name
+    status { id }
+    role { id }
+    facility_id
+    location { id }
+    rack_group { id }
+    tenant { id }
+    serial
+    asset_tag
+    type
+    width
+    u_height
+    desc_units
+    outer_width
+    outer_depth
+    outer_unit
+    tags { id }
+  }
+}

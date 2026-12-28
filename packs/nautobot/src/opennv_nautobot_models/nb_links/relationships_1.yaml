@@ -1,0 +1,512 @@
+circuit__status:
+  type: HAS_STATUS
+  from: nb_circuits::circuit
+  to: nb_extras::status
+  description: circuits.circuit.status references extras.status.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+circuit__tenant:
+  type: BELONGS_TO
+  from: nb_circuits::circuit
+  to: nb_tenancy::tenant
+  description: circuits.circuit.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+circuit__tags:
+  type: TAGGED_WITH
+  from: nb_circuits::circuit
+  to: nb_extras::tag
+  description: circuits.circuit.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+circuit_termination__cable:
+  type: TERMINATES_ON
+  from: nb_circuits::circuit_termination
+  to: nb_dcim::cable
+  description: circuits.circuittermination.cable references dcim.cable.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+circuit_termination___path:
+  type: ON_CABLE_PATH
+  from: nb_circuits::circuit_termination
+  to: nb_dcim::cable_path
+  description: circuits.circuittermination._path references dcim.cablepath.
+  fact: derived
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+circuit_termination__location:
+  type: AT_LOCATION
+  from: nb_circuits::circuit_termination
+  to: nb_dcim::location
+  description: circuits.circuittermination.location references dcim.location.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+circuit_termination__cloud_network:
+  type: HAS_CLOUD_NETWORK
+  from: nb_circuits::circuit_termination
+  to: nb_cloud::cloud_network
+  description: circuits.circuittermination.cloud_network references cloud.cloudnetwork.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+circuit_termination__tags:
+  type: TAGGED_WITH
+  from: nb_circuits::circuit_termination
+  to: nb_extras::tag
+  description: circuits.circuittermination.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+provider__tags:
+  type: TAGGED_WITH
+  from: nb_circuits::provider
+  to: nb_extras::tag
+  description: circuits.provider.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+provider_network__tags:
+  type: TAGGED_WITH
+  from: nb_circuits::provider_network
+  to: nb_extras::tag
+  description: circuits.providernetwork.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cloud_account__provider:
+  type: HAS_PROVIDER
+  from: nb_cloud::cloud_account
+  to: nb_dcim::manufacturer
+  description: cloud.cloudaccount.provider references dcim.manufacturer.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cloud_account__tags:
+  type: TAGGED_WITH
+  from: nb_cloud::cloud_account
+  to: nb_extras::tag
+  description: cloud.cloudaccount.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cloud_network__tags:
+  type: TAGGED_WITH
+  from: nb_cloud::cloud_network
+  to: nb_extras::tag
+  description: cloud.cloudnetwork.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cloud_network_prefix_assignment__prefix:
+  type: HAS_PREFIX
+  from: nb_cloud::cloud_network_prefix_assignment
+  to: nb_ipam::prefix
+  description: cloud.cloudnetworkprefixassignment.prefix references ipam.prefix.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cloud_resource_type__provider:
+  type: HAS_PROVIDER
+  from: nb_cloud::cloud_resource_type
+  to: nb_dcim::manufacturer
+  description: cloud.cloudresourcetype.provider references dcim.manufacturer.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cloud_resource_type__tags:
+  type: TAGGED_WITH
+  from: nb_cloud::cloud_resource_type
+  to: nb_extras::tag
+  description: cloud.cloudresourcetype.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cloud_service__tags:
+  type: TAGGED_WITH
+  from: nb_cloud::cloud_service
+  to: nb_extras::tag
+  description: cloud.cloudservice.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cable__status:
+  type: HAS_STATUS
+  from: nb_dcim::cable
+  to: nb_extras::status
+  description: dcim.cable.status references extras.status.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cable__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::cable
+  to: nb_extras::tag
+  description: dcim.cable.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+console_port__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::console_port
+  to: nb_extras::tag
+  description: dcim.consoleport.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+console_server_port__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::console_server_port
+  to: nb_extras::tag
+  description: dcim.consoleserverport.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+controller__status:
+  type: HAS_STATUS
+  from: nb_dcim::controller
+  to: nb_extras::status
+  description: dcim.controller.status references extras.status.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+controller__role:
+  type: HAS_ROLE
+  from: nb_dcim::controller
+  to: nb_extras::role
+  description: dcim.controller.role references extras.role.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+controller__tenant:
+  type: BELONGS_TO
+  from: nb_dcim::controller
+  to: nb_tenancy::tenant
+  description: dcim.controller.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+controller__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::controller
+  to: nb_extras::tag
+  description: dcim.controller.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+controller_managed_device_group__tenant:
+  type: BELONGS_TO
+  from: nb_dcim::controller_managed_device_group
+  to: nb_tenancy::tenant
+  description: dcim.controllermanageddevicegroup.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+controller_managed_device_group__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::controller_managed_device_group
+  to: nb_extras::tag
+  description: dcim.controllermanageddevicegroup.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device__status:
+  type: HAS_STATUS
+  from: nb_dcim::device
+  to: nb_extras::status
+  description: dcim.device.status references extras.status.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device__role:
+  type: HAS_ROLE
+  from: nb_dcim::device
+  to: nb_extras::role
+  description: dcim.device.role references extras.role.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device__tenant:
+  type: BELONGS_TO
+  from: nb_dcim::device
+  to: nb_tenancy::tenant
+  description: dcim.device.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device__primary_ip4:
+  type: PRIMARY_IPV4
+  from: nb_dcim::device
+  to: nb_ipam::ip_address
+  description: dcim.device.primary_ip4 references ipam.ipaddress.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device__primary_ip6:
+  type: PRIMARY_IPV6
+  from: nb_dcim::device
+  to: nb_ipam::ip_address
+  description: dcim.device.primary_ip6 references ipam.ipaddress.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}

@@ -1,0 +1,8 @@
+query ReadCloudAccount($limit: Int!, $offset: Int!) {
+  cloud_accounts(limit: $limit, offset: $offset) {
+    id
+    name
+    provider { id }
+    tags { id }
+  }
+}

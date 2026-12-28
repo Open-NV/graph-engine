@@ -1,0 +1,1102 @@
+apiVersion: graphmodel-tests/v1alpha1
+kind: GraphDataset
+metadata:
+  id: paths
+  description: Sparse synthetic records for a single service.
+  origin: synthetic
+  visibility: public
+context:
+  graph_scope_id: demo
+  source_instances:
+    nautobot: fixture-nautobot
+datasets:
+  company::addresses:
+    format: graphql_pages
+    files:
+    - path: tests/company.json
+      sha256: 0061692cb925923711afa059a157b7810c9cd4ba7ef1f4c5968e6eb05f6f137e
+    record_count: 1
+    query_sha256: 9eea8b9ca1bdd5703a448c380ebd4144aff4c22033c427219a5bbc0d832ecf19
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  company::application:
+    format: graphql_pages
+    files:
+    - path: tests/company.json
+      sha256: 0061692cb925923711afa059a157b7810c9cd4ba7ef1f4c5968e6eb05f6f137e
+    record_count: 1
+    query_sha256: db3d2ce2a90b34fbb3675ecb4574e15ca6cd2ee2c7f1f40c89e7de205bbd6fd1
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  company::binding:
+    format: graphql_pages
+    files:
+    - path: tests/company.json
+      sha256: 0061692cb925923711afa059a157b7810c9cd4ba7ef1f4c5968e6eb05f6f137e
+    record_count: 1
+    query_sha256: e82b99e1d0952c665c10230bfd19a05a0bd64343d07d34106b449ce0e966927a
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  company::deployment:
+    format: graphql_pages
+    files:
+    - path: tests/company.json
+      sha256: 0061692cb925923711afa059a157b7810c9cd4ba7ef1f4c5968e6eb05f6f137e
+    record_count: 1
+    query_sha256: f45fd877fe98d5751ced1fc46535569c559a6224c30e8b44c62ba9753dc16f96
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  company::neighbor:
+    format: graphql_pages
+    files:
+    - path: tests/company.json
+      sha256: 0061692cb925923711afa059a157b7810c9cd4ba7ef1f4c5968e6eb05f6f137e
+    record_count: 1
+    query_sha256: 98be5de21dff17cf8ab908b4d86c1c25912eb461abe010fc8d672e7ba14704bd
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  company::wide_ip:
+    format: graphql_pages
+    files:
+    - path: tests/company.json
+      sha256: 0061692cb925923711afa059a157b7810c9cd4ba7ef1f4c5968e6eb05f6f137e
+    record_count: 1
+    query_sha256: d38ad19fbbdab04a5f940ebf542dfb76cf0c5864950cc07d213a0a2138744d51
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_circuits::circuit:
+    format: graphql_pages
+    files:
+    - path: tests/nb_circuits.json
+      sha256: 6eb4b38fd31b47edbfeb5397ff4765d3901a47f9d844f18e9b6bfadd5d9b0de5
+    record_count: 0
+    query_sha256: c0e1a902848b9f7a7ec3473b3fbae3741185ea360a21a67329e1e366c053653a
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_circuits::circuit_termination:
+    format: graphql_pages
+    files:
+    - path: tests/nb_circuits.json
+      sha256: 6eb4b38fd31b47edbfeb5397ff4765d3901a47f9d844f18e9b6bfadd5d9b0de5
+    record_count: 0
+    query_sha256: fdb8ba29878035dbb1a40699ce08a8aeffee8eebba89fe1ce08346c7229e6dca
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_circuits::circuit_type:
+    format: graphql_pages
+    files:
+    - path: tests/nb_circuits.json
+      sha256: 6eb4b38fd31b47edbfeb5397ff4765d3901a47f9d844f18e9b6bfadd5d9b0de5
+    record_count: 0
+    query_sha256: c28fea836cd8d8f5a83d46eeb0f28bb3c29d18d97f375e44c3d4e18ddcddfaae
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_circuits::provider:
+    format: graphql_pages
+    files:
+    - path: tests/nb_circuits.json
+      sha256: 6eb4b38fd31b47edbfeb5397ff4765d3901a47f9d844f18e9b6bfadd5d9b0de5
+    record_count: 0
+    query_sha256: db263963c8d9698f670e3ee9246f58d5c3dc3b20d027958a392a609216aeb891
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_circuits::provider_network:
+    format: graphql_pages
+    files:
+    - path: tests/nb_circuits.json
+      sha256: 6eb4b38fd31b47edbfeb5397ff4765d3901a47f9d844f18e9b6bfadd5d9b0de5
+    record_count: 0
+    query_sha256: 2d58da2217ff25f9762f86591606b2196be85ee8ed9aa02be2baea95d75783c3
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_cloud::cloud_account:
+    format: graphql_pages
+    files:
+    - path: tests/nb_cloud.json
+      sha256: f3a0f75e9ed3a2683724bbaddfbee808677e29f30fddeaca7a6ab0d5b564f85e
+    record_count: 0
+    query_sha256: a23394ef3572e9e19b036c072d8a20b79b970e174f07780e6d3b3e4ce3e25fd6
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_cloud::cloud_network:
+    format: graphql_pages
+    files:
+    - path: tests/nb_cloud.json
+      sha256: f3a0f75e9ed3a2683724bbaddfbee808677e29f30fddeaca7a6ab0d5b564f85e
+    record_count: 0
+    query_sha256: f4f29a4fc64fed1bea0a4fc86e8bf14b8adb35c8f1de55b7128b6ccfbed44257
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_cloud::cloud_network_prefix_assignment:
+    format: graphql_pages
+    files:
+    - path: tests/nb_cloud.json
+      sha256: f3a0f75e9ed3a2683724bbaddfbee808677e29f30fddeaca7a6ab0d5b564f85e
+    record_count: 0
+    query_sha256: c5d9018421cb67814a75ee1b4195404beebf682e5013b03b481a77b7d010b920
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_cloud::cloud_resource_type:
+    format: graphql_pages
+    files:
+    - path: tests/nb_cloud.json
+      sha256: f3a0f75e9ed3a2683724bbaddfbee808677e29f30fddeaca7a6ab0d5b564f85e
+    record_count: 0
+    query_sha256: 6709bbd9e5a499894dabac4d7c7288c8f32d884b976a879a51abcd520d44e175
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_cloud::cloud_service:
+    format: graphql_pages
+    files:
+    - path: tests/nb_cloud.json
+      sha256: f3a0f75e9ed3a2683724bbaddfbee808677e29f30fddeaca7a6ab0d5b564f85e
+    record_count: 0
+    query_sha256: 0d218d2b47e307cc45e51729f50c2e7942f1abcb80f5b366e67472d2e50a95de
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_cloud::cloud_service_network_assignment:
+    format: graphql_pages
+    files:
+    - path: tests/nb_cloud.json
+      sha256: f3a0f75e9ed3a2683724bbaddfbee808677e29f30fddeaca7a6ab0d5b564f85e
+    record_count: 0
+    query_sha256: c493ca472afe181132c097ff4f32fe01fc5da369fbad798e653fc0c20909e31c
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::cable:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 1
+    query_sha256: b45634b6e415609b9e36ca2d8c0c042b44cdd03408515640e2ccbe5a2c112626
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::cable_path:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 76062c6dec2f295b94f0631fd83d8f8be6a1749a15ec4516767c042aff2f1c59
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::console_port:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 0b447fc8848806cf806472942a24f26aa761d2aa10d910af588011d7356a402b
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::console_port_template:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 0ed28b39b6fea73252eb5c8ffd6b7aa6ed58b2edf9851724e2b6994b4e36937c
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::console_server_port:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 130d6c710efbe2732eddd1db1c337df647ca33a0aab4873867afe70d03a56ddd
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::console_server_port_template:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 323e5dcc90e07288c0ba0dd0f89f3db797650267475ed9194a40db459069410c
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::controller:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 2c10fd031c249b8651b61cfdd5cdae1dd605a5014405299b3b6c4c32788eb49b
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::controller_managed_device_group:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: f61340fb11b2f4b7d7a12a3739274d0898b0c118336eb77d54a8a22143de6295
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::device:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 2
+    query_sha256: 530a3abbfc31226ca86c2e63930446e79bb8a33670b713776f6e9d781617f845
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::device_bay:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: f8b2c269af98b1909800daa0503126b12d34c1aea1c19226c3c162f65aa46ca6
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::device_bay_template:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 1210cc2a47163769352180a1ddccc690d3ba5a52b7c6cfe03f834c6a9687e961
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::device_cluster_assignment:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: e6be938cfcd13a88a233f6302d2335b22ff51be27224ebe03c5cded07d5ecfc4
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::device_family:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 9c5c26600446f8607c86129dab0906dfc7f63c6a1e7aafcd62494d85d96286bf
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::device_redundancy_group:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 945b3b667cd41640cd11e1a8cfe1d197bfa5bc6619aa2a486c05760e717408d1
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::device_type:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 030857c806b385b0086d57b70110447572ea2e839cdb8893ed72f8b0060f8065
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::device_type_to_software_image_file:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 85d0bf150f1f41b80bec68f32f50d729c744aec48949046989b7154e199e9725
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::front_port:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: b772030a5ca0e966c0722864bb48348f4256977e866b00fbebd7d93827990694
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::front_port_template:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 2c122780385c59b9ee90a61d5b8ad0109a501fdb00643c0bace1c27ed3e609ac
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::interface:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 2
+    query_sha256: 4f6c11ed5382d995a5533b886cfc03bdf092bf10e836e7963c92d16987c8be3b
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::interface_redundancy_group:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: d86ef23356fcbbee622c906fad5df49f3d648f9b409060f69d54dc93bc0e086d
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::interface_redundancy_group_association:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 3171654b7494f11b45ab5183ab478f686917e0c2d31054b581bcaab81ab6bd47
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::interface_template:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 4396045afc3ce5a2e06a66fc9a241ce183a38f266c28f382855ad396c16d99a6
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::interface_vdc_assignment:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 4265e741c28d33a3a05e2ffa87a8e1ee0e15c01c9b3eea6b4f334a84ebe68995
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::inventory_item:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: c81d9220c02e2afada26892382e5087776c10b9b5447fddb295d13b4e0e1d542
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::location:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 588b60a05ec111e00b566d71c1008aba5b7d552fd0c9a1d5df7de7f116e03cfb
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::location_type:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 414a99f13e8a6e605b8b73ee617eb63341289b136f3d5528b2abe0f47426e711
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::manufacturer:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 27ab98cc6d21502e3b400d896ccbef37e399e75f9ad140ebf8bd3f5ce62a69ae
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::module:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: c90e91db74c78f3aafa1b3aaf837dac09d0743735413a98fd8221a2f8c5e88f6
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::module_bay:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: ae814cee329da70486dd64a1396667edc44232e4978a075a5eb264d85aa1ae0b
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::module_bay_template:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 3d72f5a6093cd3fb692331d2b56b95674bfa281fa1e6e2e64d9a972e9a06d0e6
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::module_family:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 720cde16cc3159a9d33414651c734507c2e1fb372cdcc96969c67d53061f0706
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::module_type:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: d88b69f3013368ff11580ade75212ede75b85d9d09f3aab4caa5ec05f572b0c4
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::platform:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: fedd33d53e17eb367b98e54aa229e5ef5602312552233a3887e947f22d832519
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::power_feed:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 1f0bc1006b18930dee14e12e3484cdec05ce68413ce7d55b0d3f19f2c78833c9
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::power_outlet:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: db1310f6ed5ff2124dc0a482985124b7c44eaf2e7dfbc80ff4be25baf2da8aaa
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::power_outlet_template:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 2e23f4e03c92ef2b85b14b9919b964bfbb708048fb8e4e1854b3356424a016d1
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::power_panel:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 3e1eee26a447d161228d174762a9dd4d667ef32822e2ecdf9b6216e6f57136af
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::power_port:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: afe60351a0e3c0680a8d173b36737323401024a43cd1fb3cb731b923de2dc9a7
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::power_port_template:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 33f6770c1ee79c7882a67c311c480257ddaa0ae0c967a431a15e61a26e2e001d
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::rack:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 072b652e27366548071cfd1558c594b7ae45b0d30d390fb4cc74533ab333d57f
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::rack_group:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 094ab4553740463eddc791ee825dd53c960cb5cc5a91aa83a39b9ff20880e8b4
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::rack_reservation:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 7116a15fdaea57643ced2445e05b1db3ac3dd7a4765567fd5222b2d204688da2
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::rear_port:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 9e2737b1f8b468e9955d745bd8ecea564e9f60e6772f23f707b2cf2301347f8f
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::rear_port_template:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 84c449125be73ed067a1a36b32bd7403420628db928a13eca0419fa5592adcff
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::software_image_file:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 57a823914ffac8d0d07cac8b854be0de64f685e79f36bec1fd5f1ded39dd1dc6
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::software_version:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 86c8f54f744f76695cc16cd6f392f4538494206d49ee5b859e738eb89dad5bc6
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::virtual_chassis:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 614d0529502a29bd5e40b1b3b0dc5a8e4ab8cad6b458c5248f7f7513f3a88f51
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_dcim::virtual_device_context:
+    format: graphql_pages
+    files:
+    - path: tests/nb_dcim.json
+      sha256: 2a2ad6c8dd426f97d59a1a23c4f5fd097b7a60122338fa8c34dff7e58eab495c
+    record_count: 0
+    query_sha256: 574d482310a6818aa28abb8a19fd0f8f62b0abae42ae5797ff28436f3e77532e
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_extras::role:
+    format: graphql_pages
+    files:
+    - path: tests/nb_extras.json
+      sha256: 0dcaef31cbbdd26b5d19e30e59715255c7fa638f0ea5823f368602879db63579
+    record_count: 0
+    query_sha256: efa07fdb56c226ec985db457cae683e52b5e77738fb95047e924ccc92b2e885b
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_extras::status:
+    format: graphql_pages
+    files:
+    - path: tests/nb_extras.json
+      sha256: 0dcaef31cbbdd26b5d19e30e59715255c7fa638f0ea5823f368602879db63579
+    record_count: 0
+    query_sha256: 36bfeaa12b557acdcb5d4f77413a533f78189785d589a1831fbe081c63937ac6
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_extras::tag:
+    format: graphql_pages
+    files:
+    - path: tests/nb_extras.json
+      sha256: 0dcaef31cbbdd26b5d19e30e59715255c7fa638f0ea5823f368602879db63579
+    record_count: 0
+    query_sha256: a8dc0732bbb55ca133236d811a389621e910bc61d38a1f0f0a1de3a056c3c9b3
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_ipam::ip_address:
+    format: graphql_pages
+    files:
+    - path: tests/nb_ipam.json
+      sha256: 7c58e762e287ecd097bff4cc8a35ad3a5aaaad3d6044004c46b1976b62682207
+    record_count: 3
+    query_sha256: 922426517fe946990800a87aa9819691507a2136214976f6046d003e82095a6f
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_ipam::ip_address_to_interface:
+    format: graphql_pages
+    files:
+    - path: tests/nb_ipam.json
+      sha256: 7c58e762e287ecd097bff4cc8a35ad3a5aaaad3d6044004c46b1976b62682207
+    record_count: 1
+    query_sha256: 30d4ed672fadcaab3f0f79daa75bd1729ec48f743a1ef3e67fd5ae09f0062584
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_ipam::namespace:
+    format: graphql_pages
+    files:
+    - path: tests/nb_ipam.json
+      sha256: 7c58e762e287ecd097bff4cc8a35ad3a5aaaad3d6044004c46b1976b62682207
+    record_count: 2
+    query_sha256: 4a2e61308fa41f3a50c70ac7ebb8b77f659dfce88770c59a0df8ae017c16de16
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_ipam::prefix:
+    format: graphql_pages
+    files:
+    - path: tests/nb_ipam.json
+      sha256: 7c58e762e287ecd097bff4cc8a35ad3a5aaaad3d6044004c46b1976b62682207
+    record_count: 2
+    query_sha256: e48c29673e035fd17f1e9603858d8da45529ff19b9b4d2e186f644a369c01046
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_ipam::prefix_location_assignment:
+    format: graphql_pages
+    files:
+    - path: tests/nb_ipam.json
+      sha256: 7c58e762e287ecd097bff4cc8a35ad3a5aaaad3d6044004c46b1976b62682207
+    record_count: 0
+    query_sha256: 7b2f82ccfba871bbe24f523906a9db709296a182a666025f2cdcbc8725ae2f84
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_ipam::rir:
+    format: graphql_pages
+    files:
+    - path: tests/nb_ipam.json
+      sha256: 7c58e762e287ecd097bff4cc8a35ad3a5aaaad3d6044004c46b1976b62682207
+    record_count: 0
+    query_sha256: e9eb4a15400e218d39706e9d532c24009758bbe65cb10ded203db185f9cdd9f3
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_ipam::route_target:
+    format: graphql_pages
+    files:
+    - path: tests/nb_ipam.json
+      sha256: 7c58e762e287ecd097bff4cc8a35ad3a5aaaad3d6044004c46b1976b62682207
+    record_count: 0
+    query_sha256: ce5baaf241c8753bf0ed39cd2d652395338ab7dd86027cc3bb64da1a17a3687f
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_ipam::service:
+    format: graphql_pages
+    files:
+    - path: tests/nb_ipam.json
+      sha256: 7c58e762e287ecd097bff4cc8a35ad3a5aaaad3d6044004c46b1976b62682207
+    record_count: 0
+    query_sha256: 04ad8f5cc83d2ea1e39b3ea083f005a03857c927f787a76d4a76074faaa528c3
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_ipam::vlan:
+    format: graphql_pages
+    files:
+    - path: tests/nb_ipam.json
+      sha256: 7c58e762e287ecd097bff4cc8a35ad3a5aaaad3d6044004c46b1976b62682207
+    record_count: 0
+    query_sha256: 4463cd012a581dc36a0dd965e37b2feb68898508f6f9764f3998b40235f5352f
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_ipam::vlan_group:
+    format: graphql_pages
+    files:
+    - path: tests/nb_ipam.json
+      sha256: 7c58e762e287ecd097bff4cc8a35ad3a5aaaad3d6044004c46b1976b62682207
+    record_count: 0
+    query_sha256: 9283b5a4d930c42320b24ada7d2710fd8ae17081352ac6112e2d2b8e2ca50bc8
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_ipam::vlan_location_assignment:
+    format: graphql_pages
+    files:
+    - path: tests/nb_ipam.json
+      sha256: 7c58e762e287ecd097bff4cc8a35ad3a5aaaad3d6044004c46b1976b62682207
+    record_count: 0
+    query_sha256: 3c5a0f267ab39b632513cf2a49dd7e2bdeb5a2318b9831ebaed754138717a476
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_ipam::vrf:
+    format: graphql_pages
+    files:
+    - path: tests/nb_ipam.json
+      sha256: 7c58e762e287ecd097bff4cc8a35ad3a5aaaad3d6044004c46b1976b62682207
+    record_count: 0
+    query_sha256: 7a48fd671e475adf9b6fc3ad5631b353a4b0cc35b6ba319c11c5c898f30be332
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_ipam::vrf_device_assignment:
+    format: graphql_pages
+    files:
+    - path: tests/nb_ipam.json
+      sha256: 7c58e762e287ecd097bff4cc8a35ad3a5aaaad3d6044004c46b1976b62682207
+    record_count: 0
+    query_sha256: 9e05cf9a1e1051aba30248bcf8f0a2e29bad9e2e233a17b5fb57430ba7389192
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_ipam::vrf_prefix_assignment:
+    format: graphql_pages
+    files:
+    - path: tests/nb_ipam.json
+      sha256: 7c58e762e287ecd097bff4cc8a35ad3a5aaaad3d6044004c46b1976b62682207
+    record_count: 0
+    query_sha256: 95b95e747347be44b041f6d2d54163c5aaa3c569f6288c17347431d620b9e1ee
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_load_balancers::certificate_profile:
+    format: graphql_pages
+    files:
+    - path: tests/nb_load_balancers.json
+      sha256: 5573d5f81420870a81162ac0f667ea82a553cc09a3bdd937d69bd9cd759ccc43
+    record_count: 0
+    query_sha256: ea55dd717e2c40a9aa729f256d9303a8d596bc1fed79e10c5d6c76419e5ae80c
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_load_balancers::health_check_monitor:
+    format: graphql_pages
+    files:
+    - path: tests/nb_load_balancers.json
+      sha256: 5573d5f81420870a81162ac0f667ea82a553cc09a3bdd937d69bd9cd759ccc43
+    record_count: 0
+    query_sha256: 8fbce210f4bde11764f5f4fa4c13b504134bc3b04f4d7f9f118f936d9b9914bd
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_load_balancers::load_balancer_pool:
+    format: graphql_pages
+    files:
+    - path: tests/nb_load_balancers.json
+      sha256: 5573d5f81420870a81162ac0f667ea82a553cc09a3bdd937d69bd9cd759ccc43
+    record_count: 1
+    query_sha256: 740aff0d5d1c7fc67b5347c8c1e57f50fc461329d2228979e1a8c1c34350a017
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_load_balancers::load_balancer_pool_member:
+    format: graphql_pages
+    files:
+    - path: tests/nb_load_balancers.json
+      sha256: 5573d5f81420870a81162ac0f667ea82a553cc09a3bdd937d69bd9cd759ccc43
+    record_count: 1
+    query_sha256: 09fcaca6d45899bca62fe04d56d30b188b671d5f8285dc4e7174f3ca13d14ea8
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_load_balancers::load_balancer_pool_member_certificate_profile_assignment:
+    format: graphql_pages
+    files:
+    - path: tests/nb_load_balancers.json
+      sha256: 5573d5f81420870a81162ac0f667ea82a553cc09a3bdd937d69bd9cd759ccc43
+    record_count: 0
+    query_sha256: 4dd4f0886e1e9fa9ac5afa2a94d740b82f624f2206977dccd4f022c670e0f8eb
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_load_balancers::virtual_server:
+    format: graphql_pages
+    files:
+    - path: tests/nb_load_balancers.json
+      sha256: 5573d5f81420870a81162ac0f667ea82a553cc09a3bdd937d69bd9cd759ccc43
+    record_count: 1
+    query_sha256: be388ebe639074563ca239d1c7fb15758869f12cf169ad29c4aa92d9cf4067e1
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_load_balancers::virtual_server_certificate_profile_assignment:
+    format: graphql_pages
+    files:
+    - path: tests/nb_load_balancers.json
+      sha256: 5573d5f81420870a81162ac0f667ea82a553cc09a3bdd937d69bd9cd759ccc43
+    record_count: 0
+    query_sha256: 8bc38bca47c3dd9087fc5ae8b14927c5f080cbba106d4603c11643aa01460ff8
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_tenancy::tenant:
+    format: graphql_pages
+    files:
+    - path: tests/nb_tenancy.json
+      sha256: ff0a5063efc070dd8638e8ae42a8ce77f11291fd78eb27c19fee4308795eb056
+    record_count: 0
+    query_sha256: 3779f97e9f4d281ba67a9fe6fdec5df0309755a09673a07e094038965d4b9f81
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_tenancy::tenant_group:
+    format: graphql_pages
+    files:
+    - path: tests/nb_tenancy.json
+      sha256: ff0a5063efc070dd8638e8ae42a8ce77f11291fd78eb27c19fee4308795eb056
+    record_count: 0
+    query_sha256: 75a6399c5e9c074c21096a9a3346778e64b3ca9dc664a6f6abc5d33dadc3d429
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_virtualization::cluster:
+    format: graphql_pages
+    files:
+    - path: tests/nb_virtualization.json
+      sha256: 1125522a70cf398a9abed0fe4bda2314fe341aad50b6e6e864dfeb5a61e4a076
+    record_count: 0
+    query_sha256: 4bf0f80fbafcc3ce73cdd2278764520d2bc3e68e63192af9b6a7fcbe4ba5c2b9
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_virtualization::cluster_group:
+    format: graphql_pages
+    files:
+    - path: tests/nb_virtualization.json
+      sha256: 1125522a70cf398a9abed0fe4bda2314fe341aad50b6e6e864dfeb5a61e4a076
+    record_count: 0
+    query_sha256: 2802f4d7d0c0671c0ac2dba6068e2e7be837861f4f280063d026f674a2fe957a
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_virtualization::cluster_type:
+    format: graphql_pages
+    files:
+    - path: tests/nb_virtualization.json
+      sha256: 1125522a70cf398a9abed0fe4bda2314fe341aad50b6e6e864dfeb5a61e4a076
+    record_count: 0
+    query_sha256: f53859445588c47cc150b4bb74a3dac96bfe681f92eb3e7699ecc8b7a1917c59
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_virtualization::virtual_machine:
+    format: graphql_pages
+    files:
+    - path: tests/nb_virtualization.json
+      sha256: 1125522a70cf398a9abed0fe4bda2314fe341aad50b6e6e864dfeb5a61e4a076
+    record_count: 0
+    query_sha256: d75393dfe130dc1435535f4cf448d9c7bff9544f42c61b2277db7c9dff0debd7
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_virtualization::vm_interface:
+    format: graphql_pages
+    files:
+    - path: tests/nb_virtualization.json
+      sha256: 1125522a70cf398a9abed0fe4bda2314fe341aad50b6e6e864dfeb5a61e4a076
+    record_count: 0
+    query_sha256: 63c45bfa8c7f2370107105b57b701842041439fcaaa1680273aed130b97f5203
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_vpn::vpn:
+    format: graphql_pages
+    files:
+    - path: tests/nb_vpn.json
+      sha256: f3326c36607f5917c81a036adf5d929375544134c27291621bacf8794f673457
+    record_count: 0
+    query_sha256: 4651224ebd31fc6545f46ce9d3b50b95c21a1b009f6fdf2847d17d016fcb0e72
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_vpn::vpn_phase1_policy:
+    format: graphql_pages
+    files:
+    - path: tests/nb_vpn.json
+      sha256: f3326c36607f5917c81a036adf5d929375544134c27291621bacf8794f673457
+    record_count: 0
+    query_sha256: 2b56adcdb00619c80f6d2bb239327a154f72a5f2135eabad4a4fa2932715aed1
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_vpn::vpn_phase2_policy:
+    format: graphql_pages
+    files:
+    - path: tests/nb_vpn.json
+      sha256: f3326c36607f5917c81a036adf5d929375544134c27291621bacf8794f673457
+    record_count: 0
+    query_sha256: 305eb35e7246d423f121e87064c5a75b2a329d5c72e96c3e7dc6a2889a678649
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_vpn::vpn_profile:
+    format: graphql_pages
+    files:
+    - path: tests/nb_vpn.json
+      sha256: f3326c36607f5917c81a036adf5d929375544134c27291621bacf8794f673457
+    record_count: 0
+    query_sha256: 666b1bd1c9d57b626548209762bf653022c1d26bce818ec2e581799fbe9ec73b
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_vpn::vpn_profile_phase1_policy_assignment:
+    format: graphql_pages
+    files:
+    - path: tests/nb_vpn.json
+      sha256: f3326c36607f5917c81a036adf5d929375544134c27291621bacf8794f673457
+    record_count: 0
+    query_sha256: 3f959e664ad2fe22ded38c5ab81cdba8f7556b8ed572f834e79567b741407fff
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_vpn::vpn_profile_phase2_policy_assignment:
+    format: graphql_pages
+    files:
+    - path: tests/nb_vpn.json
+      sha256: f3326c36607f5917c81a036adf5d929375544134c27291621bacf8794f673457
+    record_count: 0
+    query_sha256: 8afc79f7e0d9a257198b30a1001591becf57ba18fa51def1557b4b8041bc3935
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_vpn::vpn_tunnel:
+    format: graphql_pages
+    files:
+    - path: tests/nb_vpn.json
+      sha256: f3326c36607f5917c81a036adf5d929375544134c27291621bacf8794f673457
+    record_count: 0
+    query_sha256: eed6a79c666b0e20f33c8c3fe7f84e5a87dadd576ddd5392bb0578428606b019
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_vpn::vpn_tunnel_endpoint:
+    format: graphql_pages
+    files:
+    - path: tests/nb_vpn.json
+      sha256: f3326c36607f5917c81a036adf5d929375544134c27291621bacf8794f673457
+    record_count: 0
+    query_sha256: 1f6b52a945a4caa82e8e2f1d78b4323563e07a598f25a09e729f13f32aab4aa0
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_wireless::controller_managed_device_group_radio_profile_assignment:
+    format: graphql_pages
+    files:
+    - path: tests/nb_wireless.json
+      sha256: 875de8728efc35b73172ec4059114defd50e80afec955a72237d42fab755a4b0
+    record_count: 0
+    query_sha256: b2358db6d4363aff94afb8157ba9614823a7fa75f221fadb7f80710889b8a229
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_wireless::controller_managed_device_group_wireless_network_assignment:
+    format: graphql_pages
+    files:
+    - path: tests/nb_wireless.json
+      sha256: 875de8728efc35b73172ec4059114defd50e80afec955a72237d42fab755a4b0
+    record_count: 0
+    query_sha256: 8247579aa143f5652185eaffd4ce4a4168537d2e04b2c7656c35d692d4678237
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_wireless::radio_profile:
+    format: graphql_pages
+    files:
+    - path: tests/nb_wireless.json
+      sha256: 875de8728efc35b73172ec4059114defd50e80afec955a72237d42fab755a4b0
+    record_count: 0
+    query_sha256: a16d32193eb52d0486edea2aa21c9c54d9573f5d7753f9eee8c6869d546d6769
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_wireless::supported_data_rate:
+    format: graphql_pages
+    files:
+    - path: tests/nb_wireless.json
+      sha256: 875de8728efc35b73172ec4059114defd50e80afec955a72237d42fab755a4b0
+    record_count: 0
+    query_sha256: c26d351a1176a8eb99f8085cf9423450f730ba726074b3e2f54b564afb92196a
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified
+  nb_wireless::wireless_network:
+    format: graphql_pages
+    files:
+    - path: tests/nb_wireless.json
+      sha256: 875de8728efc35b73172ec4059114defd50e80afec955a72237d42fab755a4b0
+    record_count: 0
+    query_sha256: 5abb6fc7ad2dc913bd12840df38205a3ddcad13d50da793e574362518cbe7867
+    variables: {}
+    transport_complete: true
+    source_schema_status: unverified

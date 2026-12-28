@@ -1,0 +1,8 @@
+query ReadProviderNetwork($limit: Int!, $offset: Int!) {
+  provider_networks(limit: $limit, offset: $offset) {
+    id
+    name
+    provider { id }
+    tags { id }
+  }
+}

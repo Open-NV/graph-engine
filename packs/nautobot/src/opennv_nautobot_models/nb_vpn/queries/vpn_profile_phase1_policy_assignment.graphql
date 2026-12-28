@@ -1,0 +1,8 @@
+query ReadVPNProfilePhase1PolicyAssignment($limit: Int!, $offset: Int!) {
+  vpn_profile_phase1_policy_assignments(limit: $limit, offset: $offset) {
+    id
+    vpn_profile { id }
+    vpn_phase1_policy { id }
+    weight
+  }
+}

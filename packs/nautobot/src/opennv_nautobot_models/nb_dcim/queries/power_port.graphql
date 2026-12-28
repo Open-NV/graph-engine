@@ -1,0 +1,15 @@
+query ReadPowerPort($limit: Int!, $offset: Int!) {
+  power_ports(limit: $limit, offset: $offset) {
+    id
+    name
+    label
+    device { id }
+    module { id }
+    cable { id }
+    type
+    maximum_draw
+    allocated_draw
+    power_factor
+    tags { id }
+  }
+}

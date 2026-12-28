@@ -1,0 +1,21 @@
+cloud_internal:
+  title: Cloud internal references
+  description: Cloud internal references. Selected relationships only.
+  nodes:
+  - nb_cloud::cloud_account
+  - nb_cloud::cloud_network
+  - nb_cloud::cloud_network_prefix_assignment
+  - nb_cloud::cloud_resource_type
+  - nb_cloud::cloud_service
+  - nb_cloud::cloud_service_network_assignment
+  relationships:
+  - nb_cloud::cloud_network__cloud_resource_type
+  - nb_cloud::cloud_network__cloud_account
+  - nb_cloud::cloud_network__parent
+  - nb_cloud::cloud_network_prefix_assignment__cloud_network
+  - nb_cloud::cloud_service__cloud_resource_type
+  - nb_cloud::cloud_service__cloud_account
+  - nb_cloud::cloud_service_network_assignment__cloud_network
+  - nb_cloud::cloud_service_network_assignment__cloud_service
+  direction: LR
+  max_nodes: 40

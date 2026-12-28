@@ -1,0 +1,13 @@
+query ReadPowerPortTemplate($limit: Int!, $offset: Int!) {
+  power_port_templates(limit: $limit, offset: $offset) {
+    id
+    name
+    label
+    device_type { id }
+    module_type { id }
+    type
+    maximum_draw
+    allocated_draw
+    power_factor
+  }
+}

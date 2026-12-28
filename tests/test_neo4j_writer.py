@@ -226,3 +226,22 @@ def test_docker_missing_resource_and_error_output_are_sanitized(monkeypatch):
     with pytest.raises(ProjectError) as caught:
         target._command(["start", target.name])
     assert "synthetic-sensitive-value" not in str(caught.value)
+
+
+def test_readback_property_order_is_stable():
+    from graph_engine.preview import key
+
+    model = {
+        "nodes": {
+            "n": {"labels": ["Node"], "properties": {k: {"type": "string"} for k in ("a", "z")}}
+        },
+        "relationships": {},
+    }
+
+    def digest(properties):
+        row = dict(definition="n", key="1", labels=["Node"], properties=properties)
+        tx = SimpleNamespace(run=lambda query, **kwargs: [row] if "labels(n)" in query else [])
+        return key([Neo4jWriter._readback(None, tx, model, "example")])
+
+    assert digest({"z": "2", "a": "1"}) == digest({"a": "1", "z": "2"})
+    assert digest({"z": "2", "a": "1"}) != digest({"a": "1", "z": "3"})

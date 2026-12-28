@@ -1,0 +1,274 @@
+vpn:
+  dataset: vpn
+  nodes:
+    entity:
+      node: vpn
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        vpn_id:
+          path: row.vpn_id
+  relationships:
+    vpn__vpn_profile:
+      relationship: vpn__vpn_profile
+      from:
+        node: nb_vpn::vpn
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_vpn::vpn_profile
+        identity:
+          id:
+            path: row.vpn_profile.id
+      when_present:
+        path: row.vpn_profile.id
+      properties: {}
+vpn_phase1_policy:
+  dataset: vpn_phase1_policy
+  nodes:
+    entity:
+      node: vpn_phase1_policy
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        ike_version:
+          path: row.ike_version
+        aggressive_mode:
+          path: row.aggressive_mode
+        lifetime_seconds:
+          path: row.lifetime_seconds
+        lifetime_kb:
+          path: row.lifetime_kb
+        authentication_method:
+          path: row.authentication_method
+  relationships: {}
+vpn_phase2_policy:
+  dataset: vpn_phase2_policy
+  nodes:
+    entity:
+      node: vpn_phase2_policy
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        lifetime:
+          path: row.lifetime
+  relationships: {}
+vpn_profile:
+  dataset: vpn_profile
+  nodes:
+    entity:
+      node: vpn_profile
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        keepalive_enabled:
+          path: row.keepalive_enabled
+        keepalive_interval:
+          path: row.keepalive_interval
+        keepalive_retries:
+          path: row.keepalive_retries
+        nat_traversal:
+          path: row.nat_traversal
+  relationships: {}
+vpn_profile_phase1_policy_assignment:
+  dataset: vpn_profile_phase1_policy_assignment
+  nodes:
+    entity:
+      node: vpn_profile_phase1_policy_assignment
+      identity:
+        id:
+          path: row.id
+      properties:
+        weight:
+          path: row.weight
+  relationships:
+    vpn_profile_phase1_policy_assignment__vpn_profile:
+      relationship: vpn_profile_phase1_policy_assignment__vpn_profile
+      from:
+        node: nb_vpn::vpn_profile_phase1_policy_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_vpn::vpn_profile
+        identity:
+          id:
+            path: row.vpn_profile.id
+      when_present:
+        path: row.vpn_profile.id
+      properties: {}
+    vpn_profile_phase1_policy_assignment__vpn_phase1_policy:
+      relationship: vpn_profile_phase1_policy_assignment__vpn_phase1_policy
+      from:
+        node: nb_vpn::vpn_profile_phase1_policy_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_vpn::vpn_phase1_policy
+        identity:
+          id:
+            path: row.vpn_phase1_policy.id
+      when_present:
+        path: row.vpn_phase1_policy.id
+      properties: {}
+vpn_profile_phase2_policy_assignment:
+  dataset: vpn_profile_phase2_policy_assignment
+  nodes:
+    entity:
+      node: vpn_profile_phase2_policy_assignment
+      identity:
+        id:
+          path: row.id
+      properties:
+        weight:
+          path: row.weight
+  relationships:
+    vpn_profile_phase2_policy_assignment__vpn_profile:
+      relationship: vpn_profile_phase2_policy_assignment__vpn_profile
+      from:
+        node: nb_vpn::vpn_profile_phase2_policy_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_vpn::vpn_profile
+        identity:
+          id:
+            path: row.vpn_profile.id
+      when_present:
+        path: row.vpn_profile.id
+      properties: {}
+    vpn_profile_phase2_policy_assignment__vpn_phase2_policy:
+      relationship: vpn_profile_phase2_policy_assignment__vpn_phase2_policy
+      from:
+        node: nb_vpn::vpn_profile_phase2_policy_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_vpn::vpn_phase2_policy
+        identity:
+          id:
+            path: row.vpn_phase2_policy.id
+      when_present:
+        path: row.vpn_phase2_policy.id
+      properties: {}
+vpn_tunnel:
+  dataset: vpn_tunnel
+  nodes:
+    entity:
+      node: vpn_tunnel
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        tunnel_id:
+          path: row.tunnel_id
+        encapsulation:
+          path: row.encapsulation
+  relationships:
+    vpn_tunnel__vpn_profile:
+      relationship: vpn_tunnel__vpn_profile
+      from:
+        node: nb_vpn::vpn_tunnel
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_vpn::vpn_profile
+        identity:
+          id:
+            path: row.vpn_profile.id
+      when_present:
+        path: row.vpn_profile.id
+      properties: {}
+    vpn_tunnel__vpn:
+      relationship: vpn_tunnel__vpn
+      from:
+        node: nb_vpn::vpn
+        identity:
+          id:
+            path: row.vpn.id
+      to:
+        node: nb_vpn::vpn_tunnel
+        identity:
+          id:
+            path: row.id
+      when_present:
+        path: row.vpn.id
+      properties: {}
+    vpn_tunnel__endpoint_a:
+      relationship: vpn_tunnel__endpoint_a
+      from:
+        node: nb_vpn::vpn_tunnel
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_vpn::vpn_tunnel_endpoint
+        identity:
+          id:
+            path: row.endpoint_a.id
+      when_present:
+        path: row.endpoint_a.id
+      properties: {}
+    vpn_tunnel__endpoint_z:
+      relationship: vpn_tunnel__endpoint_z
+      from:
+        node: nb_vpn::vpn_tunnel
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_vpn::vpn_tunnel_endpoint
+        identity:
+          id:
+            path: row.endpoint_z.id
+      when_present:
+        path: row.endpoint_z.id
+      properties: {}
+vpn_tunnel_endpoint:
+  dataset: vpn_tunnel_endpoint
+  nodes:
+    entity:
+      node: vpn_tunnel_endpoint
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        source_fqdn:
+          path: row.source_fqdn
+  relationships:
+    vpn_tunnel_endpoint__vpn_profile:
+      relationship: vpn_tunnel_endpoint__vpn_profile
+      from:
+        node: nb_vpn::vpn_tunnel_endpoint
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_vpn::vpn_profile
+        identity:
+          id:
+            path: row.vpn_profile.id
+      when_present:
+        path: row.vpn_profile.id
+      properties: {}

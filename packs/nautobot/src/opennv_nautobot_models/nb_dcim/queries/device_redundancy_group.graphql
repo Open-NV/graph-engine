@@ -1,0 +1,9 @@
+query ReadDeviceRedundancyGroup($limit: Int!, $offset: Int!) {
+  device_redundancy_groups(limit: $limit, offset: $offset) {
+    id
+    name
+    status { id }
+    failover_strategy
+    tags { id }
+  }
+}

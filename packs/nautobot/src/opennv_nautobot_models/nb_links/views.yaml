@@ -1,0 +1,76 @@
+physical:
+  title: Cables, ports and modules
+  description: Cables, ports and modules. Selected relationships only.
+  nodes:
+  - nb_circuits::circuit
+  - nb_circuits::circuit_termination
+  - nb_dcim::cable
+  - nb_dcim::device
+  - nb_dcim::front_port
+  - nb_dcim::interface
+  - nb_dcim::location
+  - nb_dcim::module
+  - nb_dcim::rear_port
+  relationships:
+  - nb_dcim::interface__device
+  - nb_dcim::interface__cable
+  - nb_dcim::front_port__cable
+  - nb_dcim::rear_port__cable
+  - nb_dcim::front_port__rear_port
+  - nb_dcim::interface__module
+  - nb_dcim::device__location
+  - nb_links::circuit_termination__cable
+  - nb_circuits::circuit_termination__circuit
+  direction: LR
+  max_nodes: 40
+ipam:
+  title: Address context and interface assignments
+  description: Address context and interface assignments. Selected relationships only.
+  nodes:
+  - nb_dcim::interface
+  - nb_ipam::ip_address
+  - nb_ipam::ip_address_to_interface
+  - nb_ipam::namespace
+  - nb_ipam::prefix
+  - nb_ipam::vlan
+  - nb_ipam::vrf
+  - nb_ipam::vrf_prefix_assignment
+  - nb_virtualization::vm_interface
+  relationships:
+  - nb_links::ip_address_to_interface__interface
+  - nb_links::ip_address_to_interface__vm_interface
+  - nb_ipam::ip_address_to_interface__ip_address
+  - nb_ipam::ip_address__parent
+  - nb_ipam::prefix__namespace
+  - nb_ipam::prefix__vlan
+  - nb_links::interface__vrf
+  - nb_links::interface__tagged_vlans
+  - nb_ipam::vrf__namespace
+  - nb_ipam::vrf_prefix_assignment__vrf
+  - nb_ipam::vrf_prefix_assignment__prefix
+  direction: LR
+  max_nodes: 40
+listeners:
+  title: VIPs and backend targets
+  description: VIPs and backend targets. Selected relationships only.
+  nodes:
+  - nb_dcim::device
+  - nb_dcim::interface
+  - nb_ipam::ip_address
+  - nb_ipam::ip_address_to_interface
+  - nb_load_balancers::health_check_monitor
+  - nb_load_balancers::load_balancer_pool
+  - nb_load_balancers::load_balancer_pool_member
+  - nb_load_balancers::virtual_server
+  relationships:
+  - nb_links::virtual_server__device
+  - nb_links::virtual_server__vip
+  - nb_load_balancers::virtual_server__load_balancer_pool
+  - nb_load_balancers::load_balancer_pool_member__load_balancer_pool
+  - nb_links::load_balancer_pool_member__ip_address
+  - nb_load_balancers::load_balancer_pool__health_check_monitor
+  - nb_links::ip_address_to_interface__interface
+  - nb_ipam::ip_address_to_interface__ip_address
+  - nb_dcim::interface__device
+  direction: LR
+  max_nodes: 40

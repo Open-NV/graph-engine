@@ -1,0 +1,73 @@
+apiVersion: graphmodel-project/v1alpha1
+kind: GraphProject
+metadata:
+  name: nautobot_lab
+  version: 0.1.0
+  description: Nautobot 3.0.11 reference projection. Synthetic data only.
+requires:
+  engine: '>=0.1.0a8,<0.2'
+sources:
+  nautobot:
+    adapter: nautobot_graphql
+modules:
+- id: company
+  path: company/module.yaml
+- id: nb_circuits
+  distribution: opennv-nautobot-models
+  version: ==0.1.0a1
+  resource: opennv_nautobot_models/nb_circuits/module.yaml
+- id: nb_cloud
+  distribution: opennv-nautobot-models
+  version: ==0.1.0a1
+  resource: opennv_nautobot_models/nb_cloud/module.yaml
+- id: nb_dcim
+  distribution: opennv-nautobot-models
+  version: ==0.1.0a1
+  resource: opennv_nautobot_models/nb_dcim/module.yaml
+- id: nb_extras
+  distribution: opennv-nautobot-models
+  version: ==0.1.0a1
+  resource: opennv_nautobot_models/nb_extras/module.yaml
+- id: nb_ipam
+  distribution: opennv-nautobot-models
+  version: ==0.1.0a1
+  resource: opennv_nautobot_models/nb_ipam/module.yaml
+- id: nb_links
+  distribution: opennv-nautobot-models
+  version: ==0.1.0a1
+  resource: opennv_nautobot_models/nb_links/module.yaml
+- id: nb_load_balancers
+  distribution: opennv-nautobot-models
+  version: ==0.1.0a1
+  resource: opennv_nautobot_models/nb_load_balancers/module.yaml
+- id: nb_tenancy
+  distribution: opennv-nautobot-models
+  version: ==0.1.0a1
+  resource: opennv_nautobot_models/nb_tenancy/module.yaml
+- id: nb_virtualization
+  distribution: opennv-nautobot-models
+  version: ==0.1.0a1
+  resource: opennv_nautobot_models/nb_virtualization/module.yaml
+- id: nb_vpn
+  distribution: opennv-nautobot-models
+  version: ==0.1.0a1
+  resource: opennv_nautobot_models/nb_vpn/module.yaml
+- id: nb_wireless
+  distribution: opennv-nautobot-models
+  version: ==0.1.0a1
+  resource: opennv_nautobot_models/nb_wireless/module.yaml
+lockfile: model-lock.yaml
+sync:
+  mode: upsert
+  missing_records: retain
+  on_unresolved: error
+  on_conflict: error
+  batch_size: 500
+documentation:
+  audience: internal
+  include: []
+testing:
+  suites:
+  - tests/suite.yaml
+  required_profiles:
+  - offline

@@ -1,0 +1,7 @@
+query ReadCloudNetworkPrefixAssignment($limit: Int!, $offset: Int!) {
+  cloud_network_prefix_assignments(limit: $limit, offset: $offset) {
+    id
+    cloud_network { id }
+    prefix { id }
+  }
+}

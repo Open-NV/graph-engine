@@ -1,0 +1,22 @@
+query ReadPowerFeed($limit: Int!, $offset: Int!) {
+  power_feeds(limit: $limit, offset: $offset) {
+    id
+    cable { id }
+    power_panel { id }
+    destination_panel { id }
+    rack { id }
+    name
+    status { id }
+    type
+    power_path
+    supply
+    phase
+    voltage
+    amperage
+    max_utilization
+    breaker_position
+    breaker_pole_count
+    available_power
+    tags { id }
+  }
+}

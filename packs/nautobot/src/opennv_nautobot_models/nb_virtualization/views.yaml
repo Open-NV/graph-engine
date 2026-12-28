@@ -1,0 +1,18 @@
+virtualization_internal:
+  title: Virtualization internal references
+  description: Virtualization internal references. Selected relationships only.
+  nodes:
+  - nb_virtualization::cluster
+  - nb_virtualization::cluster_group
+  - nb_virtualization::cluster_type
+  - nb_virtualization::virtual_machine
+  - nb_virtualization::vm_interface
+  relationships:
+  - nb_virtualization::cluster__cluster_type
+  - nb_virtualization::cluster__cluster_group
+  - nb_virtualization::virtual_machine__cluster
+  - nb_virtualization::vm_interface__parent_interface
+  - nb_virtualization::vm_interface__bridge
+  - nb_virtualization::vm_interface__virtual_machine
+  direction: LR
+  max_nodes: 40

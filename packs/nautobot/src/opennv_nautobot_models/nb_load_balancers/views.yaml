@@ -1,0 +1,23 @@
+load_balancers_internal:
+  title: Load Balancers internal references
+  description: Load Balancers internal references. Selected relationships only.
+  nodes:
+  - nb_load_balancers::certificate_profile
+  - nb_load_balancers::health_check_monitor
+  - nb_load_balancers::load_balancer_pool
+  - nb_load_balancers::load_balancer_pool_member
+  - nb_load_balancers::load_balancer_pool_member_certificate_profile_assignment
+  - nb_load_balancers::virtual_server
+  - nb_load_balancers::virtual_server_certificate_profile_assignment
+  relationships:
+  - nb_load_balancers::load_balancer_pool__health_check_monitor
+  - nb_load_balancers::load_balancer_pool_member__load_balancer_pool
+  - nb_load_balancers::load_balancer_pool_member__health_check_monitor
+  - nb_load_balancers::load_balancer_pool_member_certificate_profile_assignment__load_balancer_pool_member
+  - nb_load_balancers::load_balancer_pool_member_certificate_profile_assignment__certificate_profile
+  - nb_load_balancers::virtual_server__load_balancer_pool
+  - nb_load_balancers::virtual_server__health_check_monitor
+  - nb_load_balancers::virtual_server_certificate_profile_assignment__virtual_server
+  - nb_load_balancers::virtual_server_certificate_profile_assignment__certificate_profile
+  direction: LR
+  max_nodes: 40

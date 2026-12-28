@@ -234,7 +234,8 @@ class Neo4jWriter:
                     selector: row["definition"],
                     "properties": {
                         name: normalized(value, definition["properties"][name])
-                        for name, value in row["properties"].items()
+                        # Neo4j may return a different map order after an update.
+                        for name, value in sorted(row["properties"].items())
                         if name in definition["properties"]
                     },
                 }

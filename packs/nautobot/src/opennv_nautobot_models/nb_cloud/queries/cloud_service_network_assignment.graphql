@@ -1,0 +1,7 @@
+query ReadCloudServiceNetworkAssignment($limit: Int!, $offset: Int!) {
+  cloud_service_network_assignments(limit: $limit, offset: $offset) {
+    id
+    cloud_network { id }
+    cloud_service { id }
+  }
+}

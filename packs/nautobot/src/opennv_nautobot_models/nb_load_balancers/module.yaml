@@ -1,0 +1,58 @@
+apiVersion: graphmodel-module/v1alpha1
+kind: GraphModule
+metadata:
+  id: nb_load_balancers
+  version: 0.1.0
+  description: Nautobot 3.0.11 load_balancers projection
+requires:
+  engine: '>=0.1.0a8,<0.2'
+  modules: {}
+  sources:
+  - nautobot
+exports:
+  nodes:
+  - certificate_profile
+  - health_check_monitor
+  - load_balancer_pool
+  - load_balancer_pool_member
+  - load_balancer_pool_member_certificate_profile_assignment
+  - virtual_server
+  - virtual_server_certificate_profile_assignment
+  datasets:
+  - certificate_profile
+  - health_check_monitor
+  - load_balancer_pool
+  - load_balancer_pool_member
+  - load_balancer_pool_member_certificate_profile_assignment
+  - virtual_server
+  - virtual_server_certificate_profile_assignment
+  relationships:
+  - load_balancer_pool__health_check_monitor
+  - load_balancer_pool_member__health_check_monitor
+  - load_balancer_pool_member__load_balancer_pool
+  - load_balancer_pool_member_certificate_profile_assignment__certificate_profile
+  - load_balancer_pool_member_certificate_profile_assignment__load_balancer_pool_member
+  - virtual_server__health_check_monitor
+  - virtual_server__load_balancer_pool
+  - virtual_server_certificate_profile_assignment__certificate_profile
+  - virtual_server_certificate_profile_assignment__virtual_server
+files:
+  nodes:
+  - nodes.yaml
+  mappings:
+  - mappings.yaml
+  datasets:
+  - datasets.yaml
+  relationships:
+  - relationships.yaml
+  views:
+  - views.yaml
+extension_points:
+  node_properties:
+  - certificate_profile
+  - health_check_monitor
+  - load_balancer_pool
+  - load_balancer_pool_member
+  - load_balancer_pool_member_certificate_profile_assignment
+  - virtual_server
+  - virtual_server_certificate_profile_assignment

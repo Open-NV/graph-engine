@@ -1,0 +1,11 @@
+query ReadService($limit: Int!, $offset: Int!) {
+  services(limit: $limit, offset: $offset) {
+    id
+    device { id }
+    virtual_machine { id }
+    name
+    protocol
+    tags { id }
+    ip_addresses { id }
+  }
+}

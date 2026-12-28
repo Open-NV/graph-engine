@@ -1,0 +1,96 @@
+{
+  "data": {
+    "cables": [
+      {
+        "id": "00000000-0000-4000-8000-000000000005",
+        "label": "C01",
+        "tags": []
+      }
+    ],
+    "cable_paths": [],
+    "console_ports": [],
+    "console_port_templates": [],
+    "console_server_ports": [],
+    "console_server_port_templates": [],
+    "controllers": [],
+    "controller_managed_device_groups": [],
+    "devices": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "server01",
+        "tags": [],
+        "software_image_files": []
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "switch01",
+        "tags": [],
+        "software_image_files": []
+      }
+    ],
+    "device_bays": [],
+    "device_bay_templates": [],
+    "device_cluster_assignments": [],
+    "device_families": [],
+    "device_redundancy_groups": [],
+    "device_types": [],
+    "device_type_to_software_image_file_mappings": [],
+    "front_ports": [],
+    "front_port_templates": [],
+    "interfaces": [
+      {
+        "id": "00000000-0000-4000-8000-000000000003",
+        "name": "eth0",
+        "device": {
+          "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "cable": {
+          "id": "00000000-0000-4000-8000-000000000005"
+        },
+        "tags": [],
+        "tagged_vlans": []
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000004",
+        "name": "Ethernet1",
+        "device": {
+          "id": "00000000-0000-4000-8000-000000000002"
+        },
+        "cable": {
+          "id": "00000000-0000-4000-8000-000000000005"
+        },
+        "tags": [],
+        "tagged_vlans": []
+      }
+    ],
+    "interface_redundancy_groups": [],
+    "interface_redundancy_group_associations": [],
+    "interface_templates": [],
+    "interface_vdc_assignments": [],
+    "inventory_items": [],
+    "locations": [],
+    "location_types": [],
+    "manufacturers": [],
+    "modules": [],
+    "module_bays": [],
+    "module_bay_templates": [],
+    "module_families": [],
+    "module_types": [],
+    "platforms": [],
+    "power_feeds": [],
+    "power_outlets": [],
+    "power_outlet_templates": [],
+    "power_panels": [],
+    "power_ports": [],
+    "power_port_templates": [],
+    "racks": [],
+    "rack_groups": [],
+    "rack_reservations": [],
+    "rear_ports": [],
+    "rear_port_templates": [],
+    "software_image_files": [],
+    "software_versions": [],
+    "virtual_chassis": [],
+    "virtual_device_contexts": []
+  }
+}

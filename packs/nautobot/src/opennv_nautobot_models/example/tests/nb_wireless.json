@@ -1,0 +1,9 @@
+{
+  "data": {
+    "controller_managed_device_group_radio_profile_assignments": [],
+    "controller_managed_device_group_wireless_network_assignments": [],
+    "radio_profiles": [],
+    "supported_data_rates": [],
+    "wireless_networks": []
+  }
+}

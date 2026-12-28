@@ -1,0 +1,12 @@
+query ReadPowerOutletTemplate($limit: Int!, $offset: Int!) {
+  power_outlet_templates(limit: $limit, offset: $offset) {
+    id
+    name
+    label
+    device_type { id }
+    module_type { id }
+    type
+    power_port_template { id }
+    feed_leg
+  }
+}

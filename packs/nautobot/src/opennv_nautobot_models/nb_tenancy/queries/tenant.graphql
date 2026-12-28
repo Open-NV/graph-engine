@@ -1,0 +1,8 @@
+query ReadTenant($limit: Int!, $offset: Int!) {
+  tenants(limit: $limit, offset: $offset) {
+    id
+    name
+    tenant_group { id }
+    tags { id }
+  }
+}

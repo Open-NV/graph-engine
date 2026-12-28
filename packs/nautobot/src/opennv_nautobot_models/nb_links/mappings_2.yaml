@@ -1,0 +1,611 @@
+device_family:
+  dataset: nb_dcim::device_family
+  nodes: {}
+  relationships: {}
+device_family__tags:
+  dataset: nb_dcim::device_family
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    device_family__tags:
+      relationship: device_family__tags
+      from:
+        node: nb_dcim::device_family
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+device_redundancy_group:
+  dataset: nb_dcim::device_redundancy_group
+  nodes: {}
+  relationships:
+    device_redundancy_group__status:
+      relationship: device_redundancy_group__status
+      from:
+        node: nb_dcim::device_redundancy_group
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::status
+        identity:
+          id:
+            path: row.status.id
+      when_present:
+        path: row.status.id
+      properties: {}
+device_redundancy_group__tags:
+  dataset: nb_dcim::device_redundancy_group
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    device_redundancy_group__tags:
+      relationship: device_redundancy_group__tags
+      from:
+        node: nb_dcim::device_redundancy_group
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+device_type:
+  dataset: nb_dcim::device_type
+  nodes: {}
+  relationships: {}
+device_type__tags:
+  dataset: nb_dcim::device_type
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    device_type__tags:
+      relationship: device_type__tags
+      from:
+        node: nb_dcim::device_type
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+front_port:
+  dataset: nb_dcim::front_port
+  nodes: {}
+  relationships: {}
+front_port__tags:
+  dataset: nb_dcim::front_port
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    front_port__tags:
+      relationship: front_port__tags
+      from:
+        node: nb_dcim::front_port
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+interface:
+  dataset: nb_dcim::interface
+  nodes: {}
+  relationships:
+    interface__status:
+      relationship: interface__status
+      from:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::status
+        identity:
+          id:
+            path: row.status.id
+      when_present:
+        path: row.status.id
+      properties: {}
+    interface__role:
+      relationship: interface__role
+      from:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::role
+        identity:
+          id:
+            path: row.role.id
+      when_present:
+        path: row.role.id
+      properties: {}
+    interface__untagged_vlan:
+      relationship: interface__untagged_vlan
+      from:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::vlan
+        identity:
+          id:
+            path: row.untagged_vlan.id
+      when_present:
+        path: row.untagged_vlan.id
+      properties: {}
+    interface__vrf:
+      relationship: interface__vrf
+      from:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::vrf
+        identity:
+          id:
+            path: row.vrf.id
+      when_present:
+        path: row.vrf.id
+      properties: {}
+interface__tags:
+  dataset: nb_dcim::interface
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    interface__tags:
+      relationship: interface__tags
+      from:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+interface__tagged_vlans:
+  dataset: nb_dcim::interface
+  for_each:
+  - path: row.tagged_vlans
+    as: item
+  nodes: {}
+  relationships:
+    interface__tagged_vlans:
+      relationship: interface__tagged_vlans
+      from:
+        node: nb_dcim::interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::vlan
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+interface_redundancy_group:
+  dataset: nb_dcim::interface_redundancy_group
+  nodes: {}
+  relationships:
+    interface_redundancy_group__status:
+      relationship: interface_redundancy_group__status
+      from:
+        node: nb_dcim::interface_redundancy_group
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::status
+        identity:
+          id:
+            path: row.status.id
+      when_present:
+        path: row.status.id
+      properties: {}
+    interface_redundancy_group__virtual_ip:
+      relationship: interface_redundancy_group__virtual_ip
+      from:
+        node: nb_dcim::interface_redundancy_group
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::ip_address
+        identity:
+          id:
+            path: row.virtual_ip.id
+      when_present:
+        path: row.virtual_ip.id
+      properties: {}
+interface_redundancy_group__tags:
+  dataset: nb_dcim::interface_redundancy_group
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    interface_redundancy_group__tags:
+      relationship: interface_redundancy_group__tags
+      from:
+        node: nb_dcim::interface_redundancy_group
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+inventory_item:
+  dataset: nb_dcim::inventory_item
+  nodes: {}
+  relationships: {}
+inventory_item__tags:
+  dataset: nb_dcim::inventory_item
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    inventory_item__tags:
+      relationship: inventory_item__tags
+      from:
+        node: nb_dcim::inventory_item
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+location:
+  dataset: nb_dcim::location
+  nodes: {}
+  relationships:
+    location__status:
+      relationship: location__status
+      from:
+        node: nb_dcim::location
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::status
+        identity:
+          id:
+            path: row.status.id
+      when_present:
+        path: row.status.id
+      properties: {}
+    location__tenant:
+      relationship: location__tenant
+      from:
+        node: nb_dcim::location
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.tenant.id
+      when_present:
+        path: row.tenant.id
+      properties: {}
+location__tags:
+  dataset: nb_dcim::location
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    location__tags:
+      relationship: location__tags
+      from:
+        node: nb_dcim::location
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+module:
+  dataset: nb_dcim::module
+  nodes: {}
+  relationships:
+    module__status:
+      relationship: module__status
+      from:
+        node: nb_dcim::module
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::status
+        identity:
+          id:
+            path: row.status.id
+      when_present:
+        path: row.status.id
+      properties: {}
+    module__role:
+      relationship: module__role
+      from:
+        node: nb_dcim::module
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::role
+        identity:
+          id:
+            path: row.role.id
+      when_present:
+        path: row.role.id
+      properties: {}
+    module__tenant:
+      relationship: module__tenant
+      from:
+        node: nb_dcim::module
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_tenancy::tenant
+        identity:
+          id:
+            path: row.tenant.id
+      when_present:
+        path: row.tenant.id
+      properties: {}
+module__tags:
+  dataset: nb_dcim::module
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    module__tags:
+      relationship: module__tags
+      from:
+        node: nb_dcim::module
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+module_bay:
+  dataset: nb_dcim::module_bay
+  nodes: {}
+  relationships: {}
+module_bay__tags:
+  dataset: nb_dcim::module_bay
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    module_bay__tags:
+      relationship: module_bay__tags
+      from:
+        node: nb_dcim::module_bay
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+module_family:
+  dataset: nb_dcim::module_family
+  nodes: {}
+  relationships: {}
+module_family__tags:
+  dataset: nb_dcim::module_family
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    module_family__tags:
+      relationship: module_family__tags
+      from:
+        node: nb_dcim::module_family
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+module_type:
+  dataset: nb_dcim::module_type
+  nodes: {}
+  relationships: {}
+module_type__tags:
+  dataset: nb_dcim::module_type
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    module_type__tags:
+      relationship: module_type__tags
+      from:
+        node: nb_dcim::module_type
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+power_feed:
+  dataset: nb_dcim::power_feed
+  nodes: {}
+  relationships:
+    power_feed__status:
+      relationship: power_feed__status
+      from:
+        node: nb_dcim::power_feed
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::status
+        identity:
+          id:
+            path: row.status.id
+      when_present:
+        path: row.status.id
+      properties: {}
+power_feed__tags:
+  dataset: nb_dcim::power_feed
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    power_feed__tags:
+      relationship: power_feed__tags
+      from:
+        node: nb_dcim::power_feed
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+power_outlet:
+  dataset: nb_dcim::power_outlet
+  nodes: {}
+  relationships: {}
+power_outlet__tags:
+  dataset: nb_dcim::power_outlet
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    power_outlet__tags:
+      relationship: power_outlet__tags
+      from:
+        node: nb_dcim::power_outlet
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+power_panel:
+  dataset: nb_dcim::power_panel
+  nodes: {}
+  relationships: {}
+power_panel__tags:
+  dataset: nb_dcim::power_panel
+  for_each:
+  - path: row.tags
+    as: item
+  nodes: {}
+  relationships:
+    power_panel__tags:
+      relationship: power_panel__tags
+      from:
+        node: nb_dcim::power_panel
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_extras::tag
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+power_port:
+  dataset: nb_dcim::power_port
+  nodes: {}
+  relationships: {}

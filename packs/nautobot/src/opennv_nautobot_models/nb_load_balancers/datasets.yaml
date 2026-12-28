@@ -1,0 +1,112 @@
+certificate_profile:
+  source: nautobot
+  query: queries/certificate_profile.graphql
+  operation: ReadCertificateProfile
+  variables: {}
+  records: data.certificate_profiles
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+health_check_monitor:
+  source: nautobot
+  query: queries/health_check_monitor.graphql
+  operation: ReadHealthCheckMonitor
+  variables: {}
+  records: data.health_check_monitors
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+load_balancer_pool:
+  source: nautobot
+  query: queries/load_balancer_pool.graphql
+  operation: ReadLoadBalancerPool
+  variables: {}
+  records: data.load_balancer_pools
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+load_balancer_pool_member:
+  source: nautobot
+  query: queries/load_balancer_pool_member.graphql
+  operation: ReadLoadBalancerPoolMember
+  variables: {}
+  records: data.load_balancer_pool_members
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+load_balancer_pool_member_certificate_profile_assignment:
+  source: nautobot
+  query: queries/load_balancer_pool_member_certificate_profile_assignment.graphql
+  operation: ReadLoadBalancerPoolMemberCertificateProfileAssignment
+  variables: {}
+  records: data.load_balancer_pool_member_certificate_profile_assignments
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+virtual_server:
+  source: nautobot
+  query: queries/virtual_server.graphql
+  operation: ReadVirtualServer
+  variables: {}
+  records: data.virtual_servers
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+virtual_server_certificate_profile_assignment:
+  source: nautobot
+  query: queries/virtual_server_certificate_profile_assignment.graphql
+  operation: ReadVirtualServerCertificateProfileAssignment
+  variables: {}
+  records: data.virtual_server_certificate_profile_assignments
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.

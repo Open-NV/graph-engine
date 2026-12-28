@@ -1,0 +1,32 @@
+tenant:
+  source: nautobot
+  query: queries/tenant.graphql
+  operation: ReadTenant
+  variables: {}
+  records: data.tenants
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+tenant_group:
+  source: nautobot
+  query: queries/tenant_group.graphql
+  operation: ReadTenantGroup
+  variables: {}
+  records: data.tenant_groups
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.

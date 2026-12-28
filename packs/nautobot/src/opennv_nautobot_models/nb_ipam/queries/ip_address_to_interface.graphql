@@ -1,0 +1,15 @@
+query ReadIPAddressToInterface($limit: Int!, $offset: Int!) {
+  ip_address_assignments(limit: $limit, offset: $offset) {
+    id
+    ip_address { id }
+    interface { id }
+    vm_interface { id }
+    is_source
+    is_destination
+    is_default
+    is_preferred
+    is_primary
+    is_secondary
+    is_standby
+  }
+}

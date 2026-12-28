@@ -1,0 +1,14 @@
+query ReadLoadBalancerPoolMember($limit: Int!, $offset: Int!) {
+  load_balancer_pool_members(limit: $limit, offset: $offset) {
+    id
+    label
+    ip_address { id }
+    load_balancer_pool { id }
+    port
+    ssl_offload
+    health_check_monitor { id }
+    tenant { id }
+    status { id }
+    tags { id }
+  }
+}

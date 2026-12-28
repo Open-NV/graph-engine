@@ -1,0 +1,11 @@
+query ReadVPN($limit: Int!, $offset: Int!) {
+  vpns(limit: $limit, offset: $offset) {
+    id
+    name
+    vpn_id
+    vpn_profile { id }
+    role { id }
+    tenant { id }
+    tags { id }
+  }
+}

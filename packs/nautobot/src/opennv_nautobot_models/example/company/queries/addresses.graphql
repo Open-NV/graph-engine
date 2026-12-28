@@ -1,0 +1,5 @@
+query ExampleAddresses($limit: Int!, $offset: Int!) {
+  mac_addresses(limit: $limit, offset: $offset) {
+    address
+  }
+}

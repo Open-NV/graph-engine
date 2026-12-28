@@ -1,0 +1,160 @@
+vpn:
+  labels:
+  - VPN
+  domain: vpn
+  description: Nautobot 3.0.11 vpn.vpn. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: vpn.vpn
+  properties:
+    name:
+      type: string
+      description: VPN.name (String!)
+      on_null: preserve
+    vpn_id:
+      type: string
+      description: VPN.vpn_id (String!)
+      on_null: preserve
+vpn_phase1_policy:
+  labels:
+  - VPNPhase1Policy
+  domain: vpn
+  description: Nautobot 3.0.11 vpn.vpnphase1policy. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: vpn.vpnphase1policy
+  properties:
+    name:
+      type: string
+      description: VPNPhase1Policy.name (String!)
+      on_null: preserve
+    ike_version:
+      type: string
+      description: VPNPhase1Policy.ike_version (VpnVPNPhase1PolicyIkeVersionChoices)
+      on_null: preserve
+    aggressive_mode:
+      type: boolean
+      description: VPNPhase1Policy.aggressive_mode (Boolean!)
+      on_null: preserve
+    lifetime_seconds:
+      type: integer
+      description: VPNPhase1Policy.lifetime_seconds (Int)
+      on_null: preserve
+    lifetime_kb:
+      type: integer
+      description: VPNPhase1Policy.lifetime_kb (Int)
+      on_null: preserve
+    authentication_method:
+      type: string
+      description: VPNPhase1Policy.authentication_method (VpnVPNPhase1PolicyAuthenticationMethodChoices)
+      on_null: preserve
+vpn_phase2_policy:
+  labels:
+  - VPNPhase2Policy
+  domain: vpn
+  description: Nautobot 3.0.11 vpn.vpnphase2policy. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: vpn.vpnphase2policy
+  properties:
+    name:
+      type: string
+      description: VPNPhase2Policy.name (String!)
+      on_null: preserve
+    lifetime:
+      type: integer
+      description: VPNPhase2Policy.lifetime (Int)
+      on_null: preserve
+vpn_profile:
+  labels:
+  - VPNProfile
+  domain: vpn
+  description: Nautobot 3.0.11 vpn.vpnprofile. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: vpn.vpnprofile
+  properties:
+    name:
+      type: string
+      description: VPNProfile.name (String!)
+      on_null: preserve
+    keepalive_enabled:
+      type: boolean
+      description: VPNProfile.keepalive_enabled (Boolean!)
+      on_null: preserve
+    keepalive_interval:
+      type: integer
+      description: VPNProfile.keepalive_interval (Int)
+      on_null: preserve
+    keepalive_retries:
+      type: integer
+      description: VPNProfile.keepalive_retries (Int)
+      on_null: preserve
+    nat_traversal:
+      type: boolean
+      description: VPNProfile.nat_traversal (Boolean!)
+      on_null: preserve
+vpn_profile_phase1_policy_assignment:
+  labels:
+  - VPNProfilePhase1PolicyAssignment
+  domain: vpn
+  description: Nautobot 3.0.11 vpn.vpnprofilephase1policyassignment. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: vpn.vpnprofilephase1policyassignment
+  properties:
+    weight:
+      type: integer
+      description: VPNProfilePhase1PolicyAssignment.weight (Int!)
+      on_null: preserve
+vpn_profile_phase2_policy_assignment:
+  labels:
+  - VPNProfilePhase2PolicyAssignment
+  domain: vpn
+  description: Nautobot 3.0.11 vpn.vpnprofilephase2policyassignment. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: vpn.vpnprofilephase2policyassignment
+  properties:
+    weight:
+      type: integer
+      description: VPNProfilePhase2PolicyAssignment.weight (Int!)
+      on_null: preserve
+vpn_tunnel:
+  labels:
+  - VPNTunnel
+  domain: vpn
+  description: Nautobot 3.0.11 vpn.vpntunnel. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: vpn.vpntunnel
+  properties:
+    name:
+      type: string
+      description: VPNTunnel.name (String!)
+      on_null: preserve
+    tunnel_id:
+      type: string
+      description: VPNTunnel.tunnel_id (String!)
+      on_null: preserve
+    encapsulation:
+      type: string
+      description: VPNTunnel.encapsulation (VpnVPNTunnelEncapsulationChoices)
+      on_null: preserve
+vpn_tunnel_endpoint:
+  labels:
+  - VPNTunnelEndpoint
+  domain: vpn
+  description: Nautobot 3.0.11 vpn.vpntunnelendpoint. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: vpn.vpntunnelendpoint
+  properties:
+    name:
+      type: string
+      description: VPNTunnelEndpoint.name (String!)
+      on_null: preserve
+    source_fqdn:
+      type: string
+      description: VPNTunnelEndpoint.source_fqdn (String!)
+      on_null: preserve

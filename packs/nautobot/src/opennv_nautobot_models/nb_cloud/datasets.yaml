@@ -1,0 +1,96 @@
+cloud_account:
+  source: nautobot
+  query: queries/cloud_account.graphql
+  operation: ReadCloudAccount
+  variables: {}
+  records: data.cloud_accounts
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+cloud_network:
+  source: nautobot
+  query: queries/cloud_network.graphql
+  operation: ReadCloudNetwork
+  variables: {}
+  records: data.cloud_networks
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+cloud_network_prefix_assignment:
+  source: nautobot
+  query: queries/cloud_network_prefix_assignment.graphql
+  operation: ReadCloudNetworkPrefixAssignment
+  variables: {}
+  records: data.cloud_network_prefix_assignments
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+cloud_resource_type:
+  source: nautobot
+  query: queries/cloud_resource_type.graphql
+  operation: ReadCloudResourceType
+  variables: {}
+  records: data.cloud_resource_types
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+cloud_service:
+  source: nautobot
+  query: queries/cloud_service.graphql
+  operation: ReadCloudService
+  variables: {}
+  records: data.cloud_services
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+cloud_service_network_assignment:
+  source: nautobot
+  query: queries/cloud_service_network_assignment.graphql
+  operation: ReadCloudServiceNetworkAssignment
+  variables: {}
+  records: data.cloud_service_network_assignments
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.

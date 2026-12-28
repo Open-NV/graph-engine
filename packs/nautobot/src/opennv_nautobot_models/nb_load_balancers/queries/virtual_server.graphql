@@ -1,0 +1,22 @@
+query ReadVirtualServer($limit: Int!, $offset: Int!) {
+  virtual_servers(limit: $limit, offset: $offset) {
+    id
+    vip { id }
+    name
+    port
+    protocol
+    source_nat_pool { id }
+    source_nat_type
+    load_balancer_type
+    enabled
+    ssl_offload
+    device { id }
+    device_redundancy_group { id }
+    cloud_service { id }
+    virtual_chassis { id }
+    tenant { id }
+    load_balancer_pool { id }
+    health_check_monitor { id }
+    tags { id }
+  }
+}

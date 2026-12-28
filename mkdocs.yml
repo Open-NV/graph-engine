@@ -11,6 +11,7 @@ markdown_extensions:
   - fenced_code
 nav:
   - Overview: index.md
+  - Nautobot workspaces: nautobot-pack.md
   - Modular loading: modular-loading.md
   - Module cache and locks: module-locks.md
   - Compiler and preview: compiler-preview.md
@@ -31,5 +32,6 @@ nav:
   - Offline outcome decision: decisions/0005-offline-outcome-validation.md
   - Model documentation decision: decisions/0006-model-diagrams-reference.md
   - Private model sites decision: decisions/0007-private-versioned-model-sites.md
+  - Model distribution decision: decisions/0010-nautobot-distribution.md
   - Alpha release decision: decisions/0009-public-alpha.md
   - Disposable writer decision: decisions/0008-disposable-neo4j-writer.md

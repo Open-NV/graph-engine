@@ -1,0 +1,11 @@
+query ReadInterfaceRedundancyGroup($limit: Int!, $offset: Int!) {
+  interface_redundancy_groups(limit: $limit, offset: $offset) {
+    id
+    name
+    status { id }
+    protocol
+    protocol_group_id
+    virtual_ip { id }
+    tags { id }
+  }
+}

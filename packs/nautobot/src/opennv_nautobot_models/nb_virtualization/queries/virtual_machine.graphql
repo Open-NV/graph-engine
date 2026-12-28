@@ -1,0 +1,19 @@
+query ReadVirtualMachine($limit: Int!, $offset: Int!) {
+  virtual_machines(limit: $limit, offset: $offset) {
+    id
+    cluster { id }
+    tenant { id }
+    platform { id }
+    name
+    status { id }
+    role { id }
+    primary_ip4 { id }
+    primary_ip6 { id }
+    vcpus
+    memory
+    disk
+    software_version { id }
+    tags { id }
+    software_image_files { id }
+  }
+}

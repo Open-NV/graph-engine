@@ -1,0 +1,19 @@
+circuits_internal:
+  title: Circuits internal references
+  description: Circuits internal references. Selected relationships only.
+  nodes:
+  - nb_circuits::circuit
+  - nb_circuits::circuit_termination
+  - nb_circuits::circuit_type
+  - nb_circuits::provider
+  - nb_circuits::provider_network
+  relationships:
+  - nb_circuits::circuit__provider
+  - nb_circuits::circuit__circuit_type
+  - nb_circuits::circuit__circuit_termination_a
+  - nb_circuits::circuit__circuit_termination_z
+  - nb_circuits::circuit_termination__circuit
+  - nb_circuits::circuit_termination__provider_network
+  - nb_circuits::provider_network__provider
+  direction: LR
+  max_nodes: 40

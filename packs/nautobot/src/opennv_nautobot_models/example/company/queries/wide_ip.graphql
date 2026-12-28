@@ -1,0 +1,7 @@
+query ExampleWide_Ip($limit: Int!, $offset: Int!) {
+  wide_ips(limit: $limit, offset: $offset) {
+    id
+    fqdn
+    listener { id }
+  }
+}

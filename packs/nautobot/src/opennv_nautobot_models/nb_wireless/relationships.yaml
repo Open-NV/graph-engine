@@ -1,0 +1,48 @@
+controller_managed_device_group_radio_profile_assignment__radio_profile:
+  type: HAS_RADIO_PROFILE
+  from: nb_wireless::controller_managed_device_group_radio_profile_assignment
+  to: nb_wireless::radio_profile
+  description: wireless.controllermanageddevicegroupradioprofileassignment.radio_profile references wireless.radioprofile.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+controller_managed_device_group_wireless_network_assignment__wireless_network:
+  type: HAS_WIRELESS_NETWORK
+  from: nb_wireless::controller_managed_device_group_wireless_network_assignment
+  to: nb_wireless::wireless_network
+  description: wireless.controllermanageddevicegroupwirelessnetworkassignment.wireless_network references wireless.wirelessnetwork.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+radio_profile__supported_data_rates:
+  type: HAS_SUPPORTED_DATA_RATES
+  from: nb_wireless::radio_profile
+  to: nb_wireless::supported_data_rate
+  description: wireless.radioprofile.supported_data_rates references wireless.supporteddatarate.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}

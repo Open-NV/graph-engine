@@ -1,0 +1,512 @@
+cable:
+  source: nautobot
+  query: queries/cable.graphql
+  operation: ReadCable
+  variables: {}
+  records: data.cables
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+cable_path:
+  source: nautobot
+  query: queries/cable_path.graphql
+  operation: ReadCablePath
+  variables: {}
+  records: data.cable_paths
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+console_port:
+  source: nautobot
+  query: queries/console_port.graphql
+  operation: ReadConsolePort
+  variables: {}
+  records: data.console_ports
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+console_port_template:
+  source: nautobot
+  query: queries/console_port_template.graphql
+  operation: ReadConsolePortTemplate
+  variables: {}
+  records: data.console_port_templates
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+console_server_port:
+  source: nautobot
+  query: queries/console_server_port.graphql
+  operation: ReadConsoleServerPort
+  variables: {}
+  records: data.console_server_ports
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+console_server_port_template:
+  source: nautobot
+  query: queries/console_server_port_template.graphql
+  operation: ReadConsoleServerPortTemplate
+  variables: {}
+  records: data.console_server_port_templates
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+controller:
+  source: nautobot
+  query: queries/controller.graphql
+  operation: ReadController
+  variables: {}
+  records: data.controllers
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+controller_managed_device_group:
+  source: nautobot
+  query: queries/controller_managed_device_group.graphql
+  operation: ReadControllerManagedDeviceGroup
+  variables: {}
+  records: data.controller_managed_device_groups
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+device:
+  source: nautobot
+  query: queries/device.graphql
+  operation: ReadDevice
+  variables: {}
+  records: data.devices
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+device_bay:
+  source: nautobot
+  query: queries/device_bay.graphql
+  operation: ReadDeviceBay
+  variables: {}
+  records: data.device_bays
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+device_bay_template:
+  source: nautobot
+  query: queries/device_bay_template.graphql
+  operation: ReadDeviceBayTemplate
+  variables: {}
+  records: data.device_bay_templates
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+device_cluster_assignment:
+  source: nautobot
+  query: queries/device_cluster_assignment.graphql
+  operation: ReadDeviceClusterAssignment
+  variables: {}
+  records: data.device_cluster_assignments
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+device_family:
+  source: nautobot
+  query: queries/device_family.graphql
+  operation: ReadDeviceFamily
+  variables: {}
+  records: data.device_families
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+device_redundancy_group:
+  source: nautobot
+  query: queries/device_redundancy_group.graphql
+  operation: ReadDeviceRedundancyGroup
+  variables: {}
+  records: data.device_redundancy_groups
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+device_type:
+  source: nautobot
+  query: queries/device_type.graphql
+  operation: ReadDeviceType
+  variables: {}
+  records: data.device_types
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+device_type_to_software_image_file:
+  source: nautobot
+  query: queries/device_type_to_software_image_file.graphql
+  operation: ReadDeviceTypeToSoftwareImageFile
+  variables: {}
+  records: data.device_type_to_software_image_file_mappings
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+front_port:
+  source: nautobot
+  query: queries/front_port.graphql
+  operation: ReadFrontPort
+  variables: {}
+  records: data.front_ports
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+front_port_template:
+  source: nautobot
+  query: queries/front_port_template.graphql
+  operation: ReadFrontPortTemplate
+  variables: {}
+  records: data.front_port_templates
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+interface:
+  source: nautobot
+  query: queries/interface.graphql
+  operation: ReadInterface
+  variables: {}
+  records: data.interfaces
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+interface_redundancy_group:
+  source: nautobot
+  query: queries/interface_redundancy_group.graphql
+  operation: ReadInterfaceRedundancyGroup
+  variables: {}
+  records: data.interface_redundancy_groups
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+interface_redundancy_group_association:
+  source: nautobot
+  query: queries/interface_redundancy_group_association.graphql
+  operation: ReadInterfaceRedundancyGroupAssociation
+  variables: {}
+  records: data.interface_redundancy_group_associations
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+interface_template:
+  source: nautobot
+  query: queries/interface_template.graphql
+  operation: ReadInterfaceTemplate
+  variables: {}
+  records: data.interface_templates
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+interface_vdc_assignment:
+  source: nautobot
+  query: queries/interface_vdc_assignment.graphql
+  operation: ReadInterfaceVDCAssignment
+  variables: {}
+  records: data.interface_vdc_assignments
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+inventory_item:
+  source: nautobot
+  query: queries/inventory_item.graphql
+  operation: ReadInventoryItem
+  variables: {}
+  records: data.inventory_items
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+location:
+  source: nautobot
+  query: queries/location.graphql
+  operation: ReadLocation
+  variables: {}
+  records: data.locations
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+location_type:
+  source: nautobot
+  query: queries/location_type.graphql
+  operation: ReadLocationType
+  variables: {}
+  records: data.location_types
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+manufacturer:
+  source: nautobot
+  query: queries/manufacturer.graphql
+  operation: ReadManufacturer
+  variables: {}
+  records: data.manufacturers
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+module:
+  source: nautobot
+  query: queries/module.graphql
+  operation: ReadModule
+  variables: {}
+  records: data.modules
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+module_bay:
+  source: nautobot
+  query: queries/module_bay.graphql
+  operation: ReadModuleBay
+  variables: {}
+  records: data.module_bays
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+module_bay_template:
+  source: nautobot
+  query: queries/module_bay_template.graphql
+  operation: ReadModuleBayTemplate
+  variables: {}
+  records: data.module_bay_templates
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+module_family:
+  source: nautobot
+  query: queries/module_family.graphql
+  operation: ReadModuleFamily
+  variables: {}
+  records: data.module_families
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+module_type:
+  source: nautobot
+  query: queries/module_type.graphql
+  operation: ReadModuleType
+  variables: {}
+  records: data.module_types
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.

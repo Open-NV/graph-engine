@@ -1,0 +1,512 @@
+module__parent_module_bay:
+  type: HAS_PARENT_MODULE_BAY
+  from: nb_dcim::module
+  to: nb_dcim::module_bay
+  description: dcim.module.parent_module_bay references dcim.modulebay.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+module__location:
+  type: AT_LOCATION
+  from: nb_dcim::module
+  to: nb_dcim::location
+  description: dcim.module.location references dcim.location.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+module_bay__parent_device:
+  type: HAS_PARENT_DEVICE
+  from: nb_dcim::module_bay
+  to: nb_dcim::device
+  description: dcim.modulebay.parent_device references dcim.device.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+module_bay__parent_module:
+  type: HAS_PARENT_MODULE
+  from: nb_dcim::module_bay
+  to: nb_dcim::module
+  description: dcim.modulebay.parent_module references dcim.module.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+module_bay__module_family:
+  type: HAS_MODULE_FAMILY
+  from: nb_dcim::module_bay
+  to: nb_dcim::module_family
+  description: dcim.modulebay.module_family references dcim.modulefamily.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+module_bay_template__device_type:
+  type: HAS_DEVICE_TYPE
+  from: nb_dcim::module_bay_template
+  to: nb_dcim::device_type
+  description: dcim.modulebaytemplate.device_type references dcim.devicetype.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+module_bay_template__module_type:
+  type: HAS_MODULE_TYPE
+  from: nb_dcim::module_bay_template
+  to: nb_dcim::module_type
+  description: dcim.modulebaytemplate.module_type references dcim.moduletype.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+module_bay_template__module_family:
+  type: HAS_MODULE_FAMILY
+  from: nb_dcim::module_bay_template
+  to: nb_dcim::module_family
+  description: dcim.modulebaytemplate.module_family references dcim.modulefamily.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+module_type__manufacturer:
+  type: HAS_MANUFACTURER
+  from: nb_dcim::module_type
+  to: nb_dcim::manufacturer
+  description: dcim.moduletype.manufacturer references dcim.manufacturer.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+module_type__module_family:
+  type: HAS_MODULE_FAMILY
+  from: nb_dcim::module_type
+  to: nb_dcim::module_family
+  description: dcim.moduletype.module_family references dcim.modulefamily.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+platform__manufacturer:
+  type: HAS_MANUFACTURER
+  from: nb_dcim::platform
+  to: nb_dcim::manufacturer
+  description: dcim.platform.manufacturer references dcim.manufacturer.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_feed__cable:
+  type: TERMINATES_ON
+  from: nb_dcim::power_feed
+  to: nb_dcim::cable
+  description: dcim.powerfeed.cable references dcim.cable.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_feed___path:
+  type: ON_CABLE_PATH
+  from: nb_dcim::power_feed
+  to: nb_dcim::cable_path
+  description: dcim.powerfeed._path references dcim.cablepath.
+  fact: derived
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_feed__power_panel:
+  type: HAS_POWER_PANEL
+  from: nb_dcim::power_feed
+  to: nb_dcim::power_panel
+  description: dcim.powerfeed.power_panel references dcim.powerpanel.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_feed__destination_panel:
+  type: HAS_DESTINATION_PANEL
+  from: nb_dcim::power_feed
+  to: nb_dcim::power_panel
+  description: dcim.powerfeed.destination_panel references dcim.powerpanel.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_feed__rack:
+  type: HAS_RACK
+  from: nb_dcim::power_feed
+  to: nb_dcim::rack
+  description: dcim.powerfeed.rack references dcim.rack.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_outlet__device:
+  type: HAS_POWER_OUTLET
+  from: nb_dcim::device
+  to: nb_dcim::power_outlet
+  description: dcim.poweroutlet.device references dcim.device.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: 1
+  properties: {}
+power_outlet__module:
+  type: HAS_MODULE
+  from: nb_dcim::power_outlet
+  to: nb_dcim::module
+  description: dcim.poweroutlet.module references dcim.module.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_outlet__cable:
+  type: TERMINATES_ON
+  from: nb_dcim::power_outlet
+  to: nb_dcim::cable
+  description: dcim.poweroutlet.cable references dcim.cable.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_outlet___path:
+  type: ON_CABLE_PATH
+  from: nb_dcim::power_outlet
+  to: nb_dcim::cable_path
+  description: dcim.poweroutlet._path references dcim.cablepath.
+  fact: derived
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_outlet__power_port:
+  type: HAS_POWER_PORT
+  from: nb_dcim::power_outlet
+  to: nb_dcim::power_port
+  description: dcim.poweroutlet.power_port references dcim.powerport.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_outlet_template__device_type:
+  type: HAS_DEVICE_TYPE
+  from: nb_dcim::power_outlet_template
+  to: nb_dcim::device_type
+  description: dcim.poweroutlettemplate.device_type references dcim.devicetype.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_outlet_template__module_type:
+  type: HAS_MODULE_TYPE
+  from: nb_dcim::power_outlet_template
+  to: nb_dcim::module_type
+  description: dcim.poweroutlettemplate.module_type references dcim.moduletype.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_outlet_template__power_port_template:
+  type: HAS_POWER_PORT_TEMPLATE
+  from: nb_dcim::power_outlet_template
+  to: nb_dcim::power_port_template
+  description: dcim.poweroutlettemplate.power_port_template references dcim.powerporttemplate.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_panel__location:
+  type: AT_LOCATION
+  from: nb_dcim::power_panel
+  to: nb_dcim::location
+  description: dcim.powerpanel.location references dcim.location.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_panel__rack_group:
+  type: HAS_RACK_GROUP
+  from: nb_dcim::power_panel
+  to: nb_dcim::rack_group
+  description: dcim.powerpanel.rack_group references dcim.rackgroup.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_port__device:
+  type: HAS_POWER_PORT
+  from: nb_dcim::device
+  to: nb_dcim::power_port
+  description: dcim.powerport.device references dcim.device.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: 1
+  properties: {}
+power_port__module:
+  type: HAS_MODULE
+  from: nb_dcim::power_port
+  to: nb_dcim::module
+  description: dcim.powerport.module references dcim.module.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_port__cable:
+  type: TERMINATES_ON
+  from: nb_dcim::power_port
+  to: nb_dcim::cable
+  description: dcim.powerport.cable references dcim.cable.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_port___path:
+  type: ON_CABLE_PATH
+  from: nb_dcim::power_port
+  to: nb_dcim::cable_path
+  description: dcim.powerport._path references dcim.cablepath.
+  fact: derived
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_port_template__device_type:
+  type: HAS_DEVICE_TYPE
+  from: nb_dcim::power_port_template
+  to: nb_dcim::device_type
+  description: dcim.powerporttemplate.device_type references dcim.devicetype.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_port_template__module_type:
+  type: HAS_MODULE_TYPE
+  from: nb_dcim::power_port_template
+  to: nb_dcim::module_type
+  description: dcim.powerporttemplate.module_type references dcim.moduletype.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}

@@ -1,0 +1,8 @@
+query ReadRouteTarget($limit: Int!, $offset: Int!) {
+  route_targets(limit: $limit, offset: $offset) {
+    id
+    name
+    tenant { id }
+    tags { id }
+  }
+}

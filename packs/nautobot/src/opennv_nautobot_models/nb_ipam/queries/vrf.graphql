@@ -1,0 +1,13 @@
+query ReadVRF($limit: Int!, $offset: Int!) {
+  vrfs(limit: $limit, offset: $offset) {
+    id
+    name
+    rd
+    status { id }
+    namespace { id }
+    tenant { id }
+    tags { id }
+    import_targets { id }
+    export_targets { id }
+  }
+}

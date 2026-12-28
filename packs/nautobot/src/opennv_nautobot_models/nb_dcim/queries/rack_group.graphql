@@ -1,0 +1,8 @@
+query ReadRackGroup($limit: Int!, $offset: Int!) {
+  rack_groups(limit: $limit, offset: $offset) {
+    id
+    parent { id }
+    name
+    location { id }
+  }
+}

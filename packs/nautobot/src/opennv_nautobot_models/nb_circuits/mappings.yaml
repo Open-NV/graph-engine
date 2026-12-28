@@ -1,0 +1,179 @@
+circuit:
+  dataset: circuit
+  nodes:
+    entity:
+      node: circuit
+      identity:
+        id:
+          path: row.id
+      properties:
+        cid:
+          path: row.cid
+        install_date:
+          path: row.install_date
+        commit_rate:
+          path: row.commit_rate
+  relationships:
+    circuit__provider:
+      relationship: circuit__provider
+      from:
+        node: nb_circuits::circuit
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_circuits::provider
+        identity:
+          id:
+            path: row.provider.id
+      when_present:
+        path: row.provider.id
+      properties: {}
+    circuit__circuit_type:
+      relationship: circuit__circuit_type
+      from:
+        node: nb_circuits::circuit
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_circuits::circuit_type
+        identity:
+          id:
+            path: row.circuit_type.id
+      when_present:
+        path: row.circuit_type.id
+      properties: {}
+    circuit__circuit_termination_a:
+      relationship: circuit__circuit_termination_a
+      from:
+        node: nb_circuits::circuit
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_circuits::circuit_termination
+        identity:
+          id:
+            path: row.circuit_termination_a.id
+      when_present:
+        path: row.circuit_termination_a.id
+      properties: {}
+    circuit__circuit_termination_z:
+      relationship: circuit__circuit_termination_z
+      from:
+        node: nb_circuits::circuit
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_circuits::circuit_termination
+        identity:
+          id:
+            path: row.circuit_termination_z.id
+      when_present:
+        path: row.circuit_termination_z.id
+      properties: {}
+circuit_termination:
+  dataset: circuit_termination
+  nodes:
+    entity:
+      node: circuit_termination
+      identity:
+        id:
+          path: row.id
+      properties:
+        term_side:
+          path: row.term_side
+        port_speed:
+          path: row.port_speed
+        upstream_speed:
+          path: row.upstream_speed
+        xconnect_id:
+          path: row.xconnect_id
+        pp_info:
+          path: row.pp_info
+  relationships:
+    circuit_termination__circuit:
+      relationship: circuit_termination__circuit
+      from:
+        node: nb_circuits::circuit
+        identity:
+          id:
+            path: row.circuit.id
+      to:
+        node: nb_circuits::circuit_termination
+        identity:
+          id:
+            path: row.id
+      when_present:
+        path: row.circuit.id
+      properties: {}
+    circuit_termination__provider_network:
+      relationship: circuit_termination__provider_network
+      from:
+        node: nb_circuits::circuit_termination
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_circuits::provider_network
+        identity:
+          id:
+            path: row.provider_network.id
+      when_present:
+        path: row.provider_network.id
+      properties: {}
+circuit_type:
+  dataset: circuit_type
+  nodes:
+    entity:
+      node: circuit_type
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+  relationships: {}
+provider:
+  dataset: provider
+  nodes:
+    entity:
+      node: provider
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        asn:
+          path: row.asn
+  relationships: {}
+provider_network:
+  dataset: provider_network
+  nodes:
+    entity:
+      node: provider_network
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+  relationships:
+    provider_network__provider:
+      relationship: provider_network__provider
+      from:
+        node: nb_circuits::provider_network
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_circuits::provider
+        identity:
+          id:
+            path: row.provider.id
+      when_present:
+        path: row.provider.id
+      properties: {}

@@ -1,0 +1,12 @@
+query ReadVLAN($limit: Int!, $offset: Int!) {
+  vlans(limit: $limit, offset: $offset) {
+    id
+    vlan_group { id }
+    vid
+    name
+    status { id }
+    role { id }
+    tenant { id }
+    tags { id }
+  }
+}

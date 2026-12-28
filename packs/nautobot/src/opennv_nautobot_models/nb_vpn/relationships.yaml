@@ -1,0 +1,160 @@
+vpn__vpn_profile:
+  type: HAS_VPN_PROFILE
+  from: nb_vpn::vpn
+  to: nb_vpn::vpn_profile
+  description: vpn.vpn.vpn_profile references vpn.vpnprofile.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_profile_phase1_policy_assignment__vpn_profile:
+  type: HAS_VPN_PROFILE
+  from: nb_vpn::vpn_profile_phase1_policy_assignment
+  to: nb_vpn::vpn_profile
+  description: vpn.vpnprofilephase1policyassignment.vpn_profile references vpn.vpnprofile.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_profile_phase1_policy_assignment__vpn_phase1_policy:
+  type: HAS_VPN_PHASE1_POLICY
+  from: nb_vpn::vpn_profile_phase1_policy_assignment
+  to: nb_vpn::vpn_phase1_policy
+  description: vpn.vpnprofilephase1policyassignment.vpn_phase1_policy references vpn.vpnphase1policy.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_profile_phase2_policy_assignment__vpn_profile:
+  type: HAS_VPN_PROFILE
+  from: nb_vpn::vpn_profile_phase2_policy_assignment
+  to: nb_vpn::vpn_profile
+  description: vpn.vpnprofilephase2policyassignment.vpn_profile references vpn.vpnprofile.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_profile_phase2_policy_assignment__vpn_phase2_policy:
+  type: HAS_VPN_PHASE2_POLICY
+  from: nb_vpn::vpn_profile_phase2_policy_assignment
+  to: nb_vpn::vpn_phase2_policy
+  description: vpn.vpnprofilephase2policyassignment.vpn_phase2_policy references vpn.vpnphase2policy.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_tunnel__vpn_profile:
+  type: HAS_VPN_PROFILE
+  from: nb_vpn::vpn_tunnel
+  to: nb_vpn::vpn_profile
+  description: vpn.vpntunnel.vpn_profile references vpn.vpnprofile.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_tunnel__vpn:
+  type: HAS_TUNNEL
+  from: nb_vpn::vpn
+  to: nb_vpn::vpn_tunnel
+  description: vpn.vpntunnel.vpn references vpn.vpn.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: 1
+  properties: {}
+vpn_tunnel__endpoint_a:
+  type: HAS_ENDPOINT_A
+  from: nb_vpn::vpn_tunnel
+  to: nb_vpn::vpn_tunnel_endpoint
+  description: vpn.vpntunnel.endpoint_a references vpn.vpntunnelendpoint.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_tunnel__endpoint_z:
+  type: HAS_ENDPOINT_Z
+  from: nb_vpn::vpn_tunnel
+  to: nb_vpn::vpn_tunnel_endpoint
+  description: vpn.vpntunnel.endpoint_z references vpn.vpntunnelendpoint.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vpn_tunnel_endpoint__vpn_profile:
+  type: HAS_VPN_PROFILE
+  from: nb_vpn::vpn_tunnel_endpoint
+  to: nb_vpn::vpn_profile
+  description: vpn.vpntunnelendpoint.vpn_profile references vpn.vpnprofile.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}

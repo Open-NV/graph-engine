@@ -1,0 +1,13 @@
+query ReadRearPort($limit: Int!, $offset: Int!) {
+  rear_ports(limit: $limit, offset: $offset) {
+    id
+    name
+    label
+    device { id }
+    module { id }
+    cable { id }
+    type
+    positions
+    tags { id }
+  }
+}

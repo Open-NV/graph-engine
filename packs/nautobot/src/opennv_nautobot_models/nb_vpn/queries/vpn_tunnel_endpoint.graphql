@@ -1,0 +1,16 @@
+query ReadVPNTunnelEndpoint($limit: Int!, $offset: Int!) {
+  vpn_tunnel_endpoints(limit: $limit, offset: $offset) {
+    id
+    name
+    device { id }
+    source_interface { id }
+    source_ipaddress { id }
+    source_fqdn
+    tunnel_interface { id }
+    vpn_profile { id }
+    role { id }
+    tenant { id }
+    tags { id }
+    protected_prefixes { id }
+  }
+}

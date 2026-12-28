@@ -1,0 +1,484 @@
+ip_address:
+  dataset: ip_address
+  nodes:
+    entity:
+      node: ip_address
+      identity:
+        id:
+          path: row.id
+      properties:
+        host:
+          path: row.host
+        mask_length:
+          path: row.mask_length
+        type:
+          path: row.type
+        ip_version:
+          path: row.ip_version
+        dns_name:
+          path: row.dns_name
+        address:
+          path: row.address
+  relationships:
+    ip_address__parent:
+      relationship: ip_address__parent
+      from:
+        node: nb_ipam::ip_address
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::prefix
+        identity:
+          id:
+            path: row.parent.id
+      when_present:
+        path: row.parent.id
+      properties: {}
+    ip_address__nat_inside:
+      relationship: ip_address__nat_inside
+      from:
+        node: nb_ipam::ip_address
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::ip_address
+        identity:
+          id:
+            path: row.nat_inside.id
+      when_present:
+        path: row.nat_inside.id
+      properties: {}
+ip_address_to_interface:
+  dataset: ip_address_to_interface
+  nodes:
+    entity:
+      node: ip_address_to_interface
+      identity:
+        id:
+          path: row.id
+      properties:
+        is_source:
+          path: row.is_source
+        is_destination:
+          path: row.is_destination
+        is_default:
+          path: row.is_default
+        is_preferred:
+          path: row.is_preferred
+        is_primary:
+          path: row.is_primary
+        is_secondary:
+          path: row.is_secondary
+        is_standby:
+          path: row.is_standby
+  relationships:
+    ip_address_to_interface__ip_address:
+      relationship: ip_address_to_interface__ip_address
+      from:
+        node: nb_ipam::ip_address_to_interface
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::ip_address
+        identity:
+          id:
+            path: row.ip_address.id
+      when_present:
+        path: row.ip_address.id
+      properties: {}
+namespace:
+  dataset: namespace
+  nodes:
+    entity:
+      node: namespace
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+  relationships: {}
+prefix:
+  dataset: prefix
+  nodes:
+    entity:
+      node: prefix
+      identity:
+        id:
+          path: row.id
+      properties:
+        network:
+          path: row.network
+        broadcast:
+          path: row.broadcast
+        prefix_length:
+          path: row.prefix_length
+        type:
+          path: row.type
+        ip_version:
+          path: row.ip_version
+        date_allocated:
+          path: row.date_allocated
+        prefix:
+          path: row.prefix
+  relationships:
+    prefix__parent:
+      relationship: prefix__parent
+      from:
+        node: nb_ipam::prefix
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::prefix
+        identity:
+          id:
+            path: row.parent.id
+      when_present:
+        path: row.parent.id
+      properties: {}
+    prefix__namespace:
+      relationship: prefix__namespace
+      from:
+        node: nb_ipam::prefix
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::namespace
+        identity:
+          id:
+            path: row.namespace.id
+      when_present:
+        path: row.namespace.id
+      properties: {}
+    prefix__vlan:
+      relationship: prefix__vlan
+      from:
+        node: nb_ipam::prefix
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::vlan
+        identity:
+          id:
+            path: row.vlan.id
+      when_present:
+        path: row.vlan.id
+      properties: {}
+    prefix__rir:
+      relationship: prefix__rir
+      from:
+        node: nb_ipam::prefix
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::rir
+        identity:
+          id:
+            path: row.rir.id
+      when_present:
+        path: row.rir.id
+      properties: {}
+prefix_location_assignment:
+  dataset: prefix_location_assignment
+  nodes:
+    entity:
+      node: prefix_location_assignment
+      identity:
+        id:
+          path: row.id
+      properties: {}
+  relationships:
+    prefix_location_assignment__prefix:
+      relationship: prefix_location_assignment__prefix
+      from:
+        node: nb_ipam::prefix_location_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::prefix
+        identity:
+          id:
+            path: row.prefix.id
+      when_present:
+        path: row.prefix.id
+      properties: {}
+rir:
+  dataset: rir
+  nodes:
+    entity:
+      node: rir
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        is_private:
+          path: row.is_private
+  relationships: {}
+route_target:
+  dataset: route_target
+  nodes:
+    entity:
+      node: route_target
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+  relationships: {}
+service:
+  dataset: service
+  nodes:
+    entity:
+      node: service
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        protocol:
+          path: row.protocol
+  relationships: {}
+service__ip_addresses:
+  dataset: nb_ipam::service
+  for_each:
+  - path: row.ip_addresses
+    as: item
+  nodes: {}
+  relationships:
+    service__ip_addresses:
+      relationship: service__ip_addresses
+      from:
+        node: nb_ipam::service
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::ip_address
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+vlan:
+  dataset: vlan
+  nodes:
+    entity:
+      node: vlan
+      identity:
+        id:
+          path: row.id
+      properties:
+        vid:
+          path: row.vid
+        name:
+          path: row.name
+  relationships:
+    vlan__vlan_group:
+      relationship: vlan__vlan_group
+      from:
+        node: nb_ipam::vlan
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::vlan_group
+        identity:
+          id:
+            path: row.vlan_group.id
+      when_present:
+        path: row.vlan_group.id
+      properties: {}
+vlan_group:
+  dataset: vlan_group
+  nodes:
+    entity:
+      node: vlan_group
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        range:
+          path: row.range
+  relationships: {}
+vlan_location_assignment:
+  dataset: vlan_location_assignment
+  nodes:
+    entity:
+      node: vlan_location_assignment
+      identity:
+        id:
+          path: row.id
+      properties: {}
+  relationships:
+    vlan_location_assignment__vlan:
+      relationship: vlan_location_assignment__vlan
+      from:
+        node: nb_ipam::vlan_location_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::vlan
+        identity:
+          id:
+            path: row.vlan.id
+      when_present:
+        path: row.vlan.id
+      properties: {}
+vrf:
+  dataset: vrf
+  nodes:
+    entity:
+      node: vrf
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        rd:
+          path: row.rd
+  relationships:
+    vrf__namespace:
+      relationship: vrf__namespace
+      from:
+        node: nb_ipam::vrf
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::namespace
+        identity:
+          id:
+            path: row.namespace.id
+      when_present:
+        path: row.namespace.id
+      properties: {}
+vrf__import_targets:
+  dataset: nb_ipam::vrf
+  for_each:
+  - path: row.import_targets
+    as: item
+  nodes: {}
+  relationships:
+    vrf__import_targets:
+      relationship: vrf__import_targets
+      from:
+        node: nb_ipam::vrf
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::route_target
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+vrf__export_targets:
+  dataset: nb_ipam::vrf
+  for_each:
+  - path: row.export_targets
+    as: item
+  nodes: {}
+  relationships:
+    vrf__export_targets:
+      relationship: vrf__export_targets
+      from:
+        node: nb_ipam::vrf
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::route_target
+        identity:
+          id:
+            path: item.id
+      when_present:
+        path: item.id
+      properties: {}
+vrf_device_assignment:
+  dataset: vrf_device_assignment
+  nodes:
+    entity:
+      node: vrf_device_assignment
+      identity:
+        id:
+          path: row.id
+      properties:
+        rd:
+          path: row.rd
+        name:
+          path: row.name
+  relationships:
+    vrf_device_assignment__vrf:
+      relationship: vrf_device_assignment__vrf
+      from:
+        node: nb_ipam::vrf_device_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::vrf
+        identity:
+          id:
+            path: row.vrf.id
+      when_present:
+        path: row.vrf.id
+      properties: {}
+vrf_prefix_assignment:
+  dataset: vrf_prefix_assignment
+  nodes:
+    entity:
+      node: vrf_prefix_assignment
+      identity:
+        id:
+          path: row.id
+      properties: {}
+  relationships:
+    vrf_prefix_assignment__vrf:
+      relationship: vrf_prefix_assignment__vrf
+      from:
+        node: nb_ipam::vrf_prefix_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::vrf
+        identity:
+          id:
+            path: row.vrf.id
+      when_present:
+        path: row.vrf.id
+      properties: {}
+    vrf_prefix_assignment__prefix:
+      relationship: vrf_prefix_assignment__prefix
+      from:
+        node: nb_ipam::vrf_prefix_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_ipam::prefix
+        identity:
+          id:
+            path: row.prefix.id
+      when_present:
+        path: row.prefix.id
+      properties: {}

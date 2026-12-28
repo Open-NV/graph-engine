@@ -1,0 +1,96 @@
+cluster__cluster_type:
+  type: HAS_CLUSTER_TYPE
+  from: nb_virtualization::cluster
+  to: nb_virtualization::cluster_type
+  description: virtualization.cluster.cluster_type references virtualization.clustertype.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+cluster__cluster_group:
+  type: HAS_CLUSTER_GROUP
+  from: nb_virtualization::cluster
+  to: nb_virtualization::cluster_group
+  description: virtualization.cluster.cluster_group references virtualization.clustergroup.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+virtual_machine__cluster:
+  type: IN_CLUSTER
+  from: nb_virtualization::virtual_machine
+  to: nb_virtualization::cluster
+  description: virtualization.virtualmachine.cluster references virtualization.cluster.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vm_interface__parent_interface:
+  type: SUBINTERFACE_OF
+  from: nb_virtualization::vm_interface
+  to: nb_virtualization::vm_interface
+  description: virtualization.vminterface.parent_interface references virtualization.vminterface.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vm_interface__bridge:
+  type: BRIDGED_TO
+  from: nb_virtualization::vm_interface
+  to: nb_virtualization::vm_interface
+  description: virtualization.vminterface.bridge references virtualization.vminterface.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+vm_interface__virtual_machine:
+  type: HAS_VM_INTERFACE
+  from: nb_virtualization::virtual_machine
+  to: nb_virtualization::vm_interface
+  description: virtualization.vminterface.virtual_machine references virtualization.virtualmachine.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: 1
+  properties: {}

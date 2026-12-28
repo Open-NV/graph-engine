@@ -1,0 +1,10 @@
+query ReadConsolePortTemplate($limit: Int!, $offset: Int!) {
+  console_port_templates(limit: $limit, offset: $offset) {
+    id
+    name
+    label
+    device_type { id }
+    module_type { id }
+    type
+  }
+}

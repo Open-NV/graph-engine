@@ -1,0 +1,80 @@
+application:
+  labels:
+  - Application
+  domain: company
+  description: Business application. CSI is a lookup attribute, not the identity.
+  identity:
+    strategy: source_record
+    namespace: company.application
+  properties:
+    csi:
+      type: string
+      description: Synthetic business identifier
+      required: true
+    name:
+      type: string
+      description: Display name
+      required: true
+deployment:
+  labels:
+  - ApplicationDeployment
+  domain: company
+  description: One application environment on a known host.
+  identity:
+    strategy: source_record
+    namespace: company.deployment
+  properties:
+    environment:
+      type: string
+      description: Deployment environment
+      required: true
+wide_ip:
+  labels:
+  - WideIP
+  domain: company
+  description: Example global DNS policy.
+  identity:
+    strategy: source_record
+    namespace: company.wide_ip
+  properties:
+    fqdn:
+      type: string
+      description: Fully qualified DNS name
+      required: true
+binding:
+  labels:
+  - InterfaceMACAssignment
+  domain: company
+  description: One custom app assignment record, independent of the address.
+  identity:
+    strategy: source_record
+    namespace: company.binding
+  properties: {}
+neighbor:
+  labels:
+  - NeighborObservation
+  domain: company
+  description: Time-bound IP to MAC evidence from a particular interface.
+  identity:
+    strategy: source_record
+    namespace: company.neighbor
+  properties:
+    seen_at:
+      type: datetime
+      description: Observation timestamp in UTC
+      required: true
+mac:
+  labels:
+  - MACAddress
+  domain: company
+  description: Normalized address value. This does not identify a unique NIC or server.
+  identity:
+    strategy: composite
+    namespace: mac_address
+    fields:
+    - address
+  properties:
+    address:
+      type: string
+      required: true
+      description: Canonical hardware address

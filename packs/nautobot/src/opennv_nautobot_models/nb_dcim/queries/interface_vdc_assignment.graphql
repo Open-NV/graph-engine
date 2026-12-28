@@ -1,0 +1,7 @@
+query ReadInterfaceVDCAssignment($limit: Int!, $offset: Int!) {
+  interface_vdc_assignments(limit: $limit, offset: $offset) {
+    id
+    virtual_device_context { id }
+    interface { id }
+  }
+}

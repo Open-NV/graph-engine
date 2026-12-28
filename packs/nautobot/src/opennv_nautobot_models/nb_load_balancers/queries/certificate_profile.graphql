@@ -1,0 +1,11 @@
+query ReadCertificateProfile($limit: Int!, $offset: Int!) {
+  certificate_profiles(limit: $limit, offset: $offset) {
+    id
+    name
+    certificate_type
+    expiration_date
+    cipher
+    tenant { id }
+    tags { id }
+  }
+}

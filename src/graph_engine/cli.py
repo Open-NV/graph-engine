@@ -38,6 +38,22 @@ def main(argv=None) -> int:
     resolve.add_argument("--project", type=Path, default=Path("project.yaml"))
     resolve.add_argument("--cache", type=Path)
     resolve.add_argument("--output", type=Path, help="New proposed lock path; never overwritten")
+    init = commands.add_parser("init", help="Create an offline project from an installed pack")
+    init.add_argument("--pack", choices=["nautobot"], required=True)
+    init.add_argument("--output", type=Path, required=True)
+    init.add_argument(
+        "--example",
+        action="store_true",
+        help="Include a synthetic company extension and path tests",
+    )
+    upgrade = module_commands.add_parser(
+        "upgrade", help="Validate or apply installed Nautobot pack pins"
+    )
+    upgrade.add_argument("--project", type=Path, default=Path("project.yaml"))
+    upgrade.add_argument("--cache", type=Path)
+    mode = upgrade.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--plan", action="store_true")
+    mode.add_argument("--apply", action="store_true")
     for command in ("compile", "preview", "test"):
         sub = commands.add_parser(
             command,
@@ -118,6 +134,7 @@ def main(argv=None) -> int:
                         "structural_validation",
                         "modular_draft_validation",
                         "locked_module_cache",
+                        "nautobot_pack_init_upgrade",
                         "offline_compiler_preview",
                         "offline_suite_runner",
                         "model_diagrams_reference",
@@ -263,6 +280,36 @@ def main(argv=None) -> int:
                 )
             )
             return 2 if args.command == "test" else 1
+        print(json.dumps(report, indent=2))
+        return 0
+    if args.command == "init" or (args.command == "modules" and args.module_command == "upgrade"):
+        from .packs import initialize, upgrade
+        from .project_files import ProjectError
+
+        try:
+            if args.command == "init":
+                report = initialize(args.output, args.example)
+            else:
+                cache = (
+                    args.cache or args.project.absolute().parent.resolve() / ".graph-engine/cache"
+                )
+                report = upgrade(args.project, cache, args.apply)
+        except (OSError, RuntimeError, ProjectError) as exc:
+            error = (
+                exc
+                if isinstance(exc, ProjectError)
+                else ProjectError(
+                    "WORKSPACE_IO",
+                    "Check destination, permissions and available space. Init needs a new directory.",
+                    "project.yaml",
+                )
+            )
+            print(
+                json.dumps(
+                    {"valid": False, "release_ready": False, "diagnostics": [error.diagnostic]}
+                )
+            )
+            return 1
         print(json.dumps(report, indent=2))
         return 0
     if args.command in {"project", "modules"}:

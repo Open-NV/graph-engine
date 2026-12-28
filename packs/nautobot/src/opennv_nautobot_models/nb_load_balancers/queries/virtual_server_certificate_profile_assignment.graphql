@@ -1,0 +1,7 @@
+query ReadVirtualServerCertificateProfileAssignment($limit: Int!, $offset: Int!) {
+  virtual_server_certificate_profile_assignments(limit: $limit, offset: $offset) {
+    id
+    virtual_server { id }
+    certificate_profile { id }
+  }
+}

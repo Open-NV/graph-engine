@@ -1,0 +1,9 @@
+query ExampleDeployment($limit: Int!, $offset: Int!) {
+  deployments(limit: $limit, offset: $offset) {
+    id
+    environment
+    application { id }
+    server { id }
+    member { id }
+  }
+}

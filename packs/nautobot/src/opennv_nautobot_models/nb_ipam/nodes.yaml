@@ -1,0 +1,262 @@
+ip_address:
+  labels:
+  - IPAddress
+  domain: ipam
+  description: Nautobot 3.0.11 ipam.ipaddress. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: ipam.ipaddress
+  properties:
+    host:
+      type: string
+      description: IPAddress.host (String!)
+      on_null: preserve
+    mask_length:
+      type: integer
+      description: IPAddress.mask_length (Int!)
+      on_null: preserve
+    type:
+      type: string
+      description: IPAddress.type (IpamIPAddressTypeChoices!)
+      on_null: preserve
+    ip_version:
+      type: integer
+      description: IPAddress.ip_version (Int)
+      on_null: preserve
+    dns_name:
+      type: string
+      description: IPAddress.dns_name (String!)
+      on_null: preserve
+    address:
+      type: string
+      description: IPAddress.address (String)
+      on_null: preserve
+ip_address_to_interface:
+  labels:
+  - IPAddressToInterface
+  domain: ipam
+  description: Nautobot 3.0.11 ipam.ipaddresstointerface. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: ipam.ipaddresstointerface
+  properties:
+    is_source:
+      type: boolean
+      description: IPAddressToInterface.is_source (Boolean!)
+      on_null: preserve
+    is_destination:
+      type: boolean
+      description: IPAddressToInterface.is_destination (Boolean!)
+      on_null: preserve
+    is_default:
+      type: boolean
+      description: IPAddressToInterface.is_default (Boolean!)
+      on_null: preserve
+    is_preferred:
+      type: boolean
+      description: IPAddressToInterface.is_preferred (Boolean!)
+      on_null: preserve
+    is_primary:
+      type: boolean
+      description: IPAddressToInterface.is_primary (Boolean!)
+      on_null: preserve
+    is_secondary:
+      type: boolean
+      description: IPAddressToInterface.is_secondary (Boolean!)
+      on_null: preserve
+    is_standby:
+      type: boolean
+      description: IPAddressToInterface.is_standby (Boolean!)
+      on_null: preserve
+namespace:
+  labels:
+  - Namespace
+  domain: ipam
+  description: Nautobot 3.0.11 ipam.namespace. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: ipam.namespace
+  properties:
+    name:
+      type: string
+      description: Namespace.name (String!)
+      on_null: preserve
+prefix:
+  labels:
+  - Prefix
+  domain: ipam
+  description: Nautobot 3.0.11 ipam.prefix. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: ipam.prefix
+  properties:
+    network:
+      type: string
+      description: Prefix.network (String!)
+      on_null: preserve
+    broadcast:
+      type: string
+      description: Prefix.broadcast (String!)
+      on_null: preserve
+    prefix_length:
+      type: integer
+      description: Prefix.prefix_length (Int!)
+      on_null: preserve
+    type:
+      type: string
+      description: Prefix.type (IpamPrefixTypeChoices!)
+      on_null: preserve
+    ip_version:
+      type: integer
+      description: Prefix.ip_version (Int)
+      on_null: preserve
+    date_allocated:
+      type: datetime
+      description: Prefix.date_allocated (DateTime)
+      on_null: preserve
+    prefix:
+      type: string
+      description: Prefix.prefix (String)
+      on_null: preserve
+prefix_location_assignment:
+  labels:
+  - PrefixLocationAssignment
+  domain: ipam
+  description: Nautobot 3.0.11 ipam.prefixlocationassignment. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: ipam.prefixlocationassignment
+  properties: {}
+rir:
+  labels:
+  - RIR
+  domain: ipam
+  description: Nautobot 3.0.11 ipam.rir. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: ipam.rir
+  properties:
+    name:
+      type: string
+      description: RIR.name (String!)
+      on_null: preserve
+    is_private:
+      type: boolean
+      description: RIR.is_private (Boolean!)
+      on_null: preserve
+route_target:
+  labels:
+  - RouteTarget
+  domain: ipam
+  description: Nautobot 3.0.11 ipam.routetarget. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: ipam.routetarget
+  properties:
+    name:
+      type: string
+      description: RouteTarget.name (String!)
+      on_null: preserve
+service:
+  labels:
+  - Service
+  domain: ipam
+  description: Nautobot 3.0.11 ipam.service. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: ipam.service
+  properties:
+    name:
+      type: string
+      description: Service.name (String!)
+      on_null: preserve
+    protocol:
+      type: string
+      description: Service.protocol (IpamServiceProtocolChoices!)
+      on_null: preserve
+vlan:
+  labels:
+  - VLAN
+  domain: ipam
+  description: Nautobot 3.0.11 ipam.vlan. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: ipam.vlan
+  properties:
+    vid:
+      type: integer
+      description: VLAN.vid (Int!)
+      on_null: preserve
+    name:
+      type: string
+      description: VLAN.name (String!)
+      on_null: preserve
+vlan_group:
+  labels:
+  - VLANGroup
+  domain: ipam
+  description: Nautobot 3.0.11 ipam.vlangroup. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: ipam.vlangroup
+  properties:
+    name:
+      type: string
+      description: VLANGroup.name (String!)
+      on_null: preserve
+    range:
+      type: string
+      description: VLANGroup.range (String!)
+      on_null: preserve
+vlan_location_assignment:
+  labels:
+  - VLANLocationAssignment
+  domain: ipam
+  description: Nautobot 3.0.11 ipam.vlanlocationassignment. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: ipam.vlanlocationassignment
+  properties: {}
+vrf:
+  labels:
+  - VRF
+  domain: ipam
+  description: Nautobot 3.0.11 ipam.vrf. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: ipam.vrf
+  properties:
+    name:
+      type: string
+      description: VRF.name (String!)
+      on_null: preserve
+    rd:
+      type: string
+      description: VRF.rd (String)
+      on_null: preserve
+vrf_device_assignment:
+  labels:
+  - VRFDeviceAssignment
+  domain: ipam
+  description: Nautobot 3.0.11 ipam.vrfdeviceassignment. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: ipam.vrfdeviceassignment
+  properties:
+    rd:
+      type: string
+      description: VRFDeviceAssignment.rd (String)
+      on_null: preserve
+    name:
+      type: string
+      description: VRFDeviceAssignment.name (String!)
+      on_null: preserve
+vrf_prefix_assignment:
+  labels:
+  - VRFPrefixAssignment
+  domain: ipam
+  description: Nautobot 3.0.11 ipam.vrfprefixassignment. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: ipam.vrfprefixassignment
+  properties: {}

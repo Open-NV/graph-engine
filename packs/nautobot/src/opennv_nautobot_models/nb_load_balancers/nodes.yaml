@@ -1,0 +1,153 @@
+certificate_profile:
+  labels:
+  - CertificateProfile
+  domain: load_balancers
+  description: Nautobot 3.0.11 load_balancers.certificateprofile. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: load_balancers.certificateprofile
+  properties:
+    name:
+      type: string
+      description: CertificateProfile.name (String!)
+      on_null: preserve
+    certificate_type:
+      type: string
+      description: CertificateProfile.certificate_type (LoadBalancersCertificateProfileCertificateTypeChoices)
+      on_null: preserve
+    expiration_date:
+      type: datetime
+      description: CertificateProfile.expiration_date (DateTime)
+      on_null: preserve
+    cipher:
+      type: string
+      description: CertificateProfile.cipher (String!)
+      on_null: preserve
+health_check_monitor:
+  labels:
+  - HealthCheckMonitor
+  domain: load_balancers
+  description: Nautobot 3.0.11 load_balancers.healthcheckmonitor. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: load_balancers.healthcheckmonitor
+  properties:
+    name:
+      type: string
+      description: HealthCheckMonitor.name (String!)
+      on_null: preserve
+    interval:
+      type: integer
+      description: HealthCheckMonitor.interval (Int)
+      on_null: preserve
+    retry:
+      type: integer
+      description: HealthCheckMonitor.retry (Int)
+      on_null: preserve
+    timeout:
+      type: integer
+      description: HealthCheckMonitor.timeout (Int)
+      on_null: preserve
+    port:
+      type: integer
+      description: HealthCheckMonitor.port (Int)
+      on_null: preserve
+    health_check_type:
+      type: string
+      description: HealthCheckMonitor.health_check_type (LoadBalancersHealthCheckMonitorHealthCheckTypeChoices)
+      on_null: preserve
+load_balancer_pool:
+  labels:
+  - LoadBalancerPool
+  domain: load_balancers
+  description: Nautobot 3.0.11 load_balancers.loadbalancerpool. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: load_balancers.loadbalancerpool
+  properties:
+    name:
+      type: string
+      description: LoadBalancerPool.name (String!)
+      on_null: preserve
+    load_balancing_algorithm:
+      type: string
+      description: LoadBalancerPool.load_balancing_algorithm (LoadBalancersLoadBalancerPoolLoadBalancingAlgorithmChoices!)
+      on_null: preserve
+load_balancer_pool_member:
+  labels:
+  - LoadBalancerPoolMember
+  domain: load_balancers
+  description: Nautobot 3.0.11 load_balancers.loadbalancerpoolmember. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: load_balancers.loadbalancerpoolmember
+  properties:
+    label:
+      type: string
+      description: LoadBalancerPoolMember.label (String!)
+      on_null: preserve
+    port:
+      type: integer
+      description: LoadBalancerPoolMember.port (Int!)
+      on_null: preserve
+    ssl_offload:
+      type: boolean
+      description: LoadBalancerPoolMember.ssl_offload (Boolean!)
+      on_null: preserve
+load_balancer_pool_member_certificate_profile_assignment:
+  labels:
+  - LoadBalancerPoolMemberCertificateProfileAssignment
+  domain: load_balancers
+  description: Nautobot 3.0.11 load_balancers.loadbalancerpoolmembercertificateprofileassignment. Source UUID
+    in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: load_balancers.loadbalancerpoolmembercertificateprofileassignment
+  properties: {}
+virtual_server:
+  labels:
+  - VirtualServer
+  domain: load_balancers
+  description: Nautobot 3.0.11 load_balancers.virtualserver. Source UUID in instance and graph scope.
+  identity:
+    strategy: source_record
+    namespace: load_balancers.virtualserver
+  properties:
+    name:
+      type: string
+      description: VirtualServer.name (String!)
+      on_null: preserve
+    port:
+      type: integer
+      description: VirtualServer.port (Int)
+      on_null: preserve
+    protocol:
+      type: string
+      description: VirtualServer.protocol (LoadBalancersVirtualServerProtocolChoices)
+      on_null: preserve
+    source_nat_type:
+      type: string
+      description: VirtualServer.source_nat_type (LoadBalancersVirtualServerSourceNatTypeChoices)
+      on_null: preserve
+    load_balancer_type:
+      type: string
+      description: VirtualServer.load_balancer_type (LoadBalancersVirtualServerLoadBalancerTypeChoices)
+      on_null: preserve
+    enabled:
+      type: boolean
+      description: VirtualServer.enabled (Boolean!)
+      on_null: preserve
+    ssl_offload:
+      type: boolean
+      description: VirtualServer.ssl_offload (Boolean!)
+      on_null: preserve
+virtual_server_certificate_profile_assignment:
+  labels:
+  - VirtualServerCertificateProfileAssignment
+  domain: load_balancers
+  description: Nautobot 3.0.11 load_balancers.virtualservercertificateprofileassignment. Source UUID in instance
+    and graph scope.
+  identity:
+    strategy: source_record
+    namespace: load_balancers.virtualservercertificateprofileassignment
+  properties: {}

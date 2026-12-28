@@ -1,0 +1,43 @@
+{
+  "data": {
+    "certificate_profiles": [],
+    "health_check_monitors": [],
+    "load_balancer_pools": [
+      {
+        "id": "00000000-0000-4000-8000-00000000000f",
+        "name": "backend",
+        "tags": []
+      }
+    ],
+    "load_balancer_pool_members": [
+      {
+        "id": "00000000-0000-4000-8000-000000000010",
+        "port": 8443,
+        "load_balancer_pool": {
+          "id": "00000000-0000-4000-8000-00000000000f"
+        },
+        "ip_address": {
+          "id": "00000000-0000-4000-8000-00000000000a"
+        },
+        "tags": []
+      }
+    ],
+    "load_balancer_pool_member_certificate_profile_assignments": [],
+    "virtual_servers": [
+      {
+        "id": "00000000-0000-4000-8000-00000000000e",
+        "name": "web",
+        "port": 443,
+        "protocol": "HTTPS",
+        "vip": {
+          "id": "00000000-0000-4000-8000-00000000000c"
+        },
+        "load_balancer_pool": {
+          "id": "00000000-0000-4000-8000-00000000000f"
+        },
+        "tags": []
+      }
+    ],
+    "virtual_server_certificate_profile_assignments": []
+  }
+}

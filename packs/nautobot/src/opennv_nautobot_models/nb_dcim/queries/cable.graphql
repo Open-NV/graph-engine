@@ -1,0 +1,16 @@
+query ReadCable($limit: Int!, $offset: Int!) {
+  cables(limit: $limit, offset: $offset) {
+    id
+    termination_a_type
+    termination_a_id
+    termination_b_type
+    termination_b_id
+    type
+    status { id }
+    label
+    color
+    length
+    length_unit
+    tags { id }
+  }
+}

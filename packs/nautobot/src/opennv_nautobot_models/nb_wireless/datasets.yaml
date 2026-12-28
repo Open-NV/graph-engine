@@ -1,0 +1,80 @@
+controller_managed_device_group_radio_profile_assignment:
+  source: nautobot
+  query: queries/controller_managed_device_group_radio_profile_assignment.graphql
+  operation: ReadControllerManagedDeviceGroupRadioProfileAssignment
+  variables: {}
+  records: data.controller_managed_device_group_radio_profile_assignments
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+controller_managed_device_group_wireless_network_assignment:
+  source: nautobot
+  query: queries/controller_managed_device_group_wireless_network_assignment.graphql
+  operation: ReadControllerManagedDeviceGroupWirelessNetworkAssignment
+  variables: {}
+  records: data.controller_managed_device_group_wireless_network_assignments
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+radio_profile:
+  source: nautobot
+  query: queries/radio_profile.graphql
+  operation: ReadRadioProfile
+  variables: {}
+  records: data.radio_profiles
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+supported_data_rate:
+  source: nautobot
+  query: queries/supported_data_rate.graphql
+  operation: ReadSupportedDataRate
+  variables: {}
+  records: data.supported_data_rates
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+wireless_network:
+  source: nautobot
+  query: queries/wireless_network.graphql
+  operation: ReadWirelessNetwork
+  variables: {}
+  records: data.wireless_networks
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.

@@ -1,0 +1,38 @@
+ipam_internal:
+  title: Ipam internal references
+  description: Ipam internal references. Selected relationships only.
+  nodes:
+  - nb_ipam::ip_address
+  - nb_ipam::ip_address_to_interface
+  - nb_ipam::namespace
+  - nb_ipam::prefix
+  - nb_ipam::prefix_location_assignment
+  - nb_ipam::rir
+  - nb_ipam::route_target
+  - nb_ipam::service
+  - nb_ipam::vlan
+  - nb_ipam::vlan_group
+  - nb_ipam::vlan_location_assignment
+  - nb_ipam::vrf
+  - nb_ipam::vrf_device_assignment
+  - nb_ipam::vrf_prefix_assignment
+  relationships:
+  - nb_ipam::ip_address__parent
+  - nb_ipam::ip_address__nat_inside
+  - nb_ipam::ip_address_to_interface__ip_address
+  - nb_ipam::prefix__parent
+  - nb_ipam::prefix__namespace
+  - nb_ipam::prefix__vlan
+  - nb_ipam::prefix__rir
+  - nb_ipam::prefix_location_assignment__prefix
+  - nb_ipam::service__ip_addresses
+  - nb_ipam::vlan__vlan_group
+  - nb_ipam::vlan_location_assignment__vlan
+  - nb_ipam::vrf__namespace
+  - nb_ipam::vrf__import_targets
+  - nb_ipam::vrf__export_targets
+  - nb_ipam::vrf_device_assignment__vrf
+  - nb_ipam::vrf_prefix_assignment__vrf
+  - nb_ipam::vrf_prefix_assignment__prefix
+  direction: LR
+  max_nodes: 40

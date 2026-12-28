@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opennv-nautobot-models"
+version = "0.1.0a1"
+description = "Nautobot 3.0.11 graph model and synthetic offline extension for OpenNV Graph Engine"
+requires-python = ">=3.11"
+dependencies = ["opennv-graph-engine>=0.1.0a8,<0.2"]
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "OpenNV contributors"}]
+classifiers = ["Development Status :: 3 - Alpha", "Topic :: System :: Networking"]
+
+[project.urls]
+Repository = "https://github.com/Open-NV/graph-engine/tree/main/packs/nautobot"
+Issues = "https://github.com/Open-NV/graph-engine/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["opennv_nautobot_models*"]
+
+[tool.setuptools.package-data]
+opennv_nautobot_models = ["**/*.yaml","**/*.graphql","**/*.json","*.csv"]

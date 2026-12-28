@@ -1,0 +1,50 @@
+apiVersion: graphmodel-module/v1alpha1
+kind: GraphModule
+metadata:
+  id: nb_circuits
+  version: 0.1.0
+  description: Nautobot 3.0.11 circuits projection
+requires:
+  engine: '>=0.1.0a8,<0.2'
+  modules: {}
+  sources:
+  - nautobot
+exports:
+  nodes:
+  - circuit
+  - circuit_termination
+  - circuit_type
+  - provider
+  - provider_network
+  datasets:
+  - circuit
+  - circuit_termination
+  - circuit_type
+  - provider
+  - provider_network
+  relationships:
+  - circuit__circuit_termination_a
+  - circuit__circuit_termination_z
+  - circuit__circuit_type
+  - circuit__provider
+  - circuit_termination__circuit
+  - circuit_termination__provider_network
+  - provider_network__provider
+files:
+  nodes:
+  - nodes.yaml
+  mappings:
+  - mappings.yaml
+  relationships:
+  - relationships.yaml
+  datasets:
+  - datasets.yaml
+  views:
+  - views.yaml
+extension_points:
+  node_properties:
+  - circuit
+  - circuit_termination
+  - circuit_type
+  - provider
+  - provider_network

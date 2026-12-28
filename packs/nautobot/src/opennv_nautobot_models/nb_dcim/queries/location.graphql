@@ -1,0 +1,14 @@
+query ReadLocation($limit: Int!, $offset: Int!) {
+  locations(limit: $limit, offset: $offset) {
+    id
+    parent { id }
+    name
+    location_type { id }
+    status { id }
+    tenant { id }
+    facility
+    asn
+    time_zone
+    tags { id }
+  }
+}

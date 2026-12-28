@@ -1,0 +1,13 @@
+query ReadWirelessNetwork($limit: Int!, $offset: Int!) {
+  wireless_networks(limit: $limit, offset: $offset) {
+    id
+    name
+    ssid
+    mode
+    enabled
+    authentication
+    hidden
+    tenant { id }
+    tags { id }
+  }
+}

@@ -1,0 +1,11 @@
+query ReadVRFDeviceAssignment($limit: Int!, $offset: Int!) {
+  vrf_device_assignments(limit: $limit, offset: $offset) {
+    id
+    vrf { id }
+    device { id }
+    virtual_machine { id }
+    virtual_device_context { id }
+    rd
+    name
+  }
+}

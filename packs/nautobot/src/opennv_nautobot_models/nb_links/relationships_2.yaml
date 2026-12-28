@@ -1,0 +1,512 @@
+device__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::device
+  to: nb_extras::tag
+  description: dcim.device.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device_bay__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::device_bay
+  to: nb_extras::tag
+  description: dcim.devicebay.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device_cluster_assignment__cluster:
+  type: HAS_CLUSTER
+  from: nb_dcim::device_cluster_assignment
+  to: nb_virtualization::cluster
+  description: dcim.deviceclusterassignment.cluster references virtualization.cluster.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device_family__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::device_family
+  to: nb_extras::tag
+  description: dcim.devicefamily.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device_redundancy_group__status:
+  type: HAS_STATUS
+  from: nb_dcim::device_redundancy_group
+  to: nb_extras::status
+  description: dcim.deviceredundancygroup.status references extras.status.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device_redundancy_group__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::device_redundancy_group
+  to: nb_extras::tag
+  description: dcim.deviceredundancygroup.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+device_type__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::device_type
+  to: nb_extras::tag
+  description: dcim.devicetype.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+front_port__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::front_port
+  to: nb_extras::tag
+  description: dcim.frontport.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+interface__status:
+  type: HAS_STATUS
+  from: nb_dcim::interface
+  to: nb_extras::status
+  description: dcim.interface.status references extras.status.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+interface__role:
+  type: HAS_ROLE
+  from: nb_dcim::interface
+  to: nb_extras::role
+  description: dcim.interface.role references extras.role.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+interface__untagged_vlan:
+  type: UNTAGGED_IN
+  from: nb_dcim::interface
+  to: nb_ipam::vlan
+  description: dcim.interface.untagged_vlan references ipam.vlan.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+interface__vrf:
+  type: IN_VRF
+  from: nb_dcim::interface
+  to: nb_ipam::vrf
+  description: dcim.interface.vrf references ipam.vrf.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+interface__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::interface
+  to: nb_extras::tag
+  description: dcim.interface.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+interface__tagged_vlans:
+  type: TAGGED_IN
+  from: nb_dcim::interface
+  to: nb_ipam::vlan
+  description: dcim.interface.tagged_vlans references ipam.vlan.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+interface_redundancy_group__status:
+  type: HAS_STATUS
+  from: nb_dcim::interface_redundancy_group
+  to: nb_extras::status
+  description: dcim.interfaceredundancygroup.status references extras.status.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+interface_redundancy_group__virtual_ip:
+  type: HAS_VIRTUAL_IP
+  from: nb_dcim::interface_redundancy_group
+  to: nb_ipam::ip_address
+  description: dcim.interfaceredundancygroup.virtual_ip references ipam.ipaddress.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+interface_redundancy_group__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::interface_redundancy_group
+  to: nb_extras::tag
+  description: dcim.interfaceredundancygroup.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+inventory_item__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::inventory_item
+  to: nb_extras::tag
+  description: dcim.inventoryitem.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+location__status:
+  type: HAS_STATUS
+  from: nb_dcim::location
+  to: nb_extras::status
+  description: dcim.location.status references extras.status.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+location__tenant:
+  type: BELONGS_TO
+  from: nb_dcim::location
+  to: nb_tenancy::tenant
+  description: dcim.location.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+location__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::location
+  to: nb_extras::tag
+  description: dcim.location.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+module__status:
+  type: HAS_STATUS
+  from: nb_dcim::module
+  to: nb_extras::status
+  description: dcim.module.status references extras.status.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+module__role:
+  type: HAS_ROLE
+  from: nb_dcim::module
+  to: nb_extras::role
+  description: dcim.module.role references extras.role.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+module__tenant:
+  type: BELONGS_TO
+  from: nb_dcim::module
+  to: nb_tenancy::tenant
+  description: dcim.module.tenant references tenancy.tenant.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+module__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::module
+  to: nb_extras::tag
+  description: dcim.module.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+module_bay__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::module_bay
+  to: nb_extras::tag
+  description: dcim.modulebay.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+module_family__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::module_family
+  to: nb_extras::tag
+  description: dcim.modulefamily.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+module_type__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::module_type
+  to: nb_extras::tag
+  description: dcim.moduletype.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_feed__status:
+  type: HAS_STATUS
+  from: nb_dcim::power_feed
+  to: nb_extras::status
+  description: dcim.powerfeed.status references extras.status.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: 1
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_feed__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::power_feed
+  to: nb_extras::tag
+  description: dcim.powerfeed.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_outlet__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::power_outlet
+  to: nb_extras::tag
+  description: dcim.poweroutlet.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}
+power_panel__tags:
+  type: TAGGED_WITH
+  from: nb_dcim::power_panel
+  to: nb_extras::tag
+  description: dcim.powerpanel.tags references extras.tag.
+  fact: configured
+  identity:
+    strategy: endpoints
+  cardinality:
+    outgoing:
+      min: 0
+      max: null
+    incoming:
+      min: 0
+      max: null
+  properties: {}

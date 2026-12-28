@@ -1,0 +1,14 @@
+query ReadModule($limit: Int!, $offset: Int!) {
+  modules(limit: $limit, offset: $offset) {
+    id
+    module_type { id }
+    parent_module_bay { id }
+    status { id }
+    role { id }
+    tenant { id }
+    serial
+    asset_tag
+    location { id }
+    tags { id }
+  }
+}

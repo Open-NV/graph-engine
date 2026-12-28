@@ -1,0 +1,249 @@
+certificate_profile:
+  dataset: certificate_profile
+  nodes:
+    entity:
+      node: certificate_profile
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        certificate_type:
+          path: row.certificate_type
+        expiration_date:
+          path: row.expiration_date
+        cipher:
+          path: row.cipher
+  relationships: {}
+health_check_monitor:
+  dataset: health_check_monitor
+  nodes:
+    entity:
+      node: health_check_monitor
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        interval:
+          path: row.interval
+        retry:
+          path: row.retry
+        timeout:
+          path: row.timeout
+        port:
+          path: row.port
+        health_check_type:
+          path: row.health_check_type
+  relationships: {}
+load_balancer_pool:
+  dataset: load_balancer_pool
+  nodes:
+    entity:
+      node: load_balancer_pool
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        load_balancing_algorithm:
+          path: row.load_balancing_algorithm
+  relationships:
+    load_balancer_pool__health_check_monitor:
+      relationship: load_balancer_pool__health_check_monitor
+      from:
+        node: nb_load_balancers::load_balancer_pool
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_load_balancers::health_check_monitor
+        identity:
+          id:
+            path: row.health_check_monitor.id
+      when_present:
+        path: row.health_check_monitor.id
+      properties: {}
+load_balancer_pool_member:
+  dataset: load_balancer_pool_member
+  nodes:
+    entity:
+      node: load_balancer_pool_member
+      identity:
+        id:
+          path: row.id
+      properties:
+        label:
+          path: row.label
+        port:
+          path: row.port
+        ssl_offload:
+          path: row.ssl_offload
+  relationships:
+    load_balancer_pool_member__load_balancer_pool:
+      relationship: load_balancer_pool_member__load_balancer_pool
+      from:
+        node: nb_load_balancers::load_balancer_pool
+        identity:
+          id:
+            path: row.load_balancer_pool.id
+      to:
+        node: nb_load_balancers::load_balancer_pool_member
+        identity:
+          id:
+            path: row.id
+      when_present:
+        path: row.load_balancer_pool.id
+      properties: {}
+    load_balancer_pool_member__health_check_monitor:
+      relationship: load_balancer_pool_member__health_check_monitor
+      from:
+        node: nb_load_balancers::load_balancer_pool_member
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_load_balancers::health_check_monitor
+        identity:
+          id:
+            path: row.health_check_monitor.id
+      when_present:
+        path: row.health_check_monitor.id
+      properties: {}
+load_balancer_pool_member_certificate_profile_assignment:
+  dataset: load_balancer_pool_member_certificate_profile_assignment
+  nodes:
+    entity:
+      node: load_balancer_pool_member_certificate_profile_assignment
+      identity:
+        id:
+          path: row.id
+      properties: {}
+  relationships:
+    load_balancer_pool_member_certificate_profile_assignment__load_balancer_pool_member:
+      relationship: load_balancer_pool_member_certificate_profile_assignment__load_balancer_pool_member
+      from:
+        node: nb_load_balancers::load_balancer_pool_member_certificate_profile_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_load_balancers::load_balancer_pool_member
+        identity:
+          id:
+            path: row.load_balancer_pool_member.id
+      when_present:
+        path: row.load_balancer_pool_member.id
+      properties: {}
+    load_balancer_pool_member_certificate_profile_assignment__certificate_profile:
+      relationship: load_balancer_pool_member_certificate_profile_assignment__certificate_profile
+      from:
+        node: nb_load_balancers::load_balancer_pool_member_certificate_profile_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_load_balancers::certificate_profile
+        identity:
+          id:
+            path: row.certificate_profile.id
+      when_present:
+        path: row.certificate_profile.id
+      properties: {}
+virtual_server:
+  dataset: virtual_server
+  nodes:
+    entity:
+      node: virtual_server
+      identity:
+        id:
+          path: row.id
+      properties:
+        name:
+          path: row.name
+        port:
+          path: row.port
+        protocol:
+          path: row.protocol
+        source_nat_type:
+          path: row.source_nat_type
+        load_balancer_type:
+          path: row.load_balancer_type
+        enabled:
+          path: row.enabled
+        ssl_offload:
+          path: row.ssl_offload
+  relationships:
+    virtual_server__load_balancer_pool:
+      relationship: virtual_server__load_balancer_pool
+      from:
+        node: nb_load_balancers::virtual_server
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_load_balancers::load_balancer_pool
+        identity:
+          id:
+            path: row.load_balancer_pool.id
+      when_present:
+        path: row.load_balancer_pool.id
+      properties: {}
+    virtual_server__health_check_monitor:
+      relationship: virtual_server__health_check_monitor
+      from:
+        node: nb_load_balancers::virtual_server
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_load_balancers::health_check_monitor
+        identity:
+          id:
+            path: row.health_check_monitor.id
+      when_present:
+        path: row.health_check_monitor.id
+      properties: {}
+virtual_server_certificate_profile_assignment:
+  dataset: virtual_server_certificate_profile_assignment
+  nodes:
+    entity:
+      node: virtual_server_certificate_profile_assignment
+      identity:
+        id:
+          path: row.id
+      properties: {}
+  relationships:
+    virtual_server_certificate_profile_assignment__virtual_server:
+      relationship: virtual_server_certificate_profile_assignment__virtual_server
+      from:
+        node: nb_load_balancers::virtual_server_certificate_profile_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_load_balancers::virtual_server
+        identity:
+          id:
+            path: row.virtual_server.id
+      when_present:
+        path: row.virtual_server.id
+      properties: {}
+    virtual_server_certificate_profile_assignment__certificate_profile:
+      relationship: virtual_server_certificate_profile_assignment__certificate_profile
+      from:
+        node: nb_load_balancers::virtual_server_certificate_profile_assignment
+        identity:
+          id:
+            path: row.id
+      to:
+        node: nb_load_balancers::certificate_profile
+        identity:
+          id:
+            path: row.certificate_profile.id
+      when_present:
+        path: row.certificate_profile.id
+      properties: {}

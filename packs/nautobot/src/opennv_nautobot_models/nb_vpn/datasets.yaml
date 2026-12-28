@@ -1,0 +1,128 @@
+vpn:
+  source: nautobot
+  query: queries/vpn.graphql
+  operation: ReadVPN
+  variables: {}
+  records: data.vpns
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+vpn_phase1_policy:
+  source: nautobot
+  query: queries/vpn_phase1_policy.graphql
+  operation: ReadVPNPhase1Policy
+  variables: {}
+  records: data.vpn_phase_1_policies
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+vpn_phase2_policy:
+  source: nautobot
+  query: queries/vpn_phase2_policy.graphql
+  operation: ReadVPNPhase2Policy
+  variables: {}
+  records: data.vpn_phase_2_policies
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+vpn_profile:
+  source: nautobot
+  query: queries/vpn_profile.graphql
+  operation: ReadVPNProfile
+  variables: {}
+  records: data.vpn_profiles
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+vpn_profile_phase1_policy_assignment:
+  source: nautobot
+  query: queries/vpn_profile_phase1_policy_assignment.graphql
+  operation: ReadVPNProfilePhase1PolicyAssignment
+  variables: {}
+  records: data.vpn_profile_phase1_policy_assignments
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+vpn_profile_phase2_policy_assignment:
+  source: nautobot
+  query: queries/vpn_profile_phase2_policy_assignment.graphql
+  operation: ReadVPNProfilePhase2PolicyAssignment
+  variables: {}
+  records: data.vpn_profile_phase2_policy_assignments
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+vpn_tunnel:
+  source: nautobot
+  query: queries/vpn_tunnel.graphql
+  operation: ReadVPNTunnel
+  variables: {}
+  records: data.vpn_tunnels
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+vpn_tunnel_endpoint:
+  source: nautobot
+  query: queries/vpn_tunnel_endpoint.graphql
+  operation: ReadVPNTunnelEndpoint
+  variables: {}
+  records: data.vpn_tunnel_endpoints
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.

@@ -1,0 +1,48 @@
+role:
+  source: nautobot
+  query: queries/role.graphql
+  operation: ReadRole
+  variables: {}
+  records: data.roles
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+status:
+  source: nautobot
+  query: queries/status.graphql
+  operation: ReadStatus
+  variables: {}
+  records: data.statuses
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.
+tag:
+  source: nautobot
+  query: queries/tag.graphql
+  operation: ReadTag
+  variables: {}
+  records: data.tags
+  pagination:
+    mode: offset
+    limit_variable: limit
+    offset_variable: offset
+    page_size: 100
+    max_pages: 100
+    max_records: 10000
+  coverage:
+    mode: partial
+    description: Visible records only. Never infer deletion from a missing row.

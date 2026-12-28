@@ -1,0 +1,6 @@
+query ReadClusterType($limit: Int!, $offset: Int!) {
+  cluster_types(limit: $limit, offset: $offset) {
+    id
+    name
+  }
+}

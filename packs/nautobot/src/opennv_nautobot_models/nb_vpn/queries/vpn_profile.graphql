@@ -1,0 +1,13 @@
+query ReadVPNProfile($limit: Int!, $offset: Int!) {
+  vpn_profiles(limit: $limit, offset: $offset) {
+    id
+    name
+    role { id }
+    keepalive_enabled
+    keepalive_interval
+    keepalive_retries
+    nat_traversal
+    tenant { id }
+    tags { id }
+  }
+}
